@@ -1,4 +1,4 @@
-# DMBOKで挑むマトリックス — 全体制作計画 v1.1
+# DMBOKで挑むマトリックス — 全体制作計画 v1.2
 
 〜馬木まき、世界のデータが信用できません！〜
 
@@ -167,10 +167,10 @@
 
 ## 制作・公開
 1. 公式公開資料と正規入手した書籍に基づく細目照合、詳細プロットと共通データ設計。
-2. キャラクター・アイコン確定、001試作・ユーザー確認。
+2. キャラクター外観・アイコン登録済み。001試作・ユーザー確認へ進む。
 3. 002〜070執筆、話ごとの独立校閲・コード実行・図解検証・問題検証。
 4. 全話横断の用語、重複、データ整合、学習範囲、文字数、誤答品質を確認。
-5. 各話独立の16:9 WebPアイキャッチ70枚＋固定ページ1枚。黒・緑、白・銀を補助色。blog-img/dmbok/images/dmbok-XXX.webp、dmbok-page.webp。アイコンは dmbok/icon/icon-maki.webp、icon-ai.webp（登録確認後のみリンク）。最初のh2直前にBlogger separatorで挿入。
+5. 各話独立の16:9 WebPアイキャッチ70枚＋固定ページ1枚。黒・緑、白・銀を補助色。blog-img/dmbok/images/dmbok-XXX.webp、dmbok-page.webp。アイコンは登録確認済みの dmbok/icon/icon-maki.png、icon-ai.png を使用（WebPへは変更しない）。最初のh2直前にBlogger separatorで挿入。
 6. 投稿タイトル【DMBOK】、3桁番号、ファイル名、パーマリンク、共通・固有タグ、検索説明、ステータスを整備。blog/pages/dmbok-series-index.html は部別目次と記事タイトル・テーマを掲載し、記事へのリンクは未設定。ページ内アンカーと画像は可。
 7. Blogger表示、スマホ、リンク、権利、公開前の未確認事項を点検。GitHub登録とBlogger公開を区別する。
 
@@ -183,3 +183,9 @@
 
 ## 詳細設計更新（2026-12-15）
 公開情報14分野・17章主題・71教材学習単位、共通ケースv1.0、70話詳細プロットを登録。公式書籍本文の逐項確認と検算実行は別ゲート。番号・タイトル・末尾会話方針を維持する。
+
+## キャラクター設定更新（2026-12-15）
+馬木まきは赤茶色の短髪、編み込み、白い前髪、頭上の黒いサングラス、黒・緑の近未来衣装、右向き。データ管理支援AIは銀・黒・緑の人型機械、金属製オールバック、目に黒いサングラスを着用し左向き。旧案の小型浮遊ロボットは採用しない。名称はコード博士（仮称）のまま。全話の会話・まとめ・次回予告・固定ページ紹介に統一使用する。
+- 馬木まき：https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png
+- 支援AI：https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png
+詳細は docs/story-bible.md と docs/editorial-guidelines.md を参照。

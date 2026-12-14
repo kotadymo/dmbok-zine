@@ -13,4 +13,8 @@
 - [共通ケース設計](docs/case-baseline.md)
 - [演習データ仕様](data/README.md)
 
-記事本文・画像は未制作。公開資料照合・共通データ・全70話詳細設計を登録済み。原典本文照合、検算、キャラクター確定、001試作を次のゲートとする。
+記事本文・各話アイキャッチは未制作。公開資料照合・共通データ・全70話詳細設計・キャラクターアイコン2枚を登録済み。外観・画像URLは確定、支援AIの呼称はコード博士（仮称）。原典本文照合、検算、001試作を次のゲートとする。
+
+## キャラクターアイコン
+- [馬木まき](https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png)
+- [データ管理支援AI](https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png)
