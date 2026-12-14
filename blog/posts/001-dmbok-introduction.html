@@ -1,0 +1,119 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 001
+Bloggerタイトル: 【DMBOK】DMBOKとは？データマネジメントとCDMPの基礎｜馬木まき、データでできた世界に赴任する！【001】
+ファイル名: 001-dmbok-introduction.html
+パーマリンク: 001-dmbok-introduction
+検索向け説明文: 仮想世界に赴任した馬木まきと支援ナビゲーターの物語で、DMBOKの11知識領域、CDMP資格、データ管理の目的を初心者向けに解説します。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, DMBOK入門, データ資産
+ステータス: 第1稿／ユーザーレビュー待ち／Blogger未投稿
+対応学習単位: DM01
+使用データ: data/residents_raw.csv（原データ10件）
+アイキャッチ案: 黒緑の近未来都市、件数の食い違う端末に驚く馬木まきと左向きの機械型支援ナビゲーター。16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-001.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p><strong>データがたくさんあれば、正しい判断ができるのでしょうか。</strong> 仮想世界に赴任した馬木まきは、初日から住民台帳と管理画面の数字が合わない問題に遭遇します。今回はデータマネジメントの知識体系であるDMBOKと、資格CDMPの位置付けを学び、データを保存することと信頼して使えるように管理することの違いを考えます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。以下の管理部門・登場人物・データは教材用の創作で、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>データでできた世界への赴任</h2>
+<h3>映画『マトリックス』から考えるデータの世界</h3>
+<p>映画では、人々が当たり前だと思っていた世界の見え方が、実は別の仕組みによって作られていることが重要な題材になります。目の前に表示される情報が、現実をそのまま表しているとは限りません。この発想は、日常の仕事で使うデータにも通じます。画面上に数字が表示されていても、その数字がどこから来て、何を意味しているかを知らなければ、正しく判断できないからです。</p>
+<h3>ここからは馬木まきのオリジナルストーリー</h3>
+<p>黒いジャケットを着たまきは、頭に載せたサングラスを整え、緑色の光が流れる仮想都市の管理室に入った。新しい仕事は、都市の情報を集め、信頼できる状態に保つことだ。壁いっぱいの管理画面には、各世界の住民情報や施設の稼働状況が表示されていた。</p>
+<p>担当者から住民台帳を渡されたまきは、最初の確認作業を始めた。台帳には10件の記録がある。しかし別の管理画面に表示される住民数とは一致しない。集計時点や対象範囲を説明する資料も見当たらなかった。「どちらかのシステムが壊れているのかな？」と、まきは考えた。</p>
+<p>さらに台帳には、生年月日が未入力の記録や、同じ氏名の記録が並んでいる。見た目にはきれいな管理画面と、手元にある不揃いなデータの間に、大きな隔たりがあった。まきが修正ボタンに手を伸ばしたとき、銀色の機械装甲に黒いサングラスをかけた支援ナビゲーターが現れた。</p>
+<p>「修正する前に、その数字が何を表すかを確かめよう。」まきは手を止めた。記録が間違っているのか、画面の定義が異なるのか、それとも両方なのか。配属初日の仕事は、原因を決めつけずに問題を整理するところから始まった。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+  <div class="dialogue-line dialogue-line--maki">
+    <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" />
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>住民台帳には10件の記録があります。でも管理画面の住民数と一致しません。データベースを直せば解決するんでしょうか？</p></div>
+  </div>
+  <div class="dialogue-line dialogue-line--ai">
+    <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" />
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まず二つの数字は同じものを数えているのかな。台帳の10件は記録の行数だが、画面は人物の数かもしれない。集計対象や時点も確認しよう。</p></div>
+  </div>
+  <div class="dialogue-line dialogue-line--maki">
+    <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" />
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>一人が複数の世界に登録されていたら、記録は二つでも人物は一人ということですね。でも同じ名前なら消してしまっていいんですか？</p></div>
+  </div>
+  <div class="dialogue-line dialogue-line--ai">
+    <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" />
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>名前だけで同一人物とは判断できない。異なる人物が同じ名前を持つ場合もある。出所と確認証拠を調べる必要があるね。</p></div>
+  </div>
+  <div class="dialogue-line dialogue-line--maki">
+    <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" />
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>そうか。データの中身を直すだけじゃなくて、何を正しいとするかも決めないといけないんですね。誰が修正を認めるかも気になります。</p></div>
+  </div>
+  <div class="dialogue-line dialogue-line--ai">
+    <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" />
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。保存や加工といった技術的な作業に加え、責任、ルール、品質、利用目的まで考えるのがデータマネジメントだ。DMBOKはそれらを体系的に理解する手掛かりになる。</p></div>
+  </div>
+  <div class="dialogue-line dialogue-line--maki">
+    <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" />
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>プログラミングやSQLだけを勉強すればよいと思っていました。まずは原データを残して、画面の定義と記録の出所を調べます。</p></div>
+  </div>
+  <div class="dialogue-line dialogue-line--ai">
+    <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" />
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よい出発点だ。原因と対策を区別して記録しよう。データ管理には複数の専門領域が関係するから、全体像を知っておくと何を誰に相談するべきか見えてくる。</p></div>
+  </div>
+</div>
+<h2>DMBOKとは何か</h2>
+<p>DMBOKはData Management Body of Knowledgeの略で、DAMA Internationalがまとめるデータマネジメントの知識体系です。一般にDAMA-DMBOKと呼ばれます。データを扱う仕事には、設計、保存、運用、分析、保護など多くの活動があります。DMBOKはそれらを組織横断の視点で整理し、共通の用語や考え方を提供します。本シリーズではDAMA-DMBOK2 Revised Edition（2024年改訂版）を学習基準とします。</p>
+<p>データマネジメント（Data Management）は、データを取得し、保管し、保護し、利用できる状態に維持するための活動を含みます。その目的はデータを集めること自体ではなく、組織が必要とする場面で適切に使い、価値を得ることです。データは設備や人材と異なる性質を持ち、複数の部門で再利用できる一方、誤ったデータが広く流通すると影響も広がります。</p>
+<p>例えば顧客情報を販売部門とサポート部門が共有すれば、顧客への対応を改善できる可能性があります。しかし古い住所や異なる顧客の記録を混ぜてしまえば、誤配送や情報漏えいを招くこともあります。管理の質は、業務の効率だけでなく信頼やリスクにも関わるのです。</p>
+<h3>DMBOKとデータベース技術の違い</h3>
+<p>データベース技術は重要な基礎ですが、それだけでは利用目的や責任の問題を解決できません。データベースが正常に動作していても、生年月日の定義が部門ごとに違えば集計結果の意味は一致しません。逆に、方針だけ決めても実装や運用がなければ品質は維持できません。技術、人、組織、プロセスを組み合わせる視点が必要です。</p>
+<h3>DMBOKは資格ではない</h3>
+<p>CDMP（Certified Data Management Professional）は、DAMA Internationalのデータマネジメントに関する資格認定です。DMBOKはその学習に用いられる知識体系であり、資格そのものではありません。CDMPにはAssociate、Practitioner、Masterなどの段階があり、必要な試験や認定条件が異なります。本シリーズはFundamentalsを中心に、Associateの基礎学習を主対象とします。資格の詳細条件や試験形式は変更される可能性があるため、受験前に公式サイトで確認してください。</p>
+<h2>データマネジメントの11の知識領域</h2>
+<p>データを適切に管理するための活動は、一つの専門技術だけに収まりません。DMBOKでは11の知識領域を扱います。第1話では各領域を詳しく覚えるよりも、どんな問題を扱うのかを知ることを目標にしましょう。</p>
+<div style="overflow-x:auto;"><table><caption>11知識領域と仮想世界での役割（教材独自の整理）</caption><thead><tr><th scope="col">知識領域</th><th scope="col">役割・事例</th></tr></thead><tbody>
+<tr><th scope="row">データガバナンス（Data Governance）</th><td>データに関する方針や意思決定権、責任を定める。住民情報の修正を誰が承認するかを決める。</td></tr>
+<tr><th scope="row">データアーキテクチャ（Data Architecture）</th><td>組織全体のデータ構造や配置、流れを設計する。世界間のデータ連携を俯瞰する。</td></tr>
+<tr><th scope="row">データモデリングとデザイン（Data Modeling and Design）</th><td>実体、属性、関係、制約を表現する。人物と住民記録を別の対象として設計する。</td></tr>
+<tr><th scope="row">データストレージとオペレーション（Data Storage and Operations）</th><td>データを保存し、安定して利用できるよう運用する。障害からの復旧や同時更新に備える。</td></tr>
+<tr><th scope="row">データセキュリティ（Data Security）</th><td>データの機密性・完全性・可用性を守る。個人情報の閲覧や変更を権限に応じて制御する。</td></tr>
+<tr><th scope="row">データ統合と相互運用性（Data Integration and Interoperability）</th><td>異なるシステム間でデータを移動・変換し、意味を保って利用する。世界ごとの状態コードを対応付ける。</td></tr>
+<tr><th scope="row">ドキュメントとコンテンツ管理（Document and Content Management）</th><td>文書や記録を分類・検索し、保存期間や廃棄を管理する。承認済みの最新版の方針を見つけられるようにする。</td></tr>
+<tr><th scope="row">参照データとマスターデータ（Reference and Master Data）</th><td>共通のコードや主要な業務対象の識別情報を管理する。住民の重複候補を確認する。</td></tr>
+<tr><th scope="row">データウェアハウジングとBI（Data Warehousing and Business Intelligence）</th><td>分析用データを整備し、意思決定に役立つ指標を提供する。住民数と記録件数を区別する。</td></tr>
+<tr><th scope="row">メタデータ管理（Metadata Management）</th><td>データの意味、構造、出所、来歴などを管理する。画面の数値が何を数えているかを説明できるようにする。</td></tr>
+<tr><th scope="row">データ品質（Data Quality）</th><td>利用目的に適合するデータかを評価し、問題の原因を調べて改善する。欠損や不正な値を検出する。</td></tr>
+</tbody></table></div>
+<figure style="margin:1em 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="dmbok001-figure-title" style="width:100%;height:auto;"><title id="dmbok001-figure-title">データ管理活動の関係を示す教材独自の概念図</title><rect x="8" y="8" width="624" height="284" rx="14" fill="#f0f7f3" stroke="#458a73"/><rect x="24" y="22" width="592" height="46" rx="8" fill="#184d3e"/><text x="320" y="51" text-anchor="middle" fill="white" font-size="19">ガバナンス：方針・責任・意思決定</text><rect x="24" y="90" width="192" height="84" rx="8" fill="white" stroke="#458a73"/><text x="120" y="120" text-anchor="middle" font-size="18" fill="#184d3e">設計</text><text x="120" y="148" text-anchor="middle" font-size="11" fill="#184d3e">アーキテクチャ・モデリング</text><rect x="224" y="90" width="192" height="84" rx="8" fill="white" stroke="#458a73"/><text x="320" y="120" text-anchor="middle" font-size="18" fill="#184d3e">保存・連携</text><text x="320" y="148" text-anchor="middle" font-size="11" fill="#184d3e">運用・統合・マスター／参照</text><rect x="424" y="90" width="192" height="84" rx="8" fill="white" stroke="#458a73"/><text x="520" y="120" text-anchor="middle" font-size="18" fill="#184d3e">利用</text><text x="520" y="148" text-anchor="middle" font-size="11" fill="#184d3e">DWH・BI・文書管理</text><rect x="24" y="192" width="592" height="52" rx="8" fill="#d4e8dd" stroke="#458a73"/><text x="320" y="224" text-anchor="middle" font-size="18" fill="#184d3e">セキュリティ・メタデータ・品質</text><text x="320" y="272" text-anchor="middle" font-size="14" fill="#184d3e">各活動は相互に連携し、利用目的を支える</text></svg><figcaption>図1：学習のために活動を便宜的にまとめた概念図。DAMAの公式図の再現ではなく、順序や組織構造を規定するものでもありません。</figcaption></figure>
+<p>例えば住民数の不一致は、品質だけの問題とは限りません。メタデータによる定義の確認、モデリングによる人物と記録の区別、統合処理の調査、ガバナンスによる責任の明確化などが関係します。11領域はそれぞれ独立した部署を必ず設置するという意味ではなく、問題を多面的に捉えるための知識の地図です。データ倫理やビッグデータなどの横断的な主題も、後の回で取り上げます。</p>
+<h2>実務例：10件の記録は10人なのか</h2>
+<p>まきが受け取った原データのうち、最初の5件を見てみましょう。これは共通演習データの抜粋で、全体は10件です。基準日時は2026年12月1日12時（UTC）です。</p>
+<div style="overflow-x:auto;"><table><caption>住民原データの抜粋</caption><thead><tr><th scope="col">記録ID</th><th scope="col">氏名</th><th scope="col">生年月日</th><th scope="col">世界ID</th></tr></thead><tbody><tr><td>R001</td><td>ALEX</td><td>1990-04-12</td><td>MATRIX-01</td></tr><tr><td>R002</td><td>SAM</td><td>1988-09-20</td><td>MATRIX-01</td></tr><tr><td>R003</td><td>ALEX</td><td>1990-04-12</td><td>REAL-01</td></tr><tr><td>R004</td><td>RIN</td><td>未登録</td><td>MATRIX-02</td></tr><tr><td>R005</td><td>KAI</td><td>2099-01-01</td><td>MATRIX-01</td></tr></tbody></table></div>
+<p>R001とR003は氏名と生年月日が一致しています。しかし同一人物かどうかはまだ確認できていません。R004は欠損、R005は教材基準日に対して未来の生年月日です。どちらも調査対象ですが、正しい値はこの表だけでは決められません。まきは原データをそのまま保管し、次のように事実と未確認事項を分けます。</p>
+<div style="overflow-x:auto;"><table><caption>最初の課題整理表</caption><thead><tr><th scope="col">確認した事実</th><th scope="col">次の確認事項</th><th scope="col">関連領域</th></tr></thead><tbody><tr><td>原データは10行</td><td>画面の指標の定義、集計対象・時点</td><td>メタデータ、BI</td></tr><tr><td>R001とR003の氏名・生年月日が一致</td><td>本人確認の証拠、記録の出所</td><td>マスターデータ、品質</td></tr><tr><td>欠損と未来日がある</td><td>入力ルール、正しい値の確認方法</td><td>品質、ガバナンス</td></tr></tbody></table></div>
+<p>同じ考え方は、企業の顧客台帳や学校の生徒情報、製造業の部品マスターにも応用できます。まず何を数えているのか、どのデータを使ったのか、誰が責任を持つのかを整理すると、修正すべき箇所が見えてきます。問題を発見した人が勝手に原本を書き換えるのではなく、確認と承認を経て修正することが大切です。</p>
+<h2>理解度チェック</h2>
+<p>以下は本シリーズ独自の練習問題です。公式試験問題ではありません。</p>
+<h3>問題1</h3><p>DAMA-DMBOKとCDMPの関係として最も適切なものは？</p><ol type="A"><li>DAMA-DMBOKは資格の名称で、CDMPはデータベース製品である。</li><li>DAMA-DMBOKは知識体系で、CDMPはデータ管理に関する資格認定である。</li><li>DAMA-DMBOKはSQLの実装規格で、CDMPはその準拠認証である。</li><li>DAMA-DMBOKを購入すればCDMP資格が自動的に認定される。</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：両者の位置付けが違う。CDMPは製品ではない。</li><li>B：正解。知識体系を学ぶことと資格認定を受けることは区別する。</li><li>C：SQLはデータ管理の一部であり、DMBOKの対象はもっと広い。</li><li>D：書籍の購入だけでは資格認定の条件を満たさない。</li></ul></details>
+<h3>問題2</h3><p>住民情報の修正ルールを誰が承認するか決まっていない。最初に取り組むべきことは？</p><ol type="A"><li>承認者を決めず、全員に更新権限を付与する。</li><li>古い記録を一律に削除する。</li><li>データガバナンスの観点から責任と決定権を明確にする。</li><li>データベースの容量を増やす。</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：権限を広げても決定責任の不明確さは解消しない。</li><li>B：削除の可否は保存要件や証拠に基づく判断が必要である。</li><li>C：正解。誰がルールを決定し、誰が実行するかを整理する。</li><li>D：容量増加は承認責任の問題を直接解決しない。</li></ul></details>
+<h3>問題3</h3><p>原データに10行あり、レコードIDはすべて異なる。この時点で確実に言えることは？</p><ol type="A"><li>10件の異なるレコードがある。人物数は追加確認が必要である。</li><li>必ず10人の住民が存在する。</li><li>氏名が一致するレコードはすべて同じ人物である。</li><li>異なる世界IDなら必ず別人である。</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。レコードIDの一意性と実在する人物の一意性は異なる。</li><li>B：一人が複数の記録を持つ可能性がある。</li><li>C：同姓同名の別人が存在し得る。</li><li>D：世界の違いだけで人物の同一性を判断できない。</li></ul></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+  <div class="dialogue-line dialogue-line--maki">
+    <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" />
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>DMBOKはデータを保存する技術だけでなく、組織全体で信頼できるデータを管理するための知識体系なんですね。CDMPはその知識を学ぶ資格認定の仕組みなんだと分かりました。</p></div>
+  </div>
+  <div class="dialogue-line dialogue-line--ai">
+    <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" />
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。11の知識領域を地図として使い、目的や責任、データの意味を確認することが重要だ。10行を10人と決めつけないようにしよう。</p></div>
+  </div>
+  <div class="dialogue-line dialogue-line--maki">
+    <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" />
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>ところで、10という数字だけでは何を数えたか分かりませんね。データと情報って、どう違うのでしょうか？</p></div>
+  </div>
+  <div class="dialogue-line dialogue-line--ai">
+    <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" />
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はその違いを考えよう。数値に意味や文脈を与えることが、データを役立つ資産にする第一歩になる。</p></div>
+  </div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
+</article>

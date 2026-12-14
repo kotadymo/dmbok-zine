@@ -13,8 +13,12 @@
 - [共通ケース設計](docs/case-baseline.md)
 - [演習データ仕様](data/README.md)
 
-記事本文・各話アイキャッチは未制作。公開資料照合・共通データ・全70話詳細設計・キャラクターアイコン2枚を登録済み。外観・画像URLは確定、支援AIの呼称は「支援ナビゲーター」。原典本文照合、検算、001試作を次のゲートとする。
+第001話の試作原稿を登録済み（ユーザーレビュー待ち）。002〜070と各話アイキャッチは未制作。公開資料照合・共通データ・全70話詳細設計・キャラクターアイコン2枚を登録済み。外観・画像URLは確定、支援AIの呼称は「支援ナビゲーター」。共通データの独立検算23項目は一致。原典本文照合、Python検証スクリプト実行、001レビューを次のゲートとする。
 
 ## キャラクターアイコン
 - [馬木まき](https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png)
 - [データ管理支援AI](https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png)
+
+- [第001話の試作](blog/posts/001-dmbok-introduction.html)
+- [共通データ検算記録](docs/dataset-validation-report.md)
+- [執筆進捗](docs/writing-progress.md)
