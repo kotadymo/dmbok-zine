@@ -1,0 +1,6 @@
+source_system,source_code,canonical_code,version
+SIM-A,A,ACTIVE,1
+SIM-A,ACTIVE,ACTIVE,1
+SIM-B,ACTIVE,ACTIVE,1
+SIM-B,INACTIVE,INACTIVE,1
+REAL,ACTIVE,ACTIVE,1

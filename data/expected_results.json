@@ -1,0 +1,78 @@
+{
+  "baseline": "2026-12-01T12:00:00Z",
+  "raw_records": 10,
+  "exact_name_birth_candidate_pairs": [
+    [
+      "R001",
+      "R003"
+    ],
+    [
+      "R009",
+      "R010"
+    ]
+  ],
+  "verified_match_pairs": [
+    [
+      "R001",
+      "R003"
+    ]
+  ],
+  "verified_distinct_pairs": [
+    [
+      "R009",
+      "R010"
+    ]
+  ],
+  "provisional_single_records": [
+    "R002",
+    "R006",
+    "R008"
+  ],
+  "resolved_person_count_including_provisional": 9,
+  "quality": {
+    "Q01": [
+      9,
+      10
+    ],
+    "Q02": [
+      8,
+      9
+    ],
+    "Q03": [
+      9,
+      10
+    ],
+    "Q04": [
+      9,
+      10
+    ],
+    "Q05": [
+      9,
+      10
+    ],
+    "Q06": [
+      9,
+      10
+    ],
+    "Q07": [
+      9,
+      10
+    ]
+  },
+  "event_count": 5,
+  "event_amount_sum": 58,
+  "distinct_event_persons": 3,
+  "latest_change": {
+    "record_id": "R006",
+    "sequence": 2,
+    "status": "INACTIVE"
+  },
+  "expired_document_candidates": [
+    "D001:1"
+  ],
+  "birth_date_lineage_descendants": [
+    "staging.birth_date",
+    "master.birth_date",
+    "bi.age_band"
+  ]
+}

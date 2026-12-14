@@ -1,0 +1,5 @@
+doc_id,version,category,retention_until,legal_hold,owner_role
+D001,1,POLICY,2026-11-30,0,OWNER
+D001,2,POLICY,2028-12-31,0,OWNER
+D002,1,AUDIT,2026-11-30,1,AUDITOR
+D003,1,MAPPING,2027-12-31,0,STEWARD

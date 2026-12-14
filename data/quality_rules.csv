@@ -1,0 +1,8 @@
+rule_id,dimension,description,denominator,target_pct
+Q01,Completeness,birth_date is populated,10,100
+Q02,Validity,birth_date is not after 2026-12-01 (nonmissing only),9,100
+Q03,Integrity,world_id exists in worlds,10,100
+Q04,Validity,status is canonical,10,100
+Q05,Timeliness,received within 15 minutes of updated_at,10,100
+Q06,Currency,updated within 30 days of 2026-12-01T12:00:00Z,10,100
+Q07,Consistency,name has no surrounding whitespace,10,100

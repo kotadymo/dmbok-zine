@@ -1,0 +1,6 @@
+upstream,downstream,transform
+residents_raw.birth_date,staging.birth_date,parse_date
+staging.birth_date,master.birth_date,verified_selection
+master.birth_date,bi.age_band,derive_age_band
+residents_raw.status,staging.status,code_mapping
+staging.status,bi.active_records,aggregate

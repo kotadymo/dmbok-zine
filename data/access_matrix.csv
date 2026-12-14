@@ -1,0 +1,7 @@
+role,resource,read,write,approve
+STEWARD,resident_raw,1,0,0
+OWNER,quality_rules,1,1,1
+OPERATOR,resident_raw,1,1,0
+ANALYST,resident_masked,1,0,0
+ANALYST,resident_raw,0,0,0
+AUDITOR,audit_log,1,0,0
