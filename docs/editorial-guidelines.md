@@ -14,20 +14,20 @@ Blogger用HTML。原則3,000〜6,000字（目標4,000〜5,000字）、069は100�
 
 ## キャラクター画像・会話仕様（登録済み）
 - 馬木まき：`https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png`（右向き、左側配置、alt="馬木まきのアイコン"）。
-- データ管理支援AI：`https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png`（左向き、右側配置、alt="データ管理支援AIのアイコン"）。表示名は当面「コード博士」（仮称）。
+- データ管理支援AI：`https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png`（左向き、右側配置、alt="データ管理支援AIのアイコン"）。表示名は「支援ナビゲーター」に統一する。
 - PNGのまま直接URLを使用し、画像の複製やbase64埋め込みはしない。既存シリーズの共通吹き出しCSSと同じクラス構造で、全70話の会話・末尾会話に使用する。
 - アイキャッチでもまきの白い前髪・編み込み・頭上の普通の黒いサングラス、AIの金属オールバック・着用サングラス・機械装甲を維持する。両者の基準画像を参照し、別キャラクター化を避ける。
 - HTML例（001試作で既存CSSとの互換性を確認する）：
 
 ```html
-<div class="dialogue" role="group" aria-label="馬木まきとコード博士の会話">
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
   <div class="dialogue-line dialogue-line--maki">
     <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" />
     <div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>データをどう管理すればいいんですか？</p></div>
   </div>
   <div class="dialogue-line dialogue-line--ai">
     <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" />
-    <div class="dialogue-bubble"><p class="dialogue-message"><strong>コード博士：</strong>まず、何のために使うデータなのかを考えよう。</p></div>
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まず、何のために使うデータなのかを考えよう。</p></div>
   </div>
 </div>
 ```
