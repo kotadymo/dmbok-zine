@@ -52,4 +52,10 @@
 
 ## GitHub
 
-開始時SHAと最終コミット、mainへの反映状況は、コミット・push後にこの節へ追記する。
+開始時SHA `6c928f47dae90413dfd6db21f567c84304b97ff2` からの改稿・レビュー資料は、次の3コミットとして `main` へpushし、リモートSHA `d0d0f35253fe70bc5b2570f9538ab26d06ee8bb9` を確認した。
+
+- `9ca7582` Revise all 70 DMBOK articles and quiz content
+- `d15345d` Add full-series review evidence and validation
+- `d0d0f35` Update DMBOK production status and curriculum mapping
+
+このGitHub反映記録自体は後続コミットとして `main` に追加する。最終リモートSHAは作業完了時の報告に記載する。
