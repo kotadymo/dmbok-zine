@@ -1,0 +1,56 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 046
+Bloggerタイトル: 【DMBOK】MDM・登録方式・集約方式・共存方式・集中方式｜すべての世界に正しい情報を届けよう！【046】
+ファイル名: 046-dmbok-mdm.html
+パーマリンク: 046-dmbok-mdm
+検索向け説明文: 信頼できる人物マスターを作っても、各システムで適切に利用できなければ価値につながりません。今回はマスターデータ管理（MDM）の代表的な実装方式と、確認状態に応じた配信、同期、継続的な運用を学びます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, マスター・参照データ管理, MDM, 登録方式, 集約方式, 共存方式, 集中方式
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: MR06
+使用データ: identity_resolution.csv, change_events.csv
+アイキャッチ案: 統合記録を全世界へ一斉配信しようとするの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-046.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>信頼できる人物マスターを作っても、各システムで適切に利用できなければ価値につながりません。今回はマスターデータ管理（MDM）の代表的な実装方式と、確認状態に応じた配信、同期、継続的な運用を学びます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>統合記録を全世界へ一斉配信しようとする</h2><p>まきは名寄せの結果と属性の訂正候補を管理室の画面に並べた。十件のソース記録は九つの人物IDに対応しており、そのうち三つは暫定単独として管理されている。まきはすべての世界のシステムに同じ人物情報を送れば、これまでの不一致を解消できると思った。</p>
+<p>しかし各世界の担当者からは、今も自分たちのシステムで住民情報を登録しているため、どこで新しい値を確定するのか決めてほしいという意見が出た。分析担当者は統合された情報を参照できればよいが、窓口担当者は日常の登録や変更も行う必要がある。</p>
+<p>支援ナビゲーターは、どのシステムがマスターの責任を持つのか、既存システムをどの程度変更できるかによって構成が異なると説明した。また九つの人物IDすべてを本人確認済みと表示してはならないことも指摘した。まきは段階的な構成案を作り、確認状態と利用目的に応じて配信条件を決めることにした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>人物IDが九つになったので、全員の情報を確定済みとして各世界へ配信できますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>九つのうち三つは暫定単独だ。確認済みの六つについても、すべての属性や利用目的が承認済みとは限らない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>各世界のシステムをすぐに廃止して、中央のマスターだけを更新する方法がよいでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>集中方式は選択肢の一つだ。既存業務や変更の負担に応じて、登録、集約、共存などの方式も比較しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>複数のシステムから更新が届くなら、古い値や再送にも注意が必要ですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。どこで値を確定するかと、どう同期するかを一緒に設計しよう。</p></div></div></div>
+<h2>MDM（Master Data Management）とは</h2><p>MDMは、組織の重要な業務対象について、識別、定義、品質、統合、変更、提供などを管理し、信頼できる情報を利用できるようにする活動です。単一のソフトウェア製品を導入することだけを意味するものではありません。ガバナンス、データ品質、モデル、セキュリティ、統合などの活動と密接に関連します。</p>
+<p>MDMの対象には顧客、製品、取引先などがあり、組織によっては複数の対象領域を管理します。対象ごとに識別方法、情報源、更新の責任、必要な属性、利用条件が異なることがあります。そのため共通の管理原則と領域ごとの設計を組み合わせます。</p>
+<p>MDMではマスターをどこで保持するか、どこで変更を確定するか、他のシステムへどのように情報を提供するかが重要になります。既存のシステムを維持したまま始める構成と、中央の仕組みを主要な登録先とする構成では、導入時の負担や得られる効果が異なります。</p>
+<h2>登録方式と集約方式</h2><p>登録方式（Registry Style）は、複数の情報源にある記録の識別子や対応関係を管理し、同じ業務対象を見つけられるようにする構成です。元の属性情報は主に各情報源に保持され、必要な情報を参照する構成が考えられます。</p>
+<p>例えば人物IDと各ソースのrecord_idの対応を管理すれば、元のシステムを大きく変更せずに対象の関係を整理できる場合があります。一方、属性の取得が複数のシステムに依存するため、応答時間や可用性、情報の鮮度を確認する必要があります。</p>
+<p>集約方式（Consolidation Style）は、複数の情報源からマスターデータを集め、照合や統合を行った情報を主に参照や分析へ提供する構成です。既存システムが引き続き情報を登録し、中央では共通の情報を生成する方法が考えられます。</p>
+<p>集約方式では、統合結果を元システムへ書き戻さない構成もあります。この場合、分析側で信頼できる情報を得られても、元システムの値が自動的に訂正されるわけではありません。取得時点や反映の遅延、訂正の責任を明確にします。</p>
+<h2>共存方式と集中方式</h2><p>共存方式（Coexistence Style）は、中央のマスターと既存のシステムが共存し、必要に応じて情報を双方向に同期する構成です。段階的な導入や既存業務を維持する場合に検討できますが、複数の更新元が存在するため、競合や変更の順序、責任の管理が複雑になる可能性があります。</p>
+<p>例えばある属性について中央のマスターが承認済みの値を提供し、別の属性については特定の元システムが変更の責任を持つという設計が考えられます。どちらの値を優先するかを、単純な到着順や最終更新時刻だけで決めないようにします。</p>
+<p>集中方式（Centralized Style、トランザクション型と呼ばれることもある）は、中央の仕組みをマスターの主要な登録・変更の場所とし、他のシステムがその情報を利用する構成です。変更を一元的に管理しやすくなる場合がありますが、既存システムの改修、業務手順の変更、中央基盤への依存などを検討する必要があります。</p>
+<p>これらの方式は代表的な分類であり、製品や設計資料によって名称や境界が異なることがあります。実際には領域や属性ごとに方式を組み合わせる構成もあります。方式を選ぶ際には、誰がどの値を確定し、どの方向にデータが流れるかを具体的に確認します。</p>
+<h2>配信・同期・ライフサイクル</h2><p>マスターのライフサイクルには、対象の登録、識別、属性の確認、承認、変更、利用、利用停止、保持や処分などが関係します。情報を配信する際は、利用目的に必要な項目、確認状態、アクセス権限、適用版、更新時点を明確にします。</p>
+<p>確認状態が異なる情報を区別せずに配信すると、受信側が暫定情報を確定情報として利用してしまう可能性があります。本教材ではPROVISIONAL_SINGLEを含む人物対応が存在するため、その状態を保持し、確認済み情報を必要とする業務では利用を制限する案を考えます。</p>
+<p>同期処理では、変更の識別子や順序、再送への対策が必要です。第036話のR006の変更イベントでは、同一IDの再送と別IDの旧版を区別して処理しました。MDMでも、同期の方向や変更の責任に応じて同様の問題を検討します。ただしその演習の状態更新は人物の本人確認とは別の情報です。</p>
+<p>運用では、未確認の件数、照合の例外、変更の処理状況、配信先の適用版、同期の遅延などを確認します。誤った統合や配信が判明した場合に訂正できるよう、出所と変更履歴を保持し、影響を受ける利用先へ適切に通知します。</p>
+<h2>実務例：統合記録を全世界へ一斉配信しようとする</h2><p>identity_resolution.csvの人物IDを重複なしで集計し、確認済みと暫定単独を分けます。配信方針は教材用の案であり、正式な業務承認や配信実行ではありません。</p><div style="overflow-x:auto;"><table><caption>MDM方式の比較</caption><thead><tr><th scope="col">方式</th><th scope="col">主な特徴</th><th scope="col">確認事項</th></tr></thead><tbody><tr><th scope="row">登録</th><td>識別子と対応を管理</td><td>元情報源の可用性</td></tr><tr><th scope="row">集約</th><td>統合情報を参照・分析に提供</td><td>更新の反映時点</td></tr><tr><th scope="row">共存</th><td>中央と既存システムが同期</td><td>更新責任・競合</td></tr><tr><th scope="row">集中</th><td>中央で主要な登録・変更</td><td>移行負担・中央基盤の可用性</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>人物対応の確認状態</caption><thead><tr><th scope="col">区分</th><th scope="col">人物ID</th><th scope="col">件数</th></tr></thead><tbody><tr><th scope="row">確認済み対応</th><td>P001、P004、P005、P007、P009、P010</td><td>6</td></tr><tr><th scope="row">暫定単独</th><td>P002、P006、P008</td><td>3</td></tr><tr><th scope="row">合計</th><td>重複なしの人物ID</td><td>9</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>配信条件案</caption><thead><tr><th scope="col">用途</th><th scope="col">条件</th></tr></thead><tbody><tr><th scope="row">本人確認を要する処理</th><td>確認状態と必要属性の証拠を確認</td></tr><tr><th scope="row">暫定情報を許容する分析</th><td>暫定を明示し集計条件を説明</td></tr><tr><th scope="row">元システムの訂正</th><td>正式承認・更新責任・同期条件を確認</td></tr><tr><th scope="row">例外の調査</th><td>権限を限定し原本と出所を保持</td></tr></tbody></table></div><p>今回の共通ケースでは、識別対応を管理しながら統合情報を分析へ提供する登録・集約方式の組み合わせを初期案とします。既存システムへの書き戻しが必要になった場合は、共存方式や集中方式を含めて再検討します。これは移行負担を抑えるための教材上の選択であり、実際のシステム要件や費用を測定した結果ではありません。</p>
+<p>九つの人物IDのうち六つは確認済み対応、三つは暫定単独です。六つのIDについても全属性が確認済みという意味ではありません。配信時には必要な属性の確認状態と利用条件を評価します。</p>
+<p>ここまでで、対象の識別、属性の採用、参照データ管理、提供の構成を学びました。次の章では、人物マスターや取引を用いて過去の利用状況をどのように分析するかを考えます。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>既存の元システムを維持し、主に対象の識別子と対応関係を管理する方式は？</p><ol type="A"><li>登録方式</li><li>集中方式のみ</li><li>バックアップ方式</li><li>非正規化方式</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。Registry Styleの特徴である。</li><li>B：中央で主要な登録や変更を行う構成である。</li><li>C：復旧用の仕組みである。</li><li>D：モデル設計の方法である。</li></ul></details>
+<h3>問題2</h3><p>中央と既存システムが双方向に同期する構成で特に確認するべきことは？</p><ol type="A"><li>すべての原本を消す方法</li><li>更新責任・競合・順序</li><li>人物IDを毎回変更する方法</li><li>監査を省略する方法</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：原本保全が必要である。</li><li>B：正解。複数更新元の整合を管理する。</li><li>C：識別の安定性を損なう。</li><li>D：変更の追跡が必要である。</li></ul></details>
+<h3>問題3</h3><p>九つの人物IDを配信する際の適切な判断は？</p><ol type="A"><li>全九件を確認済みとして提供</li><li>暫定三件を無条件で削除</li><li>六件の全属性を正しいと断定</li><li>確認状態と利用目的に応じて配信条件を設ける</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：三件は暫定単独である。</li><li>B：調査や分析に必要な情報を失う。</li><li>C：属性ごとの証拠が必要である。</li><li>D：正解。利用者が確認状態を誤解しないようにする。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>MDMではマスターを作るだけでなく、登録や更新、配信の責任と仕組みを決める必要があるんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。確認状態を保持し、業務の条件に合う方式を選ぼう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>今の人物情報が分かったら、過去のイベントもそのまま集計できるのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回からはデータウェアハウスとBI編だ。業務処理と分析の違いから学ぼう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>
