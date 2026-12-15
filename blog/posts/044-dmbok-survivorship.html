@@ -1,0 +1,57 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 044
+Bloggerタイトル: 【DMBOK】サバイバーシップ・属性別採用ルール・証拠と時点｜どのデータを正しい情報として採用する？【044】
+ファイル名: 044-dmbok-survivorship.html
+パーマリンク: 044-dmbok-survivorship
+検索向け説明文: 名寄せで人物の対応を確認しても、各属性の正しい値が決まるとは限りません。今回は属性ごとに採用する値を決めるサバイバーシップルールを学び、確認証拠を利用した訂正候補を作ります。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, マスター・参照データ管理, サバイバーシップ, 属性別採用ルール, 証拠と時点
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: MR04
+使用データ: residents_raw.csv, verification_evidence.csv, identity_resolution.csv
+アイキャッチ案: 最新の記録に未来の生年月日があるの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-044.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>名寄せで人物の対応を確認しても、各属性の正しい値が決まるとは限りません。今回は属性ごとに採用する値を決めるサバイバーシップルールを学び、確認証拠を利用した訂正候補を作ります。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>最新の記録に未来の生年月日がある</h2><p>まきは人物対応表を作成した後、生年月日の不備を調べ始めた。R005の生年月日は2099年1月1日で、住民原データの基準日時より未来の日付だった。更新時刻は2026年12月1日であり、形式だけを確認すると日付として解釈できる。</p>
+<p>同僚は最新の記録を採用すればよいと提案した。しかし更新時刻が新しいことは、記録された生年月日が正しいことを保証しない。まきは12月3日に届いた確認証拠E005を開いた。そこにはP005の確認済み生年月日として1999年1月1日が記録されていた。</p>
+<p>さらにR004の欠損、R007の未登録世界IDにも対応する証拠が存在した。一方、ALEXの二つの世界IDはそれぞれ確認証拠と一致しており、一方を消す必要はなかった。まきは属性の意味や確認条件に応じて採用する値を決める設計を作り、基準時点の原本と後日確認された訂正候補を別々に保存することにした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>R005は最近更新された記録なのに生年月日が2099年です。最新の値を採用するルールでは困りますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>更新時刻は値の正しさとは別だ。E005には確認済みの1999年1月1日が記録されている。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>R004の欠損もE004で確認でき、R007の世界IDもE007で確認できました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。ただし証拠が得られたのは12月3日だ。12月1日の原本を当時から正しかったように書き換えない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>ALEXの世界IDはどちらを採用しますか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>双方のソース上の所属が確認されている。人物の単一属性に押し込まず、関係として保持しよう。</p></div></div></div>
+<h2>サバイバーシップ（Survivorship）とは</h2><p>サバイバーシップは、複数の情報源や候補値から、統合されたマスターで採用する値を決める考え方です。採用規則は属性ごとに設計されることがあります。例えば氏名、住所、生年月日、連絡先などでは、確認すべき出所や変更の頻度が異なります。</p>
+<p>最も新しいレコードを丸ごと選択する方式は単純ですが、すべての属性に適切とは限りません。新しく更新された記録の一部に誤りがある場合や、以前の確認済みの値が依然として有効な場合があるためです。属性単位で確認状態や出所を評価する方法が考えられます。</p>
+<p>サバイバーシップは人物の同一性を決める照合とは異なる作業です。同じ人物であることが確認された後でも、属性の値が不明であったり、複数の値がそれぞれ異なる時点で正しかったりする場合があります。採用ルールによって不確実性を隠さないことが重要です。</p>
+<p>また採用しなかった値をすべて捨てる必要はありません。元の値や出所、適用規則を保持すれば、後日訂正が必要になった際に経緯を調査できます。</p>
+<h2>属性別の採用ルール</h2><p>採用規則の例には、信頼できる情報源の優先、確認済み証拠の優先、最新の有効値の採用、空欄ではない値の優先などがあります。いずれも適用条件が必要であり、単独の規則が常に正しい結果を生むわけではありません。</p>
+<p>信頼できる出所を優先する場合は、どの属性についてその出所を信頼できるのかを定義します。最新値を選ぶ場合は、何の時刻を比較するのかを確認します。更新時刻と有効開始時刻は異なる場合があります。空欄を避ける規則も、誤った値が入力されている場合には適切ではありません。</p>
+<p>例えば生年月日は、通常は頻繁に変更される属性ではありません。確認済み証拠がある場合、その証拠と人物対応を確認して採用候補を作る方法が適しています。一方、住所は時点によって変化するため、単に一つの値を残すだけでは過去の状態を説明できない可能性があります。</p>
+<p>採用規則には優先順位だけでなく、同順位の値が競合する場合、証拠がない場合、値が許容条件を満たさない場合の処理も必要です。自動で決められない場合には、保留や人による審査へ進める設計が考えられます。</p>
+<h2>時点と出所を維持する</h2><p>本教材の原データは12月1日12:00 UTCを基準とするスナップショットです。確認証拠のreviewed_atは12月3日10:00 UTCです。後から確認された事実によって訂正候補を作ることはできますが、当初から訂正済みだったと扱うことはできません。</p>
+<p>業務上の有効時点と、情報がシステムに記録された時点を区別する設計が必要になる場合があります。例えば過去から存在していた正しい生年月日を後日確認する場合、値が表す事実と確認された時点が異なります。どの時点の情報を利用した結果かを説明できるようにします。</p>
+<p>出所を管理するには、元のrecord_id、証拠ID、確認時刻、採用規則の版、変更前後の値、承認状態などを関連付ける方法があります。今回は証拠CSVに記載された値だけを使用し、証拠に存在しない属性を確認済みとしません。</p>
+<p>例えば氏名の前後の空白を除く標準化は、本人確認済みの氏名に訂正することとは異なります。状態コードの変換も、対応表に基づく意味の標準化です。証拠による訂正と機械的な変換を区別して記録すると、改善の根拠を説明しやすくなります。</p>
+<h2>複数の値が正しい場合と承認</h2><p>同一人物について複数の値が存在する理由は、必ずしも誤りではありません。住所の履歴、複数の連絡先、複数組織との関係など、業務上複数の値を保持する必要がある場合があります。</p>
+<p>ALEXのR001とR003は同じ人物P001に対応しますが、それぞれMATRIX-01とREAL-01という世界との関係を持ちます。今回の確認証拠も両方の値に対応しています。この情報を人物の唯一のworld_idとして一方に統一すると、ソース上の関係を失います。</p>
+<p>採用規則を設計する際には、属性として一つの値を持つべき情報と、複数の関係や履歴として保持すべき情報を区別します。データモデルや業務定義との整合を確認することが重要です。</p>
+<p>まきの役割は確認証拠を用いた訂正案の作成です。業務オーナーが必要な判断を行い、技術担当者が承認された変更を実装するという責任分担を維持します。教材上の確認証拠が存在することは、本番の更新承認が得られたことを意味しません。</p>
+<h2>実務例：最新の記録に未来の生年月日がある</h2><p>確認証拠に基づく訂正候補を三件作ります。元の値と採用候補を比較し、証拠IDを記録します。原データの更新時刻・受取時刻は変更しません。</p><div style="overflow-x:auto;"><table><caption>証拠による訂正候補</caption><thead><tr><th scope="col">記録</th><th scope="col">属性</th><th scope="col">原本の値</th><th scope="col">採用候補</th><th scope="col">証拠</th></tr></thead><tbody><tr><th scope="row">R004</th><td>birth_date</td><td>欠損</td><td>1996-07-07</td><td>E004</td></tr><tr><th scope="row">R005</th><td>birth_date</td><td>2099-01-01</td><td>1999-01-01</td><td>E005</td></tr><tr><th scope="row">R007</th><td>world_id</td><td>MATRIX-99</td><td>MATRIX-02</td><td>E007</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>P001の世界との関係</caption><thead><tr><th scope="col">元記録</th><th scope="col">人物ID</th><th scope="col">世界ID</th><th scope="col">証拠</th></tr></thead><tbody><tr><th scope="row">R001</th><td>P001</td><td>MATRIX-01</td><td>E001</td></tr><tr><th scope="row">R003</th><td>P001</td><td>REAL-01</td><td>E003</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>採用規則案</caption><thead><tr><th scope="col">属性・情報</th><th scope="col">判断条件</th></tr></thead><tbody><tr><th scope="row">生年月日</th><td>確認証拠を優先し、未来日や欠損を検査</td></tr><tr><th scope="row">所属世界</th><td>ソースごとの確認結果を関係として保持</td></tr><tr><th scope="row">氏名</th><td>表記標準化と本人確認を区別</td></tr><tr><th scope="row">状態</th><td>対応表と変更の適用時点を確認</td></tr><tr><th scope="row">証拠なし</th><td>未確認として保持し推測補完しない</td></tr></tbody></table></div><p>R005の採用候補は1999年1月1日です。年を機械的に100年引いた結果ではなく、E005に記載された確認済みの値です。R004とR007もそれぞれ独立確認された値を用います。今回の演習は三件の訂正候補を作る段階であり、原本の変更は行いません。</p>
+<p>後の品質管理編では、この証拠を利用して改善候補の品質を再測定します。ただし到着遅延や情報の古さは、属性を訂正しただけでは改善されません。過去の時刻を書き換えずに、処理や再取得の改善を検討する必要があります。</p>
+<p>また確認済みの生年月日があっても、すべての属性が確認済みとは限りません。採用した値ごとに根拠と状態を管理します。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>R005の生年月日の採用候補を決める根拠は？</p><ol type="A"><li>最新更新時刻だけ</li><li>2099年から機械的に100年引く</li><li>確認証拠E005の値</li><li>他人の生年月日の平均</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：新しさは正しさを保証しない。</li><li>B：根拠のない推測である。</li><li>C：正解。独立確認された1999-01-01を使用する。</li><li>D：本人の事実を示さない。</li></ul></details>
+<h3>問題2</h3><p>P001の二つの世界IDはどう管理するか？</p><ol type="A"><li>確認されたソースごとの関係を保持する</li><li>必ず一つに統一する</li><li>両方を削除する</li><li>人物を必ず二人に分離する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。関係の粒度を維持する。</li><li>B：必要な関係が失われる。</li><li>C：確認済み情報を失う。</li><li>D：本人確認結果に反する。</li></ul></details>
+<h3>問題3</h3><p>12月3日の証拠で作った訂正候補の扱いは？</p><ol type="A"><li>12月1日の原本を無断で書き換える</li><li>原本と訂正候補を分け、確認時点と出所を記録する</li><li>受取時刻も最新に書き換える</li><li>全属性を確認済みにする</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：過去の状態を説明できなくなる。</li><li>B：正解。時点と根拠を追跡できるようにする。</li><li>C：過去の到着遅延は改善されない。</li><li>D：証拠が対象とする属性に限定する。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>属性によって採用ルールが違い、最新値が常に正しいとは限らないんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。確認証拠と時点、出所を記録し、複数の関係も必要に応じて保持しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>生年月日だけでなく、状態コードの意味も管理する必要がありますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は参照データのコード体系、階層、版、有効期間を考えよう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>

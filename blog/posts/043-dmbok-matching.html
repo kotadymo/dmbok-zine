@@ -1,0 +1,56 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 043
+Bloggerタイトル: 【DMBOK】名寄せ・決定的照合・確率的照合・エンティティ解決｜この二人は本当に同一人物？【043】
+ファイル名: 043-dmbok-matching.html
+パーマリンク: 043-dmbok-matching
+検索向け説明文: 同じ氏名と生年月日を持つ記録が二組あります。今回はようやく確認証拠が届きます。見た目が似ている記録を候補として抽出することと、同一人物として確定することの違いを学びましょう。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, マスター・参照データ管理, 名寄せ, 決定的照合, 確率的照合, エンティティ解決
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: MR03
+使用データ: residents_raw.csv, verification_evidence.csv, identity_resolution.csv
+アイキャッチ案: 二組の一致候補に確認証拠が届くの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-043.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>同じ氏名と生年月日を持つ記録が二組あります。今回はようやく確認証拠が届きます。見た目が似ている記録を候補として抽出することと、同一人物として確定することの違いを学びましょう。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>二組の一致候補に確認証拠が届く</h2><p>12月3日、管理室に独立した本人確認の結果が届いた。まきは以前から調べていたALEXの二つの記録を表示した。R001とR003は異なるシステムに登録され、世界IDも異なるが、氏名と生年月日は一致している。さらにRENという名前のR009とR010も、氏名と生年月日が一致していた。</p>
+<p>まきは二組とも同じ人物ではないかと考えた。ところが確認証拠を比較すると、ALEXの二件は同じ確認済み人物IDであるP001に対応し、RENの二件はそれぞれP009とP010という異なる人物IDに対応していた。見た目が同じ二組で、結論は正反対だった。</p>
+<p>支援ナビゲーターは、候補を探すための条件と同一性を判断する条件を分けるよう助言した。まきは確認証拠がない三件についても、他の記録と一致しなかったことだけを理由に、本人確認済みとすることはできないと理解した。原本の十件を残しながら、人物への対応関係を別の表に記録することにした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>ALEXもRENも氏名と生年月日が一致します。二組とも結合してよいと思っていました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>確認証拠を見よう。E001とE003はP001を示すが、E009とE010は別々の人物IDを示している。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>同じ照合条件でも、同一人物と別人の両方が含まれるんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。候補抽出は調査の入口であり、本人確認そのものではない。誤結合と未結合の両方を考えよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>証拠がない三件は、それぞれ別のIDを持たせても確認済みにはできませんね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。暫定単独と明示して、根拠が得られたら再評価できるようにする。</p></div></div></div>
+<h2>名寄せとエンティティ解決</h2><p>名寄せは、複数の記録から同じ対象に対応するものを見つけ、関係を整理する活動です。エンティティ解決（Entity Resolution）は、異なる記録が現実世界の同じ対象を表すか判断する問題として扱われます。顧客、製品、企業などのマスターデータ管理でも重要になります。</p>
+<p>同じ対象が異なる名前で登録されることもあれば、異なる対象が同じ名前を持つこともあります。表記の一致や不一致だけでは対象の同一性を判断できない場合があります。例えば氏名の前後の空白を除く処理は比較しやすくするために有効ですが、その処理自体は本人確認ではありません。</p>
+<p>名寄せの処理では、比較対象の定義、比較用の標準化、候補の抽出、照合、判定、例外審査、結果の記録などを設計します。対象の数が多い場合にはすべての組み合わせを比較すると負担が大きいため、特定の属性を用いて候補を絞るブロッキングなどを検討することがあります。ただし絞り込み条件が厳しすぎると、本来比較すべき組が漏れる可能性があります。</p>
+<h2>決定的照合（Deterministic Matching）</h2><p>決定的照合は、明示的な一致条件や規則によって照合を行う方法です。例えば信頼できる識別子が一致する場合や、特定の属性の組が定められた条件を満たす場合に候補または一致と判定する方法があります。</p>
+<p>規則が明確であれば判定理由を説明しやすく、再現性を確保しやすいという利点があります。一方、入力値の誤りや表記の違い、識別子の再利用などによって、本来同じ対象である記録を見逃す可能性があります。</p>
+<p>また決定的という名称は、判定が必ず現実の真実と一致することを意味しません。氏名と生年月日が完全一致するという規則も決定的な比較ですが、本教材のRENのように異なる人物が同じ条件を満たす場合があります。規則の根拠と適用範囲が重要です。</p>
+<p>今回の演習では氏名と生年月日の一致を候補抽出条件とし、独立確認された人物IDを判断の証拠として使用します。確認証拠がない場合は、この条件だけで同一人物として確定しません。</p>
+<h2>確率的照合（Probabilistic Matching）と類似度</h2><p>確率的照合は、複数の属性の一致や不一致について、その情報が同一対象である可能性をどの程度支持するか評価する方法です。例えばよくある氏名の一致と、識別力が高い属性の一致では、証拠としての意味が異なる場合があります。</p>
+<p>文字列の類似度を用いて表記の違いを比較する方法もあります。ただし類似度スコアは、それだけで同一人物である確率を表すものではありません。確率として解釈するためにはモデルの仮定や推定、校正などを確認する必要があります。</p>
+<p>照合結果を自動一致、要審査、不一致などに分けるため、しきい値を設けることがあります。しきい値は誤結合や未結合の影響、確認に必要な費用、データの性質などに応じて決めます。本人に重大な影響を与える用途では、より慎重な確認が求められる場合があります。</p>
+<p>今回の十件については独立した確認証拠が存在するため、確率的なモデルを学習したり、スコアから本人の同一性を推定したりする必要はありません。確率的照合は比較手法の一つとして理解し、実際に計算していない確率を表示しないようにします。</p>
+<h2>誤結合・未結合と判定結果の管理</h2><p>誤結合（False Match）は、異なる対象を同じ対象として結合する問題です。例えばRENの二件を一人として扱うと、異なる人物の情報や取引が混ざる可能性があります。プライバシーや業務判断にも影響を及ぼし得ます。</p>
+<p>未結合（Missed Match）は、同じ対象に対応する記録を別々の対象として扱ったままにする問題です。例えばALEXの二件を独立した人物として数えると、人数や利用状況を誤って集計する可能性があります。どちらの問題も、単にマスターの行数だけを見て発見できるとは限りません。</p>
+<p>照合の品質を評価する際は、確認済みの正解データを用いて、正しい一致、誤結合、未結合などを確認する方法があります。ただし未確認の対象を正解データとみなさないことが重要です。今回の二組だけで、組織全体の照合精度を一般化することはできません。</p>
+<p>判定結果はソース記録と人物IDの対応、判定状態、証拠の識別子などとともに管理します。誤りが判明した場合には関連する対応や派生データを修正できるよう、元の記録を維持します。</p>
+<h2>実務例：二組の一致候補に確認証拠が届く</h2><p>12月3日10:00 UTCに確認されたverification_evidence.csvを用い、二組の候補と全10件の対応を検算します。証拠は教材上の独立確認結果として扱います。</p><div style="overflow-x:auto;"><table><caption>二組の候補判定</caption><thead><tr><th scope="col">候補</th><th scope="col">確認証拠</th><th scope="col">判定</th></tr></thead><tbody><tr><th scope="row">R001 / R003</th><td>E001 / E003：P001 / P001</td><td>同一人物</td></tr><tr><th scope="row">R009 / R010</th><td>E009 / E010：P009 / P010</td><td>別人</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>人物対応の結果</caption><thead><tr><th scope="col">record_id</th><th scope="col">person_id</th><th scope="col">判定状態</th><th scope="col">証拠</th></tr></thead><tbody><tr><th scope="row">R001</th><td>P001</td><td>VERIFIED_MATCH</td><td>E001</td></tr><tr><th scope="row">R002</th><td>P002</td><td>PROVISIONAL_SINGLE</td><td>なし</td></tr><tr><th scope="row">R003</th><td>P001</td><td>VERIFIED_MATCH</td><td>E003</td></tr><tr><th scope="row">R004</th><td>P004</td><td>VERIFIED_SINGLE</td><td>E004</td></tr><tr><th scope="row">R005</th><td>P005</td><td>VERIFIED_SINGLE</td><td>E005</td></tr><tr><th scope="row">R006</th><td>P006</td><td>PROVISIONAL_SINGLE</td><td>なし</td></tr><tr><th scope="row">R007</th><td>P007</td><td>VERIFIED_SINGLE</td><td>E007</td></tr><tr><th scope="row">R008</th><td>P008</td><td>PROVISIONAL_SINGLE</td><td>なし</td></tr><tr><th scope="row">R009</th><td>P009</td><td>VERIFIED_DISTINCT</td><td>E009</td></tr><tr><th scope="row">R010</th><td>P010</td><td>VERIFIED_DISTINCT</td><td>E010</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>集計</caption><thead><tr><th scope="col">項目</th><th scope="col">件数</th></tr></thead><tbody><tr><th scope="row">原記録</th><td>10</td></tr><tr><th scope="row">人物ID</th><td>9</td></tr><tr><th scope="row">確認済み人物ID</th><td>6</td></tr><tr><th scope="row">暫定単独の人物ID</th><td>3</td></tr></tbody></table></div><p>十件の原記録を九つの人物IDに対応させる教材結果が得られました。確認済み人物IDは六つで、P002、P006、P008の三つは暫定単独です。九人全員の本人確認が完了したという意味ではありません。</p>
+<p>もし氏名と生年月日が一致する二組を両方結合していたら、八つのIDに減っていたはずです。そのうちRENの結合は誤りです。逆に両方を分離したままではALEXの対応を見逃します。今回の検算では二組の候補に限って、この違いを確認しました。</p>
+<p>まきは原データを上書きせず、対応表に証拠を残します。次に必要なのは、人物の属性についてどの値を採用するかの判断です。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>氏名と生年月日の完全一致だけで本人を確定することは？</p><ol type="A"><li>常に正しい</li><li>別人を誤結合する可能性がある</li><li>必ず未結合になる</li><li>証拠を不要にする</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：同じ属性を持つ別人が存在し得る。</li><li>B：正解。候補条件と本人確認を区別する。</li><li>C：一致する場合もある。</li><li>D：独立した確認が必要になる。</li></ul></details>
+<h3>問題2</h3><p>R009とR010について証拠から分かることは？</p><ol type="A"><li>同一人物</li><li>どちらもP001</li><li>別々の人物IDに対応する</li><li>生年月日が異なる</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：証拠は異なる人物IDを示す。</li><li>B：P009とP010である。</li><li>C：正解。E009とE010を確認する。</li><li>D：生年月日は一致している。</li></ul></details>
+<h3>問題3</h3><p>九つの人物IDのうち確認済みでない暫定単独は何件か？</p><ol type="A"><li>3</li><li>0</li><li>9</li><li>6</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。P002、P006、P008。</li><li>B：全員確認済みではない。</li><li>C：全人物IDの数である。</li><li>D：確認済み人物IDの数である。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>氏名と生年月日が一致しても、同じ人物とは限らないんですね。ALEXは同一、RENは別人と確認できました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。九つの人物IDには三つの暫定単独が含まれる。原本と証拠を残して管理しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>人物の対応が分かっても、未来の生年月日などはまだ直っていませんね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は属性ごとの採用ルール、サバイバーシップを学ぼう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>
