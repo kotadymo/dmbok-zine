@@ -1,0 +1,65 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 016
+Bloggerタイトル: 【DMBOK】現状・目標アーキテクチャと移行ロードマップ｜新しい世界の設計図を描こう！【016】
+ファイル名: 016-dmbok-architecture-roadmap.html
+パーマリンク: 016-dmbok-architecture-roadmap
+検索向け説明文: 理想的なデータ構成を描けても、既存の業務を止めずに移行できるとは限りません。今回は現状と目標のアーキテクチャを比較し、制約、予算、成果指標を考慮したロードマップを作ります。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データアーキテクチャ, 現状, 目標アーキテクチャと移行ロードマップ
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: DA04
+使用データ: residents_raw.csv, worlds.csv, lineage.csv, quality_rules.csv
+アイキャッチ案: 理想の構成を一度に作ることはできないの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-016.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>理想的なデータ構成を描けても、既存の業務を止めずに移行できるとは限りません。今回は現状と目標のアーキテクチャを比較し、制約、予算、成果指標を考慮したロードマップを作ります。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>理想の構成を一度に作ることはできない</h2><p>まきは世界ごとのデータを適切に受け取り、確認された情報を統合して分析に使える構成案を描いた。原データ、作業領域、統合領域、分析領域が整理され、責任者や品質ルールも関連付けられている。これなら今までの問題を解決できそうだと考えた。</p>
+<p>しかし技術担当者は、すべての処理を一度に作り替えるには時間と費用がかかると説明した。窓口担当者も、既存の住民サービスを止めることはできないという。さらに生年月日や人物の対応を確認するための証拠がまだ揃っていない。まきの設計には目標の構成が描かれていたが、そこへ安全に移るための道筋がなかった。</p>
+<p>支援ナビゲーターは、まず原本の保存と構造の把握から始め、検証可能な処理を段階的に追加するよう提案した。まきは各段階で必要な成果物と完了条件を整理し、確認証拠の取得や業務オーナーの承認を前提条件として明示することにした。理想の図を完成させるだけでは、実際の管理は改善されないのだった。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>新しい構成ができれば品質も改善しそうですが、既存のシステムをすぐに置き換えるのは難しいそうです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>目標の構成と、そこへ移行する計画を区別しよう。まず現状を把握して、何が不足しているかを整理する。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>原データの保存から始めて、作業領域、統合領域、BIの順に整える案を考えました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よい案だが、各段階の完了条件と依存関係を決めよう。確認証拠がなければ人物の対応や生年月日の選択は確定できない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>費用や担当者の負担も考えて、品質が改善したか測定したいです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。計画に予算、制約、評価指標、承認と見直しを含めよう。目標の構成も事業の変化に応じて維持する必要がある。</p></div></div></div>
+<h2>現状（As-Is）と目標（To-Be）</h2><p>現状アーキテクチャは、現在のデータやシステムの構成、関係、管理方法、制約などを記録したものです。現状を理解することで、重複、不整合、責任の不明確さ、連携上の問題などを具体的に把握できます。資料が存在していても実際の構成と一致しているとは限らないため、担当者への確認や利用状況の調査も必要になります。</p>
+<p>目標アーキテクチャは、事業目的や要件を満たすために目指す将来のデータ構成を表します。データの共通定義、配置、連携、品質条件、責任、利用方法などを設計し、組織の関係者が共通の方向性を理解できるようにします。目標は現実的な制約やリスクを考慮し、事業上の必要性と関連付けることが重要です。</p>
+<p>現状と目標の差を整理する活動はギャップ分析（Gap Analysis）と呼ばれます。例えば現状では原データの世界IDに未登録値があり、目標では検証済みの層で有効な参照関係を維持するという差があります。その差を埋めるには、コードの定義、検証処理、例外の隔離、責任と承認の手順などが必要になります。</p>
+<p>ギャップを整理する際は、確認された現状と推測を区別します。設計資料に記述された構成が稼働中であると断定するのではなく、確認状況を明記します。本教材でもrawは実際に演習用CSVが存在しますが、stagingやmaster、BIはこの時点で目標とする構成案として扱います。</p>
+<h2>ロードマップ（Roadmap）と段階的な移行</h2><p>ロードマップは、目標に向けて必要な取り組みを時間的な順序や段階、依存関係とともに整理した計画です。すべての変更を一度に行うのではなく、事業上の重要性、実現可能性、前提条件に応じて段階的な導入を考えます。</p>
+<p>例えば原データを安定して受け取り、元の記録を保持できる状態を先に整えれば、後から変換や品質検査を再実行しやすくなります。次に作業領域でデータの形式や参照値を検査し、例外を記録する仕組みを作ることができます。統合領域では人物の対応や属性の採用条件を明確にし、確認証拠や承認が得られたデータを適切に管理します。</p>
+<p>分析領域では目的に合う粒度や指標の定義を確認し、必要なデータを提供します。統合が完了していない段階でも、ソース記録の件数など限定された指標を提供できる場合があります。ただしそれを確認済みの人物数と混同しないよう、利用上の条件や限界を明示する必要があります。</p>
+<p>移行計画には、データの変換、検証、既存システムとの並行稼働、切替条件、障害時の復旧や切戻しなども含めて考えます。具体的な方法はシステムや業務の要件に応じて設計します。ロードマップは日程を並べるだけでなく、各段階で何を確認すれば次へ進めるかを明確にすることが大切です。</p>
+<h2>制約・費用・指標とアーキテクチャの維持</h2><p>データアーキテクチャの設計には、予算、人員、既存システムの制約、セキュリティ、法的・契約上の条件、処理性能、可用性などが関係します。技術的に可能な構成でも、費用や運用能力が事業上の条件に合わなければ継続できない場合があります。</p>
+<p>費用の評価では、導入時の開発や移行だけでなく、運用、監視、品質管理、教育、保守など継続的な負担も考慮します。便益は業務効率、品質、リスク低減などと関連付けて評価します。第5話で学んだように、試算と実際の改善実績は区別する必要があります。</p>
+<p>設計の成果を評価するために、必要な指標と完了条件を設けます。例えば原データの保持、連携の照合結果、例外の追跡可能性、重要データ要素の品質、指標定義の承認などが候補です。異なる層で異なる分母を使う品質評価では、原データの問題が隔離によって見えなくならないように件数や条件を記録します。</p>
+<p>事業やシステムが変化すれば、目標アーキテクチャや設計原則も見直す必要があります。変更の提案、影響分析、承認、設計資料の更新、実装結果の確認を管理します。アーキテクチャは一度完成させて保管する設計書ではなく、継続的に維持する組織の資産です。</p>
+<figure style="margin:1em 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 347" role="img" aria-labelledby="fig016" style="width:100%;height:auto;"><title id="fig016">現状・目標アーキテクチャと移行ロードマップの考え方</title><rect x="15" y="8" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="28" font-size="16" font-weight="bold" fill="#184d3e">段階1 raw</text><text x="30" y="46" font-size="13" fill="#184d3e">原本・出所・取込件数を保持</text><path d="M320 58v13m-5-5 5 5 5-5" fill="none" stroke="#458a73" stroke-width="2"/><rect x="15" y="75" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="95" font-size="16" font-weight="bold" fill="#184d3e">段階2 staging</text><text x="30" y="113" font-size="13" fill="#184d3e">形式・参照の検証と例外の記録</text><path d="M320 125v13m-5-5 5 5 5-5" fill="none" stroke="#458a73" stroke-width="2"/><rect x="15" y="142" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="162" font-size="16" font-weight="bold" fill="#184d3e">段階3 master</text><text x="30" y="180" font-size="13" fill="#184d3e">確認証拠と承認に基づく統合</text><path d="M320 192v13m-5-5 5 5 5-5" fill="none" stroke="#458a73" stroke-width="2"/><rect x="15" y="209" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="229" font-size="16" font-weight="bold" fill="#184d3e">段階4 BI</text><text x="30" y="247" font-size="13" fill="#184d3e">目的に合う指標と分析データ</text><path d="M320 259v13m-5-5 5 5 5-5" fill="none" stroke="#458a73" stroke-width="2"/><rect x="15" y="276" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="296" font-size="16" font-weight="bold" fill="#184d3e">継続的な維持</text><text x="30" y="314" font-size="13" fill="#184d3e">品質・費用・変更を監視し設計を見直す</text></svg><figcaption>現状・目標アーキテクチャと移行ロードマップの考え方（教材独自の概念図。公式図の再現ではありません。）</figcaption></figure>
+<h2>実務例：理想の構成を一度に作ることはできない</h2><p>共通ケースのraw→staging→master→BIという構成案について、まきが移行ロードマップを作ります。実際の予算や工期は確定していないため、日付を設定せず前提条件と成果物で段階を整理します。</p>
+<div style="overflow-x:auto;"><table><caption>現状と目標のギャップ</caption><thead><tr><th scope="col">対象</th><th scope="col">確認された現状</th><th scope="col">目標案</th></tr></thead><tbody><tr><th scope="row">原データ</th><td>10件、欠損・不正参照あり</td><td>原本を保持し追跡可能にする</td></tr>
+<tr><th scope="row">作業領域</th><td>変換・照合の設計が必要</td><td>形式検査・参照照合・例外記録</td></tr>
+<tr><th scope="row">統合領域</th><td>人物対応と正しい属性は未確定</td><td>証拠・承認に基づく対応と属性管理</td></tr>
+<tr><th scope="row">BI</th><td>指標の定義や粒度を要確認</td><td>用途に適した定義と分析データ</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>段階的なロードマップ案</caption><thead><tr><th scope="col">段階</th><th scope="col">成果物</th><th scope="col">次へ進む条件</th></tr></thead><tbody><tr><th scope="row">1 原本保持</th><td>rawの取込・原本保全</td><td>全10件の記録を照合できる</td></tr>
+<tr><th scope="row">2 検証</th><td>staging・検査・例外一覧</td><td>検査条件と例外処理を確認</td></tr>
+<tr><th scope="row">3 統合</th><td>人物対応・採用規則・master</td><td>確認証拠・承認・暫定扱いの明示</td></tr>
+<tr><th scope="row">4 分析</th><td>BI用データ・指標定義</td><td>粒度と集計条件を確認・承認</td></tr>
+<tr><th scope="row">5 維持</th><td>監視・変更記録・更新手順</td><td>評価結果と見直しの責任を明確化</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>評価指標と制約の例</caption><thead><tr><th scope="col">観点</th><th scope="col">評価・確認条件</th></tr></thead><tbody><tr><th scope="row">原本保全</th><td>入力10件と保持10件の照合</td></tr>
+<tr><th scope="row">品質</th><td>Q01の基準値9/10、Q03の基準値9/10</td></tr>
+<tr><th scope="row">業務継続</th><td>切替条件・切戻し手順を検討</td></tr>
+<tr><th scope="row">費用・資源</th><td>初期費用・運用費・担当工数を見積もる</td></tr></tbody></table></div><p>Q01とQ03はいずれも原データの基準値が9/10です。検証済みの層だけで合格率が上がっても、例外として隔離した件数を記録しなければ全体の改善を正しく評価できません。原データと検証済みデータは別の対象として測定条件を明示します。</p>
+<p>今回のロードマップは設計案であり、実際に移行処理を実行したり、確認済みの人物情報を作成したりしたものではありません。第043〜044話で確認証拠と属性選択を学ぶまでは、未確認の値を推測で確定しません。予算、担当、工期についても業務責任者と技術担当者が検討して決定する必要があります。</p>
+<p>データアーキテクチャ編では、全体構造、共通モデル、流れ、移行計画を学びました。次のデータモデリング編では、こうした設計の中で住民記録や人物、世界などをどのように詳しく表現するかを考えます。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>ギャップ分析の目的は？</p><ol type="A"><li>目標の図だけを作る</li><li>すべての既存データを削除する</li><li>現状と目標の差を明らかにし必要な取り組みを整理する</li><li>費用を評価しない</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：現状と比較できなければ差が分からない。</li><li>B：原本保全や移行要件を無視している。</li><li>C：正解。差と必要な施策を整理する。</li><li>D：制約と費用も判断材料である。</li></ul></details>
+<h3>問題2</h3><p>統合段階へ進む際に必要な条件として適切なのは？</p><ol type="A"><li>確認証拠・採用規則・承認の条件を明確にする</li><li>同名の記録をすべて結合する</li><li>欠損値を推測して埋める</li><li>分析画面の表示だけを確認する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。未確認情報を確定しない。</li><li>B：別人を誤結合する可能性がある。</li><li>C：根拠のない補正である。</li><li>D：統合の条件や品質を確認していない。</li></ul></details>
+<h3>問題3</h3><p>検証済み層の品質合格率が上がった場合、評価として適切なのは？</p><ol type="A"><li>原本の品質も必ず改善したと報告する</li><li>分母や隔離件数は不要である</li><li>以後は品質を測定しない</li><li>原本と検証済み層の対象・例外を区別して評価する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：異なる対象の結果を混同している。</li><li>B：比較と説明に必要である。</li><li>C：継続的な維持が必要である。</li><li>D：正解。指標の定義と対象を明確にする。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>目標の設計図だけではなく、現状との差、前提条件、段階ごとの完了条件を整理する必要があるんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。費用や業務継続も考慮し、設計を継続的に維持しよう。未確認の情報を移行計画だけで確定してはいけない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>次は住民や世界を具体的にどんなデータ構造で表すか知りたいです。同じ対象でも図や表の表現が違いますよね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回からデータモデリング編だ。まず概念・論理・物理というモデルの違いを学ぼう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li><li><a href="https://www.damadmbok.org/dmbok2-revisions">DMBOK2改訂概要</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>

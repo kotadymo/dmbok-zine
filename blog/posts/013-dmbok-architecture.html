@@ -1,0 +1,58 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 013
+Bloggerタイトル: 【DMBOK】データアーキテクチャの目的と重要データ要素｜世界の設計図が見つかりません！【013】
+ファイル名: 013-dmbok-architecture.html
+パーマリンク: 013-dmbok-architecture
+検索向け説明文: データの責任者が決まっても、どこに何のデータが存在し、どの業務で使われているかが分からなければ、組織全体を改善することは難しくなります。今回はデータアーキテクチャと企業アーキテクチャの関係、重要データ要素の考え方を学びます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データアーキテクチャ, データアーキテクチャの目的と重要データ要素
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: DA01
+使用データ: residents_raw.csv, lineage.csv
+アイキャッチ案: 同じ生年月日が別々の画面に存在するの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-013.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>データの責任者が決まっても、どこに何のデータが存在し、どの業務で使われているかが分からなければ、組織全体を改善することは難しくなります。今回はデータアーキテクチャと企業アーキテクチャの関係、重要データ要素の考え方を学びます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>同じ生年月日が別々の画面に存在する</h2><p>ガバナンス会議を終えたまきは、住民の生年月日が欠損している問題を調査するため、仮想都市の管理端末を開いた。住民台帳には生年月日の欄があり、分析用の画面には年齢区分を表示する機能があった。別の担当者は統合基盤でも生年月日を扱う計画があると説明した。</p>
+<p>まきは生年月日という項目が複数の場所に現れることに驚いた。どれが元の記録なのか、どこで形式を変換するのか、どの値が分析に使われるのかが分からない。すべてのシステムの設計書を集めようとしたが、それぞれの担当者は自分のシステムについてしか説明できなかった。</p>
+<p>支援ナビゲーターは、個々のシステムの設計書と組織全体のデータの設計図は目的が違うと指摘した。まきが解決したいのは単に一つの列を修正することではなく、住民に必要なサービスを信頼できるデータで支えることだった。まずどの業務でどのデータが重要なのかを整理し、全体構成を描く必要があった。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>生年月日という項目があちこちにあります。どれか一つを正しくすれば解決すると思っていました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>同じ名前の項目でも意味や処理が異なる場合がある。元の値、変換した値、確認された値、分析用の値を区別しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>全部のデータベースを一つにまとめるのがデータアーキテクチャでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>保存場所を統合することは選択肢の一つに過ぎない。事業の目的に合わせてデータの構造、配置、関係、流れを設計するのが重要だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>それなら年齢確認に必要な生年月日と、世界別の集計に必要な世界IDでは、重要になる理由も違いますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。重要データ要素は利用目的と影響から選ぶ。設計を作る人と業務上の意味を決める人も連携する必要があるよ。</p></div></div></div>
+<h2>データアーキテクチャ（Data Architecture）とは</h2><p>データアーキテクチャは、組織のデータを全体的な視点で捉え、事業目的に適した構造、関係、配置、流れ、管理上の原則などを設計する知識領域です。個々のデータベースのテーブル設計だけではなく、複数の業務やシステムの間でデータをどのように扱うかを考えます。</p>
+<p>例えば住民情報を窓口業務と分析業務で使用する場合、両方が同じ形式のデータを直接使う必要はありません。窓口では個別の記録を確認し、分析では集計用に加工したデータを利用する方法が考えられます。ただし、どちらも元の記録と定義の関係を説明できることが重要です。</p>
+<p>アーキテクチャの成果物には、組織全体のデータモデル、データの配置や流れを示す図、設計原則、現状と目標の構成、移行計画などが含まれます。対象範囲や必要な粒度によって成果物は変わります。図を作ること自体が目的ではなく、設計上の判断を共有し、重複や不整合を減らし、変更の影響を把握できるようにすることが目的です。</p>
+<p>同じ情報を複数の場所に保持することが必ずしも悪いわけではありません。性能、可用性、分析、法的・契約上の要件などによって複製が必要になる場合があります。問題は、複製の目的や更新方法、信頼できる出所、利用条件が分からなくなることです。</p>
+<h2>企業アーキテクチャとの関係</h2><p>企業アーキテクチャ（Enterprise Architecture）は、事業と情報システムを組織全体の観点から整合させる考え方です。ビジネス、データ、アプリケーション、技術などの視点を組み合わせて、組織が目指す状態を実現するための構造を考えます。これらの分類や成果物は採用する枠組みによって異なります。</p>
+<p>ビジネスの視点では、どのようなサービスを誰に提供するか、どの業務能力が必要かを整理します。データの視点では、それを支えるデータの意味や関係、流れを整理します。アプリケーションの視点では業務を支えるシステムや機能を、技術の視点ではそれらを動かす基盤やネットワークなどを考えます。</p>
+<p>例えば正確な住民サービスを事業目的とするなら、住民の識別や年齢確認という業務上の要件を明らかにし、その要件に必要なデータと管理方法を設計します。そのうえでシステムの機能や基盤を選択します。最新の技術を導入してから利用目的を考えるのでは、必要な業務を支えられない可能性があります。</p>
+<p>データアーキテクトは全体のデータ設計を支援しますが、業務上の定義や利用条件を独断で決める役割ではありません。データオーナー、スチュワード、業務担当者、技術担当者などと協力し、ガバナンスで定めた意思決定の仕組みに沿って設計を進めます。</p>
+<h2>重要データ要素（Critical Data Element）</h2><p>重要データ要素（CDE）は、事業目的の達成、重要な判断、リスク管理などのために特に重要なデータ要素として識別するものです。すべての項目を同じ優先度で管理することは現実的でない場合があるため、重要性に応じて定義、品質、責任、来歴などの管理を重点化します。</p>
+<p>重要性は項目名だけで決まりません。生年月日は年齢確認に利用する場合には重要ですが、世界別の記録件数を数えるだけであれば必須とは限りません。世界IDは世界ごとの業務やデータ連携に重要であり、人物の同一性を確認する場合は他の証拠と組み合わせて使います。</p>
+<p>CDEを選定する際は、利用目的、誤りや欠損が与える影響、関連するシステムや利用者、法的・契約上の条件、改善の必要性を整理します。選定した項目については、業務定義、責任者、信頼できる出所、品質条件、アクセス条件などを管理することが有効です。</p>
+<p>重要な項目が増えすぎると重点管理が難しくなります。選定の基準を定め、事業や利用方法の変更に応じて見直します。また重要性が低いと判断した項目についても、必要な安全性や法的義務が免除されるわけではありません。</p>
+<figure style="margin:1em 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-labelledby="fig013" style="width:100%;height:auto;"><title id="fig013">データアーキテクチャの目的と重要データ要素の考え方</title><rect x="15" y="8" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="28" font-size="16" font-weight="bold" fill="#184d3e">事業目的</text><text x="30" y="46" font-size="13" fill="#184d3e">信頼できる住民サービス</text><path d="M320 58v13m-5-5 5 5 5-5" fill="none" stroke="#458a73" stroke-width="2"/><rect x="15" y="75" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="95" font-size="16" font-weight="bold" fill="#184d3e">重要データ要素</text><text x="30" y="113" font-size="13" fill="#184d3e">birth_date・world_idなどを用途別に評価</text><path d="M320 125v13m-5-5 5 5 5-5" fill="none" stroke="#458a73" stroke-width="2"/><rect x="15" y="142" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="162" font-size="16" font-weight="bold" fill="#184d3e">データ設計</text><text x="30" y="180" font-size="13" fill="#184d3e">定義・関係・配置・流れ</text><path d="M320 192v13m-5-5 5 5 5-5" fill="none" stroke="#458a73" stroke-width="2"/><rect x="15" y="209" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="229" font-size="16" font-weight="bold" fill="#184d3e">実装と管理</text><text x="30" y="247" font-size="13" fill="#184d3e">システム・基盤・責任・品質条件</text></svg><figcaption>データアーキテクチャの目的と重要データ要素の考え方（教材独自の概念図。公式図の再現ではありません。）</figcaption></figure>
+<h2>実務例：同じ生年月日が別々の画面に存在する</h2><p>共通データのbirth_dateとworld_idを、年齢確認と世界別記録集計という二つの用途から評価します。原データにはR004の生年月日の欠損、R005の未来日、R007の未登録世界IDがあります。正しい値はこの段階では未確認です。</p>
+<div style="overflow-x:auto;"><table><caption>企業アーキテクチャの視点（教材例）</caption><thead><tr><th scope="col">視点</th><th scope="col">住民サービスへの適用</th></tr></thead><tbody><tr><th scope="row">ビジネス</th><td>必要な住民情報を確認してサービスを提供</td></tr>
+<tr><th scope="row">データ</th><td>住民記録・人物・世界の意味と関係を整理</td></tr>
+<tr><th scope="row">アプリケーション</th><td>入力・照合・集計の機能を設計</td></tr>
+<tr><th scope="row">技術</th><td>保管・連携・実行基盤の条件を設計</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>重要データ要素の候補評価</caption><thead><tr><th scope="col">要素</th><th scope="col">年齢確認</th><th scope="col">世界別記録集計</th><th scope="col">管理上の課題</th></tr></thead><tbody><tr><th scope="row">birth_date</th><td>重要</td><td>通常は直接使用しない</td><td>欠損・未来日・確認証拠</td></tr>
+<tr><th scope="row">world_id</th><td>利用条件による</td><td>重要</td><td>未登録ID・参照一覧</td></tr>
+<tr><th scope="row">record_id</th><td>記録の追跡に重要</td><td>重複確認に重要</td><td>一意性・出所</td></tr></tbody></table></div><p>まきは年齢確認の用途でbirth_date、世界別集計の用途でworld_idを重要データ要素の候補とする案を作ります。これは教材上の評価案であり、正式なCDE指定ではありません。業務オーナーが実際の利用条件や影響を確認して判断する必要があります。</p>
+<p>設計の次の作業では、これらの項目がどこに存在するか、どのシステムから受け取り、どのように加工して使うのかを整理します。個々の値を直す前に構造を理解すれば、修正が別の業務へ与える影響も検討しやすくなります。企業の顧客情報や製造業の部品台帳でも同じ考え方を利用できます。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>データアーキテクチャの目的として最も適切なのは？</p><ol type="A"><li>全データを必ず一つのDBに保存する</li><li>事業目的に合うデータの構造・配置・関係を設計する</li><li>分析担当者が全標準を独断で決める</li><li>データの保存量だけを増やす</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：物理統合は選択肢の一つに過ぎない。</li><li>B：正解。組織全体のデータ設計を事業と整合させる。</li><li>C：業務判断には責任と承認が必要である。</li><li>D：量だけでは価値や整合性を確保できない。</li></ul></details>
+<h3>問題2</h3><p>重要データ要素を識別する際に重要なのは？</p><ol type="A"><li>利用目的と誤り・欠損による影響を評価する</li><li>列名が長い順に選ぶ</li><li>すべての項目を同じ優先度にする</li><li>保存容量が最大の列だけを選ぶ</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。重要性は業務やリスクとの関係で判断する。</li><li>B：名称の長さは重要性を示さない。</li><li>C：重点管理の目的を失う。</li><li>D：容量は業務上の重要性とは異なる。</li></ul></details>
+<h3>問題3</h3><p>企業アーキテクチャとデータアーキテクチャの関係は？</p><ol type="A"><li>互いに関係しない</li><li>データアーキテクチャが全業務の決定権を持つ</li><li>技術基盤が決まればデータの意味は不要になる</li><li>事業・アプリケーション・技術などの視点とデータ設計を整合させる</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：組織全体の設計には連携が必要である。</li><li>B：業務側の決定責任を無視している。</li><li>C：データの意味や利用要件は必要である。</li><li>D：正解。複数の視点を整合させる。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>データアーキテクチャは単にデータベースを一つにすることではなく、事業目的に合う全体の設計を考えることなんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。重要データ要素も利用目的と影響で選び、業務側の責任者と設計を進めよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>住民、世界、記録という言葉が担当者によって違う意味で使われている気がします。全体で共通のモデルは作れないのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はエンタープライズデータモデルを使って、組織全体のデータの意味と関係を整理しよう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li><li><a href="https://www.damadmbok.org/dmbok2-revisions">DMBOK2改訂概要</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>

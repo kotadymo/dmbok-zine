@@ -1,0 +1,61 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 014
+Bloggerタイトル: 【DMBOK】エンタープライズデータモデルと共通語彙｜世界はどんなデータでできている？【014】
+ファイル名: 014-dmbok-enterprise-model.html
+パーマリンク: 014-dmbok-enterprise-model
+検索向け説明文: 組織の各部門が同じ言葉を使っていても、同じ対象を表しているとは限りません。今回はエンタープライズデータモデルを使って、データの共通語彙、主題領域、粒度、関係を整理する方法を学びます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データアーキテクチャ, エンタープライズデータモデルと共通語彙
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: DA02
+使用データ: worlds.csv, residents_raw.csv
+アイキャッチ案: 住民という言葉の意味が一致しないの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-014.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>組織の各部門が同じ言葉を使っていても、同じ対象を表しているとは限りません。今回はエンタープライズデータモデルを使って、データの共通語彙、主題領域、粒度、関係を整理する方法を学びます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>住民という言葉の意味が一致しない</h2><p>まきは各世界の担当者から、住民情報に関する設計資料を集めた。仮想都市Aの担当者は、一つの登録記録を一人の住民として扱っていた。現実世界管理区域の担当者は、世界をまたいで登録される人物を一つの対象として扱いたいと言う。分析担当者は、世界別の登録件数を集計したいと説明した。</p>
+<p>全員が住民という言葉を使っているのに、数えたいものが違っている。まきは、どの定義が正しいのか一つに決めようとした。しかし支援ナビゲーターは、それぞれの業務に必要な対象を区別して表現するよう助言した。人物と登録記録はどちらも管理すべき対象であり、一方をなくす必要はない。</p>
+<p>まきは大きな画面に「世界」「ソース住民記録」「人物」という三つの枠を描いた。世界と記録の関係は原データから調べられるが、記録と人物の対応を確定するには追加の確認が必要だ。まきは、確認できた現状と将来の設計案を別に記録することにした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>全員が住民と言っているのに、人数と登録件数が混ざっています。言葉を一つに統一すればよいのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>曖昧な一語に統一するより、異なる対象を区別する共通語彙を作ろう。人物とソース住民記録は別の概念だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>世界IDが記録にありますから、一人の人物が必ず一つの世界に属すると考えてよいですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>それはまだ判断できない。world_idはソース上の所属を表す値だ。人物と世界の関係は別に設計する必要がある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>モデルを作ってから、人物の対応を証拠に基づいて調べればよいんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。モデルは扱う対象や関係を明確にするが、個々の記録の正しさを自動的に保証しないよ。</p></div></div></div>
+<h2>エンタープライズデータモデル（Enterprise Data Model）</h2><p>エンタープライズデータモデルは、組織全体で扱う重要なデータの概念、構造、関係を共通の視点から表現するモデルです。特定のアプリケーションの都合だけでデータを定義するのではなく、複数の業務で共有される概念や、その間の関係を整理します。</p>
+<p>例えば企業では顧客、製品、注文、組織、従業員などの概念が複数のシステムに登場します。それぞれのシステムで同じ名称を使っていても、対象や識別方法、管理の粒度が異なることがあります。企業モデルを通じて共通の理解を作れば、データ統合やシステム変更の際にどのような関係を維持すべきかを考えやすくなります。</p>
+<p>企業モデルはすべての物理テーブルを一つの巨大な図に並べることとは異なります。最初に組織全体で重要な主題領域や主要な概念を整理し、必要に応じて詳細な論理モデルや各システムのモデルと対応付ける方法が考えられます。組織の規模や目的によってモデルの範囲と粒度を調整します。</p>
+<p>モデルを作ったからといって、すべてのシステムが即座に同じ構造へ変更されるわけではありません。既存システムの構造と共通モデルの間の対応を管理し、移行や連携の設計に利用することもできます。</p>
+<h2>主題領域（Subject Area）と共通語彙</h2><p>主題領域は、組織のデータを業務上の意味や関心のまとまりで整理するための単位です。住民管理、世界管理、取引、文書、参照コードなどが、この教材の領域候補です。領域の分類はデータの所在だけでなく、どの業務で何を管理するかに着目して設計します。</p>
+<p>共通語彙を整えるには、業務用語の名称、定義、適用範囲、類似用語との違いを確認します。例えば人物は実際に識別したい業務対象を表し、ソース住民記録は各システムに登録された一件の記録を表します。両方を住民と呼ぶだけでは、集計や統合で誤解が発生します。</p>
+<p>業務用語と技術的な項目名は対応付けることができますが、同じものではありません。world_idという列はデータベースやCSVの技術的な項目です。その業務上の意味がソース上の所属世界であることを明確にすれば、人物全体の唯一の所属世界として誤用することを防げます。</p>
+<p>共通モデルや語彙は業務側の関係者と共同で作成し、変更の判断や版管理を行います。異なる利用目的に必要な区別を消してしまわないようにしながら、共有すべき意味を統一することが重要です。</p>
+<h2>粒度（Grain）と関係を区別する</h2><p>粒度とは、一件の記録が何を表すかという観点です。世界参照一覧では一行が一つの世界を表します。ソース住民記録では一行が一つのソースレコードを表します。人物の管理では、一つの人物IDが識別対象となる人物を表すように設計します。ただし本人確認が未完了の場合には暫定扱いなどの条件も必要です。</p>
+<p>ソース住民記録と人物は必ず一対一になるとは限りません。一人の人物に複数のソース記録が対応する場合があります。一方、同じ名前や生年月日を持つ記録があっても、それだけで同じ人物と判断することはできません。モデル上の関係と実際の対応を確認する作業を区別します。</p>
+<p>世界と記録の関係も、参照先が有効であるという設計上の条件と、実際の原データの状態を区別する必要があります。本教材では世界の参照一覧にないIDが原データに含まれています。そのため原本に外部キー制約を強制するのではなく、検証・隔離した後の層で制約を適用する設計を考えています。</p>
+<p>また、人物と世界の関係を人物テーブルの一つの属性として無条件に上書きすると、複数世界との関係を表現できない可能性があります。ソース記録から得られる所属情報と、人物について確認された関係を区別して管理することが必要です。</p>
+<figure style="margin:1em 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-labelledby="fig014" style="width:100%;height:auto;"><title id="fig014">エンタープライズデータモデルと共通語彙の考え方</title><rect x="15" y="8" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="28" font-size="16" font-weight="bold" fill="#184d3e">World（参照世界）</text><text x="30" y="46" font-size="13" fill="#184d3e">1世界に複数のソース住民記録が対応し得る</text><path d="M320 58v13m-5-5 5 5 5-5" fill="none" stroke="#458a73" stroke-width="2"/><rect x="15" y="75" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="95" font-size="16" font-weight="bold" fill="#184d3e">SourceResident（原データ）</text><text x="30" y="113" font-size="13" fill="#184d3e">1行＝1記録。未登録世界IDも原本に保持</text><path d="M320 125v13m-5-5 5 5 5-5" fill="none" stroke="#458a73" stroke-width="2"/><rect x="15" y="142" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="162" font-size="16" font-weight="bold" fill="#184d3e">IdentityResolution（対応の設計案）</text><text x="30" y="180" font-size="13" fill="#184d3e">record_id と person_id の確認結果を管理</text><path d="M320 192v13m-5-5 5 5 5-5" fill="none" stroke="#458a73" stroke-width="2"/><rect x="15" y="209" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="229" font-size="16" font-weight="bold" fill="#184d3e">Person（人物の設計案）</text><text x="30" y="247" font-size="13" fill="#184d3e">1人物IDに複数のソース記録が対応し得る</text></svg><figcaption>エンタープライズデータモデルと共通語彙の考え方（教材独自の概念図。公式図の再現ではありません。）</figcaption></figure>
+<h2>実務例：住民という言葉の意味が一致しない</h2><p>worlds.csvは3行、residents_raw.csvは10行です。世界参照一覧にあるIDと原データのworld_idを比較します。現時点では人物の対応に関する確認証拠を使わず、設計案と記録の事実だけを整理します。</p>
+<div style="overflow-x:auto;"><table><caption>主題領域と主要概念の例</caption><thead><tr><th scope="col">領域</th><th scope="col">概念</th><th scope="col">粒度</th></tr></thead><tbody><tr><th scope="row">世界管理</th><td>World</td><td>一世界に一件</td></tr>
+<tr><th scope="row">住民記録管理</th><td>SourceResident</td><td>一ソースレコードに一件</td></tr>
+<tr><th scope="row">人物管理</th><td>Person（設計案）</td><td>一人物IDに一件</td></tr>
+<tr><th scope="row">識別対応</th><td>IdentityResolution（設計案）</td><td>一ソースレコードの対応判断に一件</td></tr>
+<tr><th scope="row">取引管理</th><td>Event</td><td>一イベントに一件</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>世界参照一覧との対応</caption><thead><tr><th scope="col">world_id</th><th scope="col">原データ件数</th><th scope="col">参照状態</th></tr></thead><tbody><tr><th scope="row">MATRIX-01</th><td>5</td><td>登録あり</td></tr>
+<tr><th scope="row">MATRIX-02</th><td>3</td><td>登録あり</td></tr>
+<tr><th scope="row">REAL-01</th><td>1</td><td>登録あり</td></tr>
+<tr><th scope="row">MATRIX-99</th><td>1</td><td>未登録</td></tr></tbody></table></div><p>世界参照一覧にはMATRIX-99が存在しないため、R007は参照上の例外となります。登録済み世界に対応する記録が9件あることと、人物が9人いることは別の話です。今回のデータから確認できるのは記録の件数と参照値の状態です。</p>
+<p>企業モデルでは、WorldとSourceResidentの関係を有効な参照先が存在する場合の一対多として表現できます。Personとソース記録については、将来のIdentityResolutionによって対応を管理する構成案を示します。ただし、具体的な人物IDの割当は後の確認証拠が得られてから行います。</p>
+<p>このように共通モデルを作ることで、各システムの異なる用語や粒度を整理し、データ連携の設計で何を区別すべきかが明確になります。モデルはデータを整理する地図であって、未確認の事実を確定するものではありません。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>エンタープライズデータモデルの目的として適切なのは？</p><ol type="A"><li>すべての物理テーブルを同じ名前にする</li><li>個別システムの都合だけで業務用語を決める</li><li>組織全体の重要な概念と関係を共通の視点で表現する</li><li>本人確認を省略する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：物理名の統一だけが目的ではない。</li><li>B：組織横断の共通理解が必要である。</li><li>C：正解。共通の意味と構造を整理する。</li><li>D：モデルと本人確認は別である。</li></ul></details>
+<h3>問題2</h3><p>住民原データ10行から確実に言えるのは？</p><ol type="A"><li>必ず10人いる</li><li>10件のソースレコードがある</li><li>世界IDが有効なら本人確認済みである</li><li>同名の記録は必ず同一人物である</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：人物と記録の粒度が違う。</li><li>B：正解。確認できた事実を粒度に沿って述べる。</li><li>C：参照整合性と本人確認は異なる。</li><li>D：追加の証拠が必要である。</li></ul></details>
+<h3>問題3</h3><p>未登録世界IDを含む原データの管理として適切なのは？</p><ol type="A"><li>原本を保持し検証後の層で制約を適用する</li><li>参照一覧へ無条件に追加する</li><li>存在する世界IDへ推測で変える</li><li>該当行を無断で消す</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。原本と検証済みデータを区別する。</li><li>B：追加の正当性が未確認である。</li><li>C：根拠がない変更である。</li><li>D：証拠と追跡可能性を失う。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>住民という一語で全部を扱うのではなく、世界、人物、ソース記録を区別して共通モデルにすることが重要なんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。粒度と関係を明確にすれば、統合や分析で異なる対象を混同しにくくなる。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>では、生年月日が入力されてから分析画面で使われるまで、どこを通っているのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はデータランドスケープとデータフローを調べ、データの移動と依存関係を整理しよう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li><li><a href="https://www.damadmbok.org/dmbok2-revisions">DMBOK2改訂概要</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>
