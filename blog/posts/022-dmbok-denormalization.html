@@ -1,0 +1,61 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 022
+Bloggerタイトル: 【DMBOK】非正規化と関係・次元・文書・グラフモデル｜正規化すれば何でも解決する？【022】
+ファイル名: 022-dmbok-denormalization.html
+パーマリンク: 022-dmbok-denormalization
+検索向け説明文: 正規化は不整合を減らすために重要ですが、すべての用途で同じ構造が最適とは限りません。今回は意図的な非正規化と異なる種類のデータモデルを比較し、利用目的に応じた設計を考えます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データモデリング, 非正規化と関係, 次元, 文書, グラフモデル
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: MD06
+使用データ: worlds.csv, residents_raw.csv（分析用派生表の設計案）
+アイキャッチ案: 分析画面で結合処理が増えていくの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-022.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>正規化は不整合を減らすために重要ですが、すべての用途で同じ構造が最適とは限りません。今回は意図的な非正規化と異なる種類のデータモデルを比較し、利用目的に応じた設計を考えます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>分析画面で結合処理が増えていく</h2><p>まきは世界の名称を参照一覧から取得する設計を考えた。住民記録の世界IDを使って参照先をたどれば、世界名を表示できる。更新時には世界参照一覧を管理すればよく、住民記録すべての名称を変更する必要はない。</p>
+<p>しかし分析担当者は、将来大量の記録を集計する画面では結合や変換が増えることを心配していた。定期的に同じ世界別集計を表示するなら、あらかじめ世界名を付けた分析用データを用意する方法もあるのではないかという提案が出た。ただし、今回の10件の教材データで性能が問題になったという測定結果はない。</p>
+<p>支援ナビゲーターは、正規化された管理用のデータを基準とし、分析用途に合わせた派生データを別に作る設計を考えるよう助言した。世界名の複製を認めるなら、更新条件、出所、責任、古い値の扱いを決める必要がある。まきは正規化をやめるのではなく、用途ごとのモデルを組み合わせることにした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>正規化した表は更新しやすいですが、分析用には世界名をコピーしておいた方が便利かもしれません。これは間違いですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>目的に応じて意図的に冗長性を持たせる非正規化という設計がある。ただし性能や利便性の効果と整合性維持の費用を比較しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>コピーした世界名を更新する担当者が必要ですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。元の世界名の定義と派生データの出所を明確にし、再生成や更新の条件を決める。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>関係データベース以外にもデータモデルがあると聞きました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>文書、グラフ、次元モデルなども利用目的に応じて選択する。新しい技術だから優れているとは限らない。</p></div></div></div>
+<h2>非正規化（Denormalization）とは</h2><p>非正規化は、正規化された構造に対して、検索や集計、利用のしやすさなど特定の目的のために意図的な冗長性や事前計算を取り入れる設計を指します。例えば複数の表を結合して頻繁に取得する属性を派生表に保持する方法が考えられます。</p>
+<p>非正規化によって読み取り時の結合や計算を減らせる場合がありますが、保存容量、更新処理、整合性維持の負担が増える可能性があります。どの程度効果があるかはデータ量、問い合わせの種類、DBMS、索引、処理環境などに依存します。単純に表の数を減らせば必ず高速になるわけではありません。</p>
+<p>意図的な非正規化と、設計不足によって同じ事実が無秩序に複製されている状態は異なります。派生データの目的、信頼する出所、更新方法、利用時点、責任者を明確にし、必要に応じて再生成できるようにします。</p>
+<p>例えば世界名を分析用の表に持たせる場合、参照一覧の名称が変更されたら現在の名称に更新するのか、集計時点の名称を保持するのかという要件を確認します。どちらも用途によっては適切ですが、区別しなければ異なる時点の情報を混同してしまいます。</p>
+<h2>関係モデルと次元モデル</h2><p>関係モデル（Relational Model）は、属性とタプルからなる関係を用い、キーや制約によってデータの関係を表現するモデルです。関係データベースでは、表や列、行を使って実装されることが多く、業務処理で必要となる整合性や検索条件を設計できます。</p>
+<p>次元モデル（Dimensional Model）は、分析や集計に適したデータ構造を設計する考え方です。測定対象や取引をファクトとして表し、時間、製品、顧客などの分析軸をディメンションとして表現する方法が代表的です。例えば世界別の住民記録件数を分析する場合、世界を分析軸として利用する設計が考えられます。</p>
+<p>次元モデルは関係データベースでも実装できるため、関係モデルと次元モデルが必ず異なる製品を意味するわけではありません。また分析に適した構造を設計する場合でも、一件が何を表すかという粒度を明確にする必要があります。住民記録の件数と人物数を混同してはなりません。第10部ではファクトとディメンション、粒度などを詳しく扱います。</p>
+<h2>文書モデルとグラフモデル</h2><p>文書モデル（Document Model）は、関連する属性や入れ子の構造を一つの文書として管理する方法です。JSONなどの形式を用いる実装があり、構造が異なるデータや一緒に取得する情報を表現しやすい場合があります。ただし複数の文書に同じ事実を保持すると更新の整合性が課題になることがあります。</p>
+<p>グラフモデル（Graph Model）は、対象をノード、対象同士の関係をエッジなどで表現するモデルです。関係の探索が重要な用途で有用な場合があります。人物とソース記録、世界などの関係を探索する構造を設計することも考えられます。ただし関係をグラフに描くだけで、本人確認が済んだり、データが正しくなったりするわけではありません。</p>
+<p>ほかにキー・バリュー型の構造など、利用する処理に合わせたモデルがあります。モデルの選択では、必要な問い合わせ、更新頻度、整合性、データ量、運用能力、費用などを検討します。単一のモデルで組織全体の要求を満たす必要はなく、複数の構造を組み合わせる設計も可能です。</p>
+<h2>設計の選択と検証</h2><p>モデルを選択する際は、まず業務要件を明らかにし、読み取りと書き込みの処理、必要な制約、更新のタイミングを調べます。そのうえで候補となる構造を比較し、必要に応じて試作と測定を行います。</p>
+<p>読み取り性能の改善を期待して冗長なデータを保持する場合は、性能だけでなく、元データの変更が派生データに反映されるまでの時間や、処理に失敗したときの回復方法も確認します。更新責任を曖昧にしたまま複製を増やすことは避けます。</p>
+<figure style="margin:1em 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-labelledby="fig022" style="width:100%;height:auto;"><title id="fig022">非正規化と関係・次元・文書・グラフモデルの考え方</title><rect x="15" y="8" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="28" font-size="16" font-weight="bold" fill="#184d3e">管理用の正規化された構造</text><text x="30" y="48" font-size="13" fill="#184d3e">World・SourceResident：定義と参照関係を維持</text><path d="M320 64v20" fill="none" stroke="#458a73" stroke-width="2"/><text x="333" y="78" font-size="11" fill="#184d3e">目的に応じて生成</text><rect x="15" y="84" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="104" font-size="16" font-weight="bold" fill="#184d3e">分析用の派生構造</text><text x="30" y="124" font-size="13" fill="#184d3e">世界名や集計に必要な属性を保持</text><path d="M320 140v20" fill="none" stroke="#458a73" stroke-width="2"/><text x="333" y="154" font-size="11" fill="#184d3e">更新・照合・版管理</text><rect x="15" y="160" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="180" font-size="16" font-weight="bold" fill="#184d3e">利用</text><text x="30" y="200" font-size="13" fill="#184d3e">用途・粒度・時点・性能要件を確認</text></svg><figcaption>非正規化と関係・次元・文書・グラフモデルの考え方（教材独自の簡略図）</figcaption></figure>
+<h2>実務例：分析画面で結合処理が増えていく</h2><p>登録済み世界の名称を付けた分析用派生表を作る場合の管理案を考えます。原データ10件のうち、参照先が存在する記録は9件、未登録世界IDは1件です。この時点で分析用の新しいデータベースを実装したり性能を測定したりしたわけではありません。</p>
+<div style="overflow-x:auto;"><table><caption>モデルの比較</caption><thead><tr><th scope="col">モデル</th><th scope="col">適した用途の例</th><th scope="col">注意点</th></tr></thead><tbody><tr><th scope="row">関係</th><td>業務処理・整合性の管理</td><td>問い合わせ・制約・物理設計</td></tr>
+<tr><th scope="row">次元</th><td>集計・分析軸による分析</td><td>ファクトの粒度と履歴</td></tr>
+<tr><th scope="row">文書</th><td>関連情報をまとめた取得</td><td>複製された属性の更新</td></tr>
+<tr><th scope="row">グラフ</th><td>関係や経路の探索</td><td>関係の定義・更新・運用</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>世界名の派生コピーに関する管理案</caption><thead><tr><th scope="col">項目</th><th scope="col">条件案</th></tr></thead><tbody><tr><th scope="row">信頼する出所</th><td>Worldの承認済み参照一覧</td></tr>
+<tr><th scope="row">派生値</th><td>world_idに対応するworld_name</td></tr>
+<tr><th scope="row">更新責任</th><td>参照データ担当と分析基盤担当の分担を定義</td></tr>
+<tr><th scope="row">未登録値</th><td>推測で世界名を補わず例外として記録</td></tr>
+<tr><th scope="row">時点</th><td>現在名か集計時点名かを用途ごとに定義</td></tr>
+<tr><th scope="row">検証</th><td>元データの件数・変換結果・鮮度を照合</td></tr></tbody></table></div><p>この構成では世界名を派生データに保持することを認めても、原本や参照一覧を直接置き換えるわけではありません。利用目的に応じて、参照一覧と派生表のどちらがどの意味を担うかを明確にします。</p>
+<p>実際の性能改善を評価するには、データ量と問い合わせ条件を設定し、正規化された構造と派生構造を比較する必要があります。今回の教材データから性能向上率を断定することはできません。設計上の選択肢を比較して判断する姿勢が大切です。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>非正規化を採用する際に適切な考え方は？</p><ol type="A"><li>複製すれば必ず高速になる</li><li>更新責任を設けない</li><li>読み取りの便益と整合性維持の負担を比較する</li><li>原本を削除する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：処理条件によって異なる。</li><li>B：不整合が発生し得る。</li><li>C：正解。目的と制約を評価する。</li><li>D：派生構造と原本は区別する。</li></ul></details>
+<h3>問題2</h3><p>関係の経路探索を重視する用途で検討できるモデルは？</p><ol type="A"><li>グラフモデル</li><li>必ず文書モデルのみ</li><li>紙の一覧のみ</li><li>保存期間の表</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。ノードと関係を表現できる。</li><li>B：用途に応じて選択する。</li><li>C：探索や更新の要件を満たすとは限らない。</li><li>D：関係探索のモデルではない。</li></ul></details>
+<h3>問題3</h3><p>世界名を分析用に複製する際に必要なことは？</p><ol type="A"><li>元の定義を廃止する</li><li>変更後の名称を推測する</li><li>件数を人物数と呼ぶ</li><li>出所・時点・更新条件・責任を定義する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：信頼できる出所が必要である。</li><li>B：根拠がない。</li><li>C：粒度が異なる。</li><li>D：正解。派生データの整合性と意味を維持する。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>正規化は大切ですが、分析などの目的に応じて非正規化や別のモデルを選ぶ場合もあるんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。効果を測定し、複製の出所や更新責任を管理する。設計に唯一の正解があるとは限らない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>ここまでの設計が本当に業務要件を満たしているか、確認したくなりました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はER図とモデルのレビューを行い、参照制約や例外処理を総合的に考えよう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>

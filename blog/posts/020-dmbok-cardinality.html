@@ -1,0 +1,59 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 020
+Bloggerタイトル: 【DMBOK】カーディナリティ・任意性・連関実体｜一人がいくつも住所を持っている？【020】
+ファイル名: 020-dmbok-cardinality.html
+パーマリンク: 020-dmbok-cardinality
+検索向け説明文: 一人の人物に二つの住所記録があっても、二人いるとは限りません。今回はエンティティ同士が何件ずつ対応するかを表すカーディナリティと、関係が必須か任意かを設計する方法を学びます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データモデリング, カーディナリティ, 任意性, 連関実体
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: MD04
+使用データ: address_history.csv（独立演習）, residents_raw.csv
+アイキャッチ案: 住所が二件ある人物は二人なのかの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-020.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>一人の人物に二つの住所記録があっても、二人いるとは限りません。今回はエンティティ同士が何件ずつ対応するかを表すカーディナリティと、関係が必須か任意かを設計する方法を学びます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>住所が二件ある人物は二人なのか</h2><p>まきは人物管理の設計を進めるため、住所履歴の試験用データを調べた。そこにはP001という人物IDに対して二つの住所記録があった。以前の住所と新しい住所の両方が保存されており、それぞれに適用期間が設定されていた。</p>
+<p>まきは人物の表に二つの住所を登録する方法を考えたが、住所履歴がない人物はどう扱うのか、同じ住所に複数の人物が住む場合はどうするのかという疑問が生まれた。さらに、世界ごとに受け取ったソース記録との関係も住所履歴とは異なっていた。</p>
+<p>支援ナビゲーターは、関係の両側から対応する件数を考えるよう提案した。一人の人物は複数の住所履歴を持つことができるが、各住所履歴は一人の人物に対応するという設計が考えられる。まきは、一人に何件対応するかだけでなく、対応が一件もない状態を許すかどうかも整理することにした。今回の住所履歴は構造を学ぶ独立演習であり、住民原データの人物対応を確定する材料としては使わない。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>P001には住所の記録が二つあります。人物の数も二つになるのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>住所履歴の行数と人物数は違う。各行は人物と住所の期間を表している。まず一件が何を表すか確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>一人の人物が複数の履歴を持つなら一対多ですね。住所が未登録の人物はどう表現しますか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>最小件数を0にする設計が考えられる。最大件数だけでなく任意性も業務要件で決める。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>同じ住所に複数の人物が住めるなら、人物と住所は多対多になる場合もありますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。関係そのものに開始日や終了日が必要なら、連関実体として表現する方法がある。</p></div></div></div>
+<h2>カーディナリティ（Cardinality）</h2><p>データモデリングでは、エンティティ同士の関係において、一方のインスタンスに対して他方のインスタンスが何件対応できるかをカーディナリティや多重度として表現します。用語や図の記法には違いがあるため、本教材では最小件数と最大件数を明示する方法を使います。</p>
+<p>一対一（1:1）は、双方の最大対応件数が一件である関係です。例えばある人物に一つの管理用設定を対応させる設計が考えられます。ただし設定が存在しない状態を許すかどうかは別に決めます。</p>
+<p>一対多（1:N）は、一方の一件に対して他方の複数件が対応できる関係です。例えば世界とソース住民記録の関係では、有効な世界を参照する記録が複数存在することが考えられます。各ソース記録が一つの世界を参照するという条件を設ければ、一対多として表せます。</p>
+<p>多対多（M:N）は、双方が相手の複数件と関係を持つことができる構造です。人物が時期に応じて複数の住所と関係し、一つの住所も複数の人物と関係することが許される場合には、多対多として考えられます。現在のサンプルで複数の人物が同じ住所に住んでいなくても、業務要件が許容する関係を設計する必要があります。</p>
+<h2>任意性（Optionality）と関係の次数</h2><p>任意性は関係への参加が必須かどうかを表します。例えば0..1は関係が存在しないか最大一件、1..1は必ず一件、0..*はゼロ件以上、1..*は一件以上を表します。最大件数だけで関係を判断するのではなく、最小件数も明確にします。</p>
+<p>人物の登録時点で住所がまだ確認されていない状態を許すのであれば、人物から住所履歴への関係は0..*と設計できます。一方、住所履歴を保存する際には必ず一人の人物を参照するという条件を設けることができます。住所履歴のperson_idが必須であることと、すべての人物が住所履歴を持たなければならないことは異なります。</p>
+<p>関係の次数（Degree）は、関係に参加するエンティティタイプの数に関する概念です。二項関係は二つのタイプの間の関係を表し、三項関係は三つのタイプが共同で関係する場合などを表します。関係の次数と一対多などの多重度を混同しないようにします。</p>
+<h2>連関実体（Associative Entity）</h2><p>関係データベースで多対多の関係を表現する場合、両側の識別子を持つ中間の構造を設けることがよくあります。例えば人物と住所の間にAddressHistoryを設ける設計です。この構造には、どの人物とどの住所が関係するかだけでなく、関係が有効となる期間などの属性を保持できます。</p>
+<p>連関実体の識別子を設計する際は、同じ人物が同じ住所に戻る可能性なども考慮します。人物IDと住所IDの組み合わせだけでは、同じ組み合わせが別の期間に現れる場合に識別できません。開始日を含む複合キーや独立した履歴IDを検討し、業務上の一意性の条件を別に定義します。</p>
+<p>また、住所履歴と人物に対応するソース住民記録の関係は異なるものです。一つのソース記録がどの人物に対応するかはIdentityResolutionなどで管理する設計案が考えられます。住所履歴の件数を根拠として、ソース記録の対応や人物数を決定することはできません。</p>
+<h2>期間の制約と多重度</h2><p>多重度は関係の件数を示しますが、履歴の有効期間に関するすべての条件を表現するわけではありません。例えば一人の人物が過去に複数の住所を持つことと、同時点に複数の住所を持てることは別の条件です。</p>
+<p>主住所を同時点に一件までとする業務であれば、期間の重複を防ぐ規則が必要です。一方、複数の住所を同時に使う業務では住所の種類などを追加して管理する場合があります。モデルの関係と時点に関する制約を組み合わせて設計することが重要です。</p>
+<figure style="margin:1em 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-labelledby="fig020" style="width:100%;height:auto;"><title id="fig020">カーディナリティ・任意性・連関実体の考え方</title><rect x="15" y="8" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="28" font-size="16" font-weight="bold" fill="#184d3e">Person</text><text x="30" y="48" font-size="13" fill="#184d3e">person_id：人物</text><path d="M320 64v20" fill="none" stroke="#458a73" stroke-width="2"/><text x="333" y="78" font-size="11" fill="#184d3e">1 ─ 0..*</text><rect x="15" y="84" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="104" font-size="16" font-weight="bold" fill="#184d3e">AddressHistory</text><text x="30" y="124" font-size="13" fill="#184d3e">person_id・address_id・有効期間</text><path d="M320 140v20" fill="none" stroke="#458a73" stroke-width="2"/><text x="333" y="154" font-size="11" fill="#184d3e">0..* ─ 1</text><rect x="15" y="160" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="180" font-size="16" font-weight="bold" fill="#184d3e">Address（独立実体の将来案）</text><text x="30" y="200" font-size="13" fill="#184d3e">address_id：住所</text></svg><figcaption>カーディナリティ・任意性・連関実体の考え方（教材独自の簡略図）</figcaption></figure>
+<h2>実務例：住所が二件ある人物は二人なのか</h2><p>住所履歴データのP001の2行を独立した例として確認します。valid_toは排他的終了日で、空欄は終了日が設定されていないことを表します。今回はこの人物IDとソース住民記録の対応を明らかにしません。</p>
+<div style="overflow-x:auto;"><table><caption>P001の住所履歴</caption><thead><tr><th scope="col">人物ID</th><th scope="col">住所ID</th><th scope="col">世界ID</th><th scope="col">開始日</th><th scope="col">終了日（排他的）</th></tr></thead><tbody><tr><th scope="row">P001</th><td>ADDR-A</td><td>MATRIX-01</td><td>2026-01-01</td><td>2026-11-15</td></tr>
+<tr><th scope="row">P001</th><td>ADDR-B</td><td>MATRIX-01</td><td>2026-11-15</td><td>未設定</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>基準日による有効住所の判定</caption><thead><tr><th scope="col">基準日</th><th scope="col">該当住所</th></tr></thead><tbody><tr><th scope="row">2026-11-10</th><td>ADDR-A</td></tr>
+<tr><th scope="row">2026-11-15</th><td>ADDR-B</td></tr>
+<tr><th scope="row">2026-11-20</th><td>ADDR-B</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>関係の多重度案</caption><thead><tr><th scope="col">関係</th><th scope="col">一方から見た件数</th><th scope="col">反対側から見た件数</th></tr></thead><tbody><tr><th scope="row">Person―AddressHistory</th><td>人物1件に履歴0件以上</td><td>履歴1件に人物1件</td></tr>
+<tr><th scope="row">Address―AddressHistory（将来案）</th><td>住所1件に履歴0件以上</td><td>履歴1件に住所1件</td></tr>
+<tr><th scope="row">World―SourceResident（検証済み層）</th><td>世界1件に記録0件以上</td><td>記録1件に世界1件</td></tr></tbody></table></div><p>11月15日はADDR-Aの有効期間に含まれず、ADDR-Bの有効期間に含まれます。そのため境界日に二つの住所を重複して数える必要はありません。ただし、他の入力でも期間が重ならないことは別途検証が必要です。</p>
+<p>住所履歴を保持しても、人物の同一性が確認されたことにはなりません。また、住所を管理する世界IDが一つだからといって、その人物に関するすべてのソース記録がその世界に属するとも限りません。関係ごとの意味と粒度を区別します。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>人物は住所履歴を持たなくてもよく、複数の履歴を持てる。この多重度は？</p><ol type="A"><li>1..1</li><li>1..*</li><li>0..1</li><li>0..*</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：必ず一件を意味する。</li><li>B：最低一件を意味する。</li><li>C：最大一件を意味する。</li><li>D：正解。ゼロ件以上を表す。</li></ul></details>
+<h3>問題2</h3><p>多対多の関係に開始日・終了日を保持する方法として適切なのは？</p><ol type="A"><li>片方の名前だけで管理する</li><li>連関実体を設けて関係と期間を保持する</li><li>すべての履歴を上書きする</li><li>関係を削除する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：識別と期間の管理ができない。</li><li>B：正解。関係の属性を独立して管理できる。</li><li>C：過去の状態が失われる。</li><li>D：業務上必要な情報を失う。</li></ul></details>
+<h3>問題3</h3><p>排他的終了日が11月15日のADDR-Aは11月15日に有効か？</p><ol type="A"><li>有効ではない</li><li>必ず有効である</li><li>人物IDによって変わる</li><li>原データの行数によって変わる</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。終了日そのものを含まない。</li><li>B：終了日の定義に反する。</li><li>C：この判定条件とは関係しない。</li><li>D：件数とは関係しない。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>一対多や多対多だけでなく、関係が必須かどうか、有効期間はどう扱うかも設計するんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。住所履歴とソース記録の対応も別の関係として管理しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>世界名などは何度も同じ値を保存しなくてもよい気がします。重複を減らす方法はありますか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は関数従属性と正規化を学び、更新時の不整合を防ぐ設計を考えよう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>
