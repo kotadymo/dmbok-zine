@@ -1,0 +1,65 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 011
+Bloggerタイトル: 【DMBOK】活動指標・成果指標・KPIの設計｜データ管理の成果をどう測る？【011】
+ファイル名: 011-dmbok-governance-kpi.html
+パーマリンク: 011-dmbok-governance-kpi
+検索向け説明文: 会議を開き、方針を作り、担当者を任命すれば、データガバナンスは成功したといえるのでしょうか。今回は活動量と成果を区別し、目的に合う評価指標を設計する方法を学びます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データガバナンス, 活動指標, 成果指標, KPIの設計
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: DG06
+使用データ: residents_raw.csv, quality_rules.csv, expected_results.json
+アイキャッチ案: 会議が増えたのに品質が改善しないの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-011.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>会議を開き、方針を作り、担当者を任命すれば、データガバナンスは成功したといえるのでしょうか。今回は活動量と成果を区別し、目的に合う評価指標を設計する方法を学びます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>会議が増えたのに品質が改善しない</h2><p>管理室の責任者は、今月のガバナンス会議の回数を報告した。会議は予定どおりに実施され、方針案も作成されている。しかし窓口担当者は、生年月日が空欄になっている住民記録について、依然として確認に時間がかかると話していた。</p>
+<p>まきは会議の回数が増えたことを成果として報告しようとしたが、支援ナビゲーターは「その活動によって何が変わったのか」と問いかけた。会議や研修を実施することは必要な場合がある。しかし業務上の問題を改善できたかは、それだけでは分からない。</p>
+<p>そこでまきは、以前から確認していたR004の生年月日の欠損を例に、現在の状態と改善後の目標を定義することにした。共通データの全10行に対して、生年月日が入力されている行は9件だった。これを基準値として記録し、同じ条件で継続的に測定する案を考えた。ただし入力されている生年月日が正しいかどうかは、別の検査や証拠が必要である。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>ガバナンス会議を開催できたので、今月の活動は成功と報告してよいでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>開催したことは活動の実績だが、データ品質や業務の改善を直接証明するものではない。活動と成果を分けて評価しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>生年月日の入力率なら、10件中9件で90%と計算できます。これを100%にすればよいですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>教材のQ01は完全性を測るルールで目標は100%だ。ただし入力された値の正しさや、そもそも全件にその項目が必要かという条件も確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>分母を減らせば簡単に100%になりますが、それでは改善を説明できませんね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。指標の定義や対象を固定して比較し、変更する場合は理由と適用時期を明示する。複数の指標を組み合わせよう。</p></div></div></div>
+<h2>KPI（Key Performance Indicator）とは</h2><p>KPIは重要業績評価指標と訳され、目標の達成状況を把握するための重要な指標です。単に測定できる数値を並べるのではなく、どの目的に対して、何を判断するために測定するのかを定めます。データガバナンスでは、管理活動が計画どおりに行われているか、方針に従って運用されているか、品質や業務の改善につながっているかなどを評価します。</p>
+<p>すべての測定値をKPIにする必要はありません。大量の指標を作れば監視の負担が増え、重要な問題を見つけにくくなる場合があります。組織として重要な目的を明確にし、必要な指標を選択します。例えば住民サービスに必要なデータを信頼できる状態にするという目的があるなら、必要項目の品質、問題の解決状況、確認作業への影響などが候補になります。</p>
+<p>指標を定義する際は名称、目的、計算方法、対象範囲、測定時点、データ源、責任者、頻度、目標値を明確にします。結果だけを報告するのではなく、どのように計算したかを確認できることが重要です。</p>
+<h2>活動指標と成果指標を区別する</h2><p>活動指標は、管理活動をどれだけ行ったか、実施体制が整っているかを把握するために使えます。会議開催数、研修参加率、承認済み標準の数、担当者の任命状況などが例です。計画された活動が実施されなければ成果につながらない場合があるため、活動指標にも意味があります。</p>
+<p>成果指標は、活動によって目指す状態がどの程度達成されているかを確認するために使います。重要データの品質、問題解決までの時間、業務上の確認工数、誤った情報に起因する問題の発生状況などが例です。データ品質指標は成果を捉える一つの手段ですが、品質の改善が最終的な業務成果に直結するかは別に確認する必要があります。</p>
+<p>活動指標が先行指標（Leading Indicator）、成果指標が遅行指標（Lagging Indicator）として使われることもあります。ただし両者は完全に同じ分類ではありません。例えば品質検査の合格率はデータ品質改善の成果を表す一方で、将来の業務事故を予測する先行的な情報になる場合もあります。何に対する指標かを明確にして利用します。</p>
+<p>会議開催数を増やすこと自体を目標にしてしまうと、会議で必要な判断を行うという本来の目的を見失う可能性があります。成果指標だけを重視すると、成果が現れるまでの間に必要な活動が実行されているか分からない場合もあります。活動と成果を関連付けて確認することが大切です。</p>
+<h2>分母・基準値・目標値</h2><p>割合を利用する指標では分子と分母を明確にします。完全性を測る場合、対象レコードのうち必須項目が入力されている件数を分子とし、検査対象の件数を分母とすることができます。対象の選択条件や欠損の扱いが変われば、結果をそのまま比較できなくなることがあります。</p>
+<p>基準値（Baseline）は、改善を開始する前の状態や比較の基準となる測定値です。目標値（Target）は、目的や必要な品質、実現可能性などを考慮して定める目指す値です。基準値と目標値の差は改善が必要な程度を把握する手掛かりになりますが、目標値を設定するだけで改善したことにはなりません。</p>
+<p>品質指標を設計するときは、完全性、妥当性、正確性など異なる観点を混同しないようにします。生年月日が入力されていても未来の日付になっている場合があります。形式や業務規則に合っていても、本人の実際の生年月日と異なる可能性があります。複数のルールと証拠を組み合わせ、利用目的に適した品質を評価します。</p>
+<p>指標の変化を評価する際は、データ件数、抽出条件、測定方法、対象となる業務の変化を確認します。指標の改善が対策によるものか、対象データが変わったためなのかを区別し、未解決の問題を見落とさないようにします。</p>
+<figure style="margin:1em 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-labelledby="fig011" style="width:100%;height:auto;"><title id="fig011">活動指標・成果指標・KPIの設計の考え方</title><rect x="15" y="8" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="28" font-size="16" font-weight="bold" fill="#184d3e">目的</text><text x="30" y="46" font-size="13" fill="#184d3e">信頼できる住民情報を利用する</text><rect x="15" y="75" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="95" font-size="16" font-weight="bold" fill="#184d3e">活動</text><text x="30" y="113" font-size="13" fill="#184d3e">責任者の任命・品質ルールの整備</text><rect x="15" y="142" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="162" font-size="16" font-weight="bold" fill="#184d3e">測定</text><text x="30" y="180" font-size="13" fill="#184d3e">完全性90%／目標100%</text><rect x="15" y="209" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="229" font-size="16" font-weight="bold" fill="#184d3e">評価</text><text x="30" y="247" font-size="13" fill="#184d3e">同じ条件で比較し次の対策を判断</text></svg><figcaption>活動指標・成果指標・KPIの設計の考え方（教材独自の概念図。公式図の再現ではありません。）</figcaption></figure>
+<h2>実務例：会議が増えたのに品質が改善しない</h2><p>共通データの品質ルールQ01はbirth_dateが入力されていることを検査します。基準時点の原データ10件のうちR004が未入力であり、9件が合格です。品質ルール表で設定されている目標は100%です。</p>
+<div style="overflow-x:auto;"><table><caption>Q01のKPI定義案</caption><thead><tr><th scope="col">項目</th><th scope="col">定義</th></tr></thead><tbody><tr><th scope="row">指標名</th><td>生年月日の完全性</td></tr>
+<tr><th scope="row">目的</th><td>必須項目の欠損を把握</td></tr>
+<tr><th scope="row">対象</th><td>基準時点の住民原データ10件</td></tr>
+<tr><th scope="row">分子</th><td>生年月日が入力されている件数</td></tr>
+<tr><th scope="row">分母</th><td>全10件</td></tr>
+<tr><th scope="row">基準値</th><td>9÷10×100＝90%</td></tr>
+<tr><th scope="row">目標値</th><td>100%（教材ルール）</td></tr>
+<tr><th scope="row">測定頻度案</th><td>毎週・基準時点と抽出条件を記録</td></tr>
+<tr><th scope="row">責任者案</th><td>業務オーナー・測定は担当者に委任</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>活動と成果の組み合わせ例</caption><thead><tr><th scope="col">種類</th><th scope="col">指標</th><th scope="col">解釈</th></tr></thead><tbody><tr><th scope="row">活動</th><td>会議開催数</td><td>計画した協議の実施状況</td></tr>
+<tr><th scope="row">活動</th><td>担当者任命率</td><td>責任体制の整備状況</td></tr>
+<tr><th scope="row">成果</th><td>Q01完全性</td><td>必須値が存在する割合</td></tr>
+<tr><th scope="row">成果</th><td>課題解決までの日数</td><td>未解決の問題への対応状況</td></tr>
+<tr><th scope="row">業務成果</th><td>確認工数</td><td>利用者の負担の変化</td></tr></tbody></table></div><p>90%から100%へ改善した場合、差は10パーセントポイントです。今回はまだR004を訂正していないため、100%は目標であり実績ではありません。仮に空欄の1件を分母から除けば9/9で100%になりますが、Q01の定義に従った完全性が改善したことにはなりません。</p>
+<p>さらに未来日を持つR005はQ01には合格しますが、Q02の妥当性検査には合格しません。Q02は未入力を除いた9件を分母として8件が合格し、約88.9%です。異なるルールの分母を混ぜないようにします。品質ルールの詳細は第12部で学ぶため、今回はガバナンスの評価指標として基準を定義するところまでとします。</p>
+<p>なお、会議回数や確認工数などの実測値は共通データに含まれていません。表は指標の候補を示すものであり、会議の実績や工数の改善を数値で証明したものではありません。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>ガバナンス会議の開催回数は通常、何を直接示すか？</p><ol type="A"><li>活動の実施状況</li><li>全データの正確性</li><li>業務利益の増加</li><li>すべての課題の解決</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。活動の実績を示す。</li><li>B：正確性には別の証拠が必要である。</li><li>C：利益の変化を直接測定していない。</li><li>D：会議を開いても課題は残り得る。</li></ul></details>
+<h3>問題2</h3><p>10件中9件に生年月日が入力されている。Q01の完全性は？</p><ol type="A"><li>100%</li><li>90%</li><li>約88.9%</li><li>10%</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：欠損1件を含める必要がある。</li><li>B：正解。9÷10×100である。</li><li>C：Q02の8÷9に相当する別指標である。</li><li>D：欠損率であり完全性ではない。</li></ul></details>
+<h3>問題3</h3><p>品質指標を継続比較する際に適切なのは？</p><ol type="A"><li>毎回有利な分母を選ぶ</li><li>結果だけを記録する</li><li>入力済みならすべて正確と判断する</li><li>定義と対象条件を明示し、変更時も履歴を残す</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：比較可能性を失う。</li><li>B：測定を再現できない。</li><li>C：完全性と正確性を混同している。</li><li>D：正解。条件の違いを説明できるようにする。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>会議を開いた数と、データが改善したかどうかは別なんですね。基準値90%と目標100%を区別して報告します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。指標の分母と測定条件も確認しよう。完全性だけでデータ全体が正しいと判断しないことも重要だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>責任者と方針、指標が整理できてきました。次は未解決の課題をみんなで判断する場を作りたいです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はガバナンスの導入と課題管理を総合演習で確認しよう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>

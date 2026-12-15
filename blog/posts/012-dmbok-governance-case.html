@@ -1,0 +1,61 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 012
+Bloggerタイトル: 【DMBOK】ガバナンス導入・課題管理・定着｜世界を管理する会議を開こう！【012】
+ファイル名: 012-dmbok-governance-case.html
+パーマリンク: 012-dmbok-governance-case
+検索向け説明文: 方針や役割を文書化しても、それが日常業務で使われなければデータガバナンスは機能しません。今回はこれまでの学習をまとめ、導入計画、課題の優先順位、意思決定、教育と定着を考えます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データガバナンス, ガバナンス導入, 課題管理, 定着
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: DG07, CH01
+使用データ: residents_raw.csv, worlds.csv, quality_rules.csv, access_matrix.csv
+アイキャッチ案: 未解決課題を持ち寄ったガバナンス会議の馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-012.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>方針や役割を文書化しても、それが日常業務で使われなければデータガバナンスは機能しません。今回はこれまでの学習をまとめ、導入計画、課題の優先順位、意思決定、教育と定着を考えます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>未解決課題を持ち寄ったガバナンス会議</h2><p>まきは各世界の担当者に協力を依頼し、住民台帳の未解決課題を確認する会議を開いた。机の上には、R004の生年月日の欠損、R007の未登録世界ID、R006の氏名書式や状態コードの問題などが並んでいた。すべてをすぐに修正することはできず、正しい値が確認できていないものもあった。</p>
+<p>窓口担当者は年齢確認が必要な業務の影響を説明し、連携担当者は未登録世界IDが処理に与える影響を調査したいと申し出た。一方、技術担当者は確認手順や承認されたルールがなければ実装できないと説明した。まきは、課題を見つけた順に処理するだけでは事業上の重要性を考慮できないと気付いた。</p>
+<p>支援ナビゲーターは、会議で決定する事項、追加調査する事項、権限者に判断を求める事項を分けるよう助言した。まきは課題ごとに担当案と期限案を設定し、証拠が必要な値は未確認のまま保持することにした。会議の目的はすべての課題にその場で正解を出すことではなく、次の行動と責任を明確にすることだった。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>問題が多すぎて、何から取り組むべきか迷います。簡単に直せるものから始めればいいでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>実施の容易さも判断材料だが、事業への影響、緊急性、リスク、必要な証拠、他の課題との依存関係を確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>R004とR007は正しい値がまだ分かりません。会議で修正を確定することはできませんね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。まず必要な証拠を誰が確認するか決める。正式な承認権が確認できていなければ、その経路の整備も課題にしよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>方針を作った後は、全担当者に新しいやり方を理解してもらう必要がありますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>教育、問い合わせ対応、試行、測定、見直しを計画に含めよう。ガバナンスは会議一回で完成するものではない。</p></div></div></div>
+<h2>ガバナンスの導入計画</h2><p>データガバナンスを導入する際は、最初に組織の目的と現在の課題を把握します。何のために管理を強化するのか、どの業務やデータに問題があるのか、どの責任者が関係するかを整理します。第5話のデータ戦略と結びつけ、管理活動を行う理由を明確にすることが重要です。</p>
+<p>次に対象範囲、意思決定の仕組み、役割、方針、標準、課題管理方法、指標などを定めます。最初から全領域で完璧な仕組みを作る必要はありません。重要なデータや業務から試行し、実際に運営できるかを確認しながら範囲を広げる方法が考えられます。</p>
+<p>導入には組織内の支援が欠かせません。活動に必要な時間や人員、部門を越えた調整に必要な権限、経営層や業務責任者の支援を確保します。担当者だけに改善を任せると、日常業務との競合によって対応が後回しになる場合があります。活動を継続できる体制を作ることが必要です。</p>
+<p>ロードマップには目標、段階、成果物、担当、依存関係、評価の時期を示します。試行で得られた結果を踏まえ、計画や標準の見直しを行います。導入計画は固定された文書ではなく、組織の学習に応じて更新されるものです。</p>
+<h2>課題管理と優先順位</h2><p>課題管理では、問題を登録し、分類し、影響を評価して、担当者と期限を決め、対応状況を追跡します。問題の影響を確認する際は、件数だけでなく重要な業務への影響、利用者の範囲、セキュリティや法令上のリスクなどを考慮します。少数の記録の不備でも重大な影響を与える場合があります。</p>
+<p>優先順位は事実と判断基準に基づいて設定します。対応の緊急性や事業への影響が分からない場合には、追加調査を行うこと自体を優先する場合もあります。解決に必要な権限や証拠、技術的な依存関係を確認し、実現可能な対応計画を作ります。</p>
+<p>課題の状態には、登録済み、調査中、判断待ち、対応中、検証待ち、完了などの区分を設けることができます。完了とする条件も明確にします。例えば修正処理が実行されたことだけで完了とせず、期待する結果が得られ、関連する利用者への影響が確認され、必要な記録が残っていることを条件にする方法があります。</p>
+<p>担当者の権限では解決できない場合や複数部門の意見が対立する場合は、適切な責任者へエスカレーションします。判断を求める際には、問題の概要、確認済み事実、選択肢、影響、推奨案を整理して提示します。会議の結果は決定記録として保持し、未決事項の担当と次の確認時期を明確にします。</p>
+<h2>教育・変革管理・プロジェクト支援</h2><p>ガバナンスの導入は、データを扱う人の行動や仕事の進め方を変える取り組みでもあります。変革管理（Change Management）の観点では、変更の目的を伝え、関係者が新しい役割や手順を理解し、実行できるよう支援することが大切です。手順書を配布するだけでは、現場でどのように使うべきか分からない場合があります。</p>
+<p>教育は対象者の役割に応じて設計します。業務オーナーには決定責任と例外承認、スチュワードには課題管理と定義の整備、技術担当者には承認済み標準の実装と検証、利用者にはデータ利用条件や不備の報告方法などを伝えます。問い合わせや具体的な演習を通じて理解を確認することも有効です。</p>
+<p>新しいシステムを導入するプロジェクトでは、設計段階からデータの定義、責任、品質、アクセス、保存などの要件を確認することが役立ちます。運用開始直前にガバナンス上の問題が発覚すると、設計や実装のやり直しが必要になる可能性があります。ガバナンス担当者はプロジェクトを単に止める役割ではなく、必要な条件を早い段階で明らかにして支援します。</p>
+<p>導入後には活動と成果の指標を確認します。ルールに対する問い合わせが多い場合には、教育の不足や文書の分かりにくさが原因かもしれません。例外が多い場合には、標準の適用条件を見直す必要があるかもしれません。現場からの意見を改善に生かし、管理の仕組みを定着させます。</p>
+<figure style="margin:1em 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-labelledby="fig012" style="width:100%;height:auto;"><title id="fig012">ガバナンス導入・課題管理・定着の考え方</title><rect x="15" y="8" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="28" font-size="16" font-weight="bold" fill="#184d3e">現状把握と目的設定</text><text x="30" y="46" font-size="13" fill="#184d3e">課題・事業影響・基準値を整理</text><rect x="15" y="75" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="95" font-size="16" font-weight="bold" fill="#184d3e">責任とルールの設計</text><text x="30" y="113" font-size="13" fill="#184d3e">判断経路・役割・標準を定義</text><rect x="15" y="142" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="162" font-size="16" font-weight="bold" fill="#184d3e">試行と教育</text><text x="30" y="180" font-size="13" fill="#184d3e">小さく始め関係者を支援</text><rect x="15" y="209" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="229" font-size="16" font-weight="bold" fill="#184d3e">評価と定着</text><text x="30" y="247" font-size="13" fill="#184d3e">成果を測定し継続改善</text></svg><figcaption>ガバナンス導入・課題管理・定着の考え方（教材独自の概念図。公式図の再現ではありません。）</figcaption></figure>
+<h2>実務例：未解決課題を持ち寄ったガバナンス会議</h2><p>R004とR007を会議の課題台帳に登録します。原データではR004のbirth_dateが空欄、R007のworld_idがMATRIX-99で参照一覧に未登録です。次の表は教材上の提案であり、実際の承認済み対策や修正結果ではありません。</p>
+<div style="overflow-x:auto;"><table><caption>課題台帳の例</caption><thead><tr><th scope="col">課題</th><th scope="col">確認事実</th><th scope="col">調査担当案</th><th scope="col">期限案</th><th scope="col">状態</th></tr></thead><tbody><tr><th scope="row">ISS-004</th><td>R004の生年月日欠損</td><td>業務スチュワード</td><td>会議後3営業日</td><td>調査中</td></tr>
+<tr><th scope="row">ISS-007</th><td>R007の世界IDが参照一覧にない</td><td>連携担当・スチュワード</td><td>会議後3営業日</td><td>調査中</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>判断・承認に必要な情報</caption><thead><tr><th scope="col">課題</th><th scope="col">次の行動</th><th scope="col">判断先・承認状態</th></tr></thead><tbody><tr><th scope="row">ISS-004</th><td>本人確認の根拠と修正条件を調査</td><td>業務責任者への経路を確認／未承認</td></tr>
+<tr><th scope="row">ISS-007</th><td>元システムと参照一覧の版・変換規則を確認</td><td>参照データの責任者への経路を確認／未承認</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>導入ロードマップ案</caption><thead><tr><th scope="col">段階</th><th scope="col">成果物・活動</th></tr></thead><tbody><tr><th scope="row">現状把握</th><td>課題一覧・影響・基準値</td></tr>
+<tr><th scope="row">体制設計</th><td>責任分担・意思決定経路</td></tr>
+<tr><th scope="row">試行</th><td>住民台帳の調査と承認手順</td></tr>
+<tr><th scope="row">教育・展開</th><td>役割別説明・問い合わせ窓口</td></tr>
+<tr><th scope="row">評価・改善</th><td>Q01等の測定・課題の見直し</td></tr></tbody></table></div><p>ここでは期限案を会議後3営業日としましたが、それは調査の結果を報告する目安であり、正しい値が必ず確定する期限ではありません。追加証拠が得られない場合は調査結果と未解決の理由を報告し、次の判断を求めます。課題の優先順位は、業務影響の追加確認を踏まえて決定します。</p>
+<p>R004とR007の正しい値はこの時点では明らかにしません。後の名寄せと統合の学習で確認証拠が提示されます。今回の会議では原データを保持し、調査責任と承認経路を整えることが成果です。Q01の完全性は9/10、Q03の参照整合性も9/10のままです。</p>
+<p>これまでのガバナンス編では、目的、役割、方針、意思決定権、運営モデル、指標を学びました。それらは単独の文書ではなく、問題を発見してから適切な判断と実行、評価につなぐための仕組みです。次のデータアーキテクチャ編では、その仕組みを支えるデータ全体の構造を考えていきます。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>課題の優先順位を決める際、最も適切な考え方は？</p><ol type="A"><li>発見順だけで決める</li><li>対応が簡単なものだけを選ぶ</li><li>事業影響・緊急性・リスク・依存関係を評価する</li><li>必ず件数が最大の問題から直す</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：重要度を反映できない。</li><li>B：重大な課題を見落とす可能性がある。</li><li>C：正解。複数の判断材料を用いる。</li><li>D：件数だけで影響は決まらない。</li></ul></details>
+<h3>問題2</h3><p>正しい値を確認する証拠が不足している場合は？</p><ol type="A"><li>会議で推測した値に更新する</li><li>調査担当と判断経路を明確にし未解決として追跡する</li><li>課題台帳から削除する</li><li>期限までに強制的に値を確定する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：根拠のない変更になる。</li><li>B：正解。確認事実と未確定事項を分ける。</li><li>C：対応の追跡ができなくなる。</li><li>D：期限は証拠を代替しない。</li></ul></details>
+<h3>問題3</h3><p>ガバナンスの定着を促す活動として適切なのは？</p><ol type="A"><li>役割別教育とプロジェクト支援、測定・見直しを継続する</li><li>方針書を一度配布して終了する</li><li>現場の問い合わせを受け付けない</li><li>会議開催数だけで成功と判断する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。組織の行動と成果を継続的に支援する。</li><li>B：実際の理解と実施を確認できない。</li><li>C：改善機会を失う。</li><li>D：活動量だけでは成果は分からない。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>会議で全部の問題を解決する必要はなく、担当や判断経路、次の確認時期を決めることも大切なんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。ガバナンスは方針を作って終わりではない。教育やプロジェクト支援、測定を続けて組織の活動に定着させる。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>各世界のデータがどこから来て、どのシステムで利用されているのか、全体の設計図が欲しくなりました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回からはデータアーキテクチャ編だ。事業目的とデータ全体の構造を結びつけよう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>
