@@ -1,0 +1,68 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 067
+Bloggerタイトル: 【DMBOK】成熟度評価・組織体制・変革管理・定着｜世界のデータ管理能力を診断しよう！【067】
+ファイル名: 067-dmbok-maturity.html
+パーマリンク: 067-dmbok-maturity
+検索向け説明文: データカタログや品質検査の設計を作成しただけで、組織のデータ管理能力は高まったと言えるでしょうか。今回は成果物と運用実績を区別し、成熟度評価と組織の変革を考えます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, 総合演習, 成熟度評価, 組織体制, 変革管理, 定着
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: MA01, OR01, CH01
+使用データ: docs/case-baseline.md, quality_rules.csv, expected_results.json
+アイキャッチ案: 新しい管理ツールがあるだけで成熟したと評価されるの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-067.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article"><p>データカタログや品質検査の設計を作成しただけで、組織のデータ管理能力は高まったと言えるでしょうか。今回は成果物と運用実績を区別し、成熟度評価と組織の変革を考えます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>新しい管理ツールがあるだけで成熟したと評価される</h2><p>管理室では、これまでの取り組みを責任者に報告するための準備が始まった。机の上には業務用語集、データ辞書、人物対応表、品質ルール、ダッシュボードの設計案が並んでいた。担当者はこれだけの資料がそろったのだから、管理部門は十分に成熟していると説明した。</p>
+<p>まきは前回までに作成した成果物を眺めた。確かに住民原データの問題は整理できている。確認証拠による補正と標準化を適用した改善候補では、五つの品質ルールが全件合格した。しかし実際の入力処理を変更したわけではなく、到着遅延と情報の古さも残っている。定期的に測定した結果や、承認された対策が継続して実施されている証拠はまだない。</p>
+<p>責任者からは、新しいデータカタログを導入すれば組織全体の成熟度を最高水準にできるのではないかという提案も出た。支援ナビゲーターは、ツールは管理を支援する手段であり、責任者の判断、実際の業務手順、利用者の理解、改善の実績までを確認する必要があると説明した。</p>
+<p>まきは現在の能力を一つの点数で断定するのではなく、何が文書化され、何が試験で確認され、何が実際の業務として定着しているかを調べることにした。責任者には、未確認の項目を隠さずに提示し、次の改善計画に必要な証拠を整理することを約束した。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>用語集や品質ルール、ダッシュボードの設計案まで作れました。成熟度は高いと報告してよいですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>成果物が存在することと、その内容が業務で繰り返し実行されていることは違う。評価条件を先に決めよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>改善候補では五つのルールが全件合格しましたが、運用ではまだ確認していません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。試算結果は設計の検証に役立つが、運用能力の証拠には限界がある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>担当者が変わっても同じ手順で管理できるよう、役割や教育を整えたいです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そのうえで実行状況を測定し、利用者が新しい手順を使い続けられるか確認しよう。</p></div></div></div>
+<h2>成熟度評価と能力の違い</h2><p>データマネジメントの成熟度評価は、組織がデータ管理の活動をどの程度体系的かつ継続的に実施できる状態にあるかを調べる活動です。単に保有するデータの品質だけではなく、責任や手順、資源、測定、改善の仕組みなどにも着目します。</p>
+<p>能力（Capability）は、ある活動を実行するための組織の力として考えることができます。例えば品質ルールを定義して実行し、例外を調査できる能力があるかを確認します。成熟度（Maturity）は、それらの活動が組織の仕組みとしてどの程度確立し、管理され、改善されているかという観点で評価されることがあります。用語の扱いは評価モデルによって異なります。</p>
+<p>成熟度モデルには、活動が個人の努力に依存する状態から、手順が定義され、測定され、継続的に改善される状態までを段階として整理するものがあります。ただし段階数、名称、判定条件はモデルによって異なります。本教材では特定の公式成熟度モデルを再現せず、成果物と実施証拠を区別する簡易評価を行います。</p>
+<p>高い段階を目指すこと自体を目的にしてはいけません。必要とする能力は組織の事業、リスク、規模、資源によって異なります。重要な品質問題を減らすために、現在必要な能力と目標との差を明らかにすることが評価の目的です。</p>
+<h2>証拠に基づく評価とギャップ分析</h2><p>成熟度評価では、評価の対象範囲、使用するモデル、判定基準、評価時点、評価者を定めます。組織全体を評価する場合と、一つのデータ領域や業務を評価する場合では結論の範囲が異なります。</p>
+<p>証拠には方針や業務手順、責任分担表、承認記録、処理ログ、品質指標の履歴、教育の記録、利用者からの報告などが考えられます。資料が存在しているだけで、その内容が実際に守られているとは限りません。複数の証拠を照合し、活動の実施状況を確認します。</p>
+<p>本教材では品質ルール七件が定義されており、原本に対する検査結果を独立計算しています。しかし定期的な検査の実行履歴、例外の対応期限の遵守、根本原因の対策後の測定結果はありません。このため、品質検査の定義と小規模な検証は確認できても、継続的な運用の定着を確認することはできません。</p>
+<p>ギャップ分析では現状と目標の差を整理し、解消するための活動を検討します。例えば目標を「各取込で品質ルールを実行し、担当者が例外を確認する」とした場合、実行記録、通知、担当者、対応手順が必要になります。現在これらの証拠が不足していることが改善課題になります。</p>
+<p>未確認の項目を評価者の推測で合格や不合格にするのは避けます。未実施と未確認も区別します。実際に調査していないからといって、活動が存在しないとは断定できないためです。</p>
+<h2>組織体制と技能・協働</h2><p>データ管理の活動には、業務上の意味を判断する人、設計や実装を行う人、データを利用する人、保護や監査を担当する人などが関係します。専門のデータ管理部門だけですべての活動を完結できるとは限りません。</p>
+<p>業務オーナーはデータの利用目的や品質要求、重要な判断に関わります。データスチュワードは定義や品質問題を整理し、関係者の調整を支援します。技術担当者はデータの保存、処理、保護などの技術的な実装に関わります。役割の範囲や承認権限は組織の方針によって決めます。</p>
+<p>組織の構成には中央集権型、分散型、連邦型などの考え方があります。中央で共通方針を管理し、各業務部門が領域の責任を持つ構成なども考えられます。中央と部門の間でどの判断を誰が行うかを明確にすることが重要です。</p>
+<p>人材の技能には、業務知識、データモデルや品質管理の技術、保護に関する知識、関係者との調整、説明能力などが含まれます。すべての担当者が同じ専門知識を持つ必要はありませんが、互いの役割を理解して協働できる状態を整えます。支援ナビゲーターは判断を補助しますが、人の責任や承認を代替しません。</p>
+<h2>変革管理（Organizational Change Management）と定着</h2><p>新しいデータ管理の方法を導入すると、従来の仕事の進め方が変わる場合があります。変革管理は、関係者が変化の目的を理解し、新しい業務や役割へ移行し、継続して実施できるよう支援する活動です。</p>
+<p>例えば品質検査を追加すると、入力担当者は例外への対応が増えたと感じるかもしれません。単に規則を通知するだけでなく、なぜ必要なのか、どのような問題を減らせるのか、例外に遭遇したら誰に相談するのかを説明する必要があります。負担や疑問を調べて手順を改善することも大切です。</p>
+<p>変革の計画では関係者の特定、影響の調査、説明、教育、試行、支援、定着の確認などを検討します。小規模な試行で問題を把握し、関係者の意見を取り入れてから対象を広げる方法も考えられます。</p>
+<p>教育の受講人数は活動の実績を示す指標ですが、それだけで新しい方法が定着したとは言えません。実際の業務で定義や検査手順が利用されているか、例外が適切に処理されるか、利用者が必要な支援を得られているかを確認します。</p>
+<p>今回の教材では、定期検査と例外対応の試行を優先候補とします。具体的な費用、担当者の配置、実施期限は正式な業務要件を確認して決める必要があり、ここでは承認済み計画として扱いません。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="成熟度評価・組織体制・変革管理・定着" style="width:100%;height:auto;"><rect x="35" y="5" width="570" height="52" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="50" y="25" font-size="15" font-weight="bold" fill="#184d3e">現状の証拠</text><text x="50" y="45" font-size="14" fill="#184d3e">定義・成果物・試験・運用履歴</text><path d="M320 57v21m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="35" y="78" width="570" height="52" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="50" y="98" font-size="15" font-weight="bold" fill="#184d3e">ギャップ分析</text><text x="50" y="118" font-size="14" fill="#184d3e">目標と不足証拠の比較</text><path d="M320 130v21m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="35" y="151" width="570" height="52" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="50" y="171" font-size="15" font-weight="bold" fill="#184d3e">変革・試行</text><text x="50" y="191" font-size="14" fill="#184d3e">責任、教育、関係者の支援</text><path d="M320 203v21m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="35" y="224" width="570" height="52" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="50" y="244" font-size="15" font-weight="bold" fill="#184d3e">定着の確認</text><text x="50" y="264" font-size="14" fill="#184d3e">実施記録・効果測定・改善</text></svg><figcaption>教材上の構成・改善案。正式承認や本番実装は未実施。</figcaption></figure>
+<h2>実務例：新しい管理ツールがあるだけで成熟したと評価される</h2><p>評価範囲を共通ケースの成果物と独立検算に限定し、設計の存在、試験、継続運用の証拠を確認します。次の三段階は教材独自の確認区分であり、公式成熟度モデルのレベルではありません。</p><div style="overflow-x:auto;"><table><caption>証拠に基づく確認区分</caption><thead><tr><th scope="col">区分</th><th scope="col">確認する証拠</th></tr></thead><tbody><tr><th scope="row">設計・定義</th><td>方針、ルール、役割、構造の案</td></tr>
+<tr><th scope="row">試験・検証</th><td>試験結果、照合記録、例外の確認</td></tr>
+<tr><th scope="row">継続運用</th><td>実行履歴、承認・対応記録、改善効果</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>共通ケースの評価例</caption><thead><tr><th scope="col">活動</th><th scope="col">確認できる成果</th><th scope="col">不足している証拠</th></tr></thead><tbody><tr><th scope="row">ガバナンス</th><td>役割・承認経路の案</td><td>正式承認、継続的な判断記録</td></tr>
+<tr><th scope="row">品質</th><td>7ルールと独立計算</td><td>定期検査と新規データでの効果</td></tr>
+<tr><th scope="row">MDM</th><td>人物対応9種類、暫定3種類</td><td>承認済み本番配信・例外対応</td></tr>
+<tr><th scope="row">メタデータ</th><td>リネージ・用語集案</td><td>同期と維持の実行記録</td></tr>
+<tr><th scope="row">BI</th><td>5イベント・58単位の照合</td><td>運用レポートの更新実績</td></tr>
+<tr><th scope="row">変革</th><td>教育と試行の計画案</td><td>利用状況・定着の証拠</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>ギャップ解消の優先案</caption><thead><tr><th scope="col">活動</th><th scope="col">達成を確認する証拠</th></tr></thead><tbody><tr><th scope="row">責任と条件の合意</th><td>承認された品質定義と担当者</td></tr>
+<tr><th scope="row">小規模な運用試行</th><td>検査ログと例外対応記録</td></tr>
+<tr><th scope="row">教育・支援</th><td>実務演習と利用者の理解確認</td></tr>
+<tr><th scope="row">評価と改善</th><td>新規データでの測定と改善記録</td></tr></tbody></table></div><p>今回確認したのは共通ケースの資料と独立計算の結果であり、実在の組織に対する成熟度監査ではありません。評価表に記載した不足証拠をもとに、実際の運用を確認する計画を作ります。</p>
+<p>成熟度の数値を無理に算出するより、次に必要な活動と、その達成を示す証拠を整理することが重要です。現在は設計や一部の検算が確認できる段階で、継続運用や変革の定着は未確認です。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>品質検査の定義が文書に存在する場合に言えることは？</p><ol type="A"><li>組織全体の成熟度が最高である</li><li>継続運用も必ず成功している</li><li>定義の存在は確認できるが実行証拠は別に必要</li><li>すべてのデータが正確である</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：評価範囲を超えている。</li><li>B：運用記録が必要である。</li><li>C：正解。設計と実績を区別する。</li><li>D：定義だけでは正確性を保証しない。</li></ul></details>
+<h3>問題2</h3><p>ギャップ分析の目的は？</p><ol type="A"><li>現状と目標の差を整理し改善活動を決める</li><li>評価の証拠を削除する</li><li>全部門へ同じツールを無条件に導入する</li><li>全員の権限を管理者にする</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。必要な能力と改善の道筋を明確にする。</li><li>B：説明責任を損なう。</li><li>C：業務要件を無視している。</li><li>D：適切な権限管理に反する。</li></ul></details>
+<h3>問題3</h3><p>変革の定着を確認する方法として適切なのは？</p><ol type="A"><li>資料のページ数だけを数える</li><li>実務で新しい手順が利用されているか確認する</li><li>教育を一度実施すれば十分とみなす</li><li>未確認の成果を確定する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：活動の実施を確認できない。</li><li>B：正解。利用状況や例外対応の証拠を確認する。</li><li>C：受講と定着は別である。</li><li>D：証拠に基づく評価ではない。</li></ul></details>
+<h2>参考資料</h2><ul><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li><li><a href="https://www.damadmbok.org/dmbok2-revisions">DAMA-DMBOK2改訂情報</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>成熟度はツールや資料の数だけでは測れないんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。評価条件を定め、実際に繰り返し活動できている証拠を確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>ここまで学んだ知識を使って、部門全体の改善計画を整理してみたいです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は11の知識領域を横断する総合ケースに挑戦しよう。</p></div></div></div></article>

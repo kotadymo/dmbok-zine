@@ -1,0 +1,79 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 068
+Bloggerタイトル: 【DMBOK】11知識領域の総合演習・rawからmasterとBIへ・改善計画｜信頼できる世界を再構築せよ！【068】
+ファイル名: 068-dmbok-integrated-case.html
+パーマリンク: 068-dmbok-integrated-case
+検索向け説明文: 馬木まきがこれまで学んできたデータマネジメントの知識を一つの改善計画に統合します。人物対応、品質、分析、保護、責任分担を同時に考える総合演習です。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, 総合演習, 11知識領域の総合演習, rawからmasterとBIへ, 改善計画
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: CH01, X02
+使用データ: residents_raw.csv, identity_resolution.csv, events.csv, change_events.csv, documents.csv, lineage.csv, quality_rules.csv, expected_results.json
+アイキャッチ案: 改善報告会で部門ごとの数字が食い違うの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-068.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article"><p>馬木まきがこれまで学んできたデータマネジメントの知識を一つの改善計画に統合します。人物対応、品質、分析、保護、責任分担を同時に考える総合演習です。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>改善報告会で部門ごとの数字が食い違う</h2><p>仮想世界管理部門の改善報告会が始まった。住民台帳の担当者は十件の記録があると報告した。人物マスターの担当者は九つの人物IDを提示した。分析担当者はサービス利用が五件で、数量は58単位だったと説明した。管理者は三つの報告が互いに矛盾しているのではないかと尋ねた。</p>
+<p>まきはそれぞれの数字が異なる対象を数えていることを説明した。ソース記録は十件、人物IDは九種類、そのうち三種類は暫定単独である。イベントは五件であり、イベントに対応する人物IDは三種類である。数値を一つに統一しても、意味の違いは解決できない。</p>
+<p>さらに運用担当者はR006の状態がACTIVEだと説明したが、連携担当者はINACTIVEだと答えた。原本のAを版1の対応表で標準化するとACTIVEになる。一方、後続の変更イベントを順序に従って適用した演習ではsequence=2のINACTIVEが最終状態となる。どの時点と処理条件を参照したかが違っていた。</p>
+<p>まきはそれぞれのデータの粒度、時点、変換規則、確認状態を報告書に追加した。品質の改善候補では七ルール中五つが全件合格しているが、到着遅延と情報の古さは残っている。文書の廃棄候補や変更の影響範囲についても、判断と実行を区別する必要がある。</p>
+<p>支援ナビゲーターは、これまでの成果物を11の知識領域に対応させ、互いに必要な情報や責任を整理するよう助言した。まきはすべての部門で同じ数値を使わせるのではなく、同じ意味の指標を同じ条件で計算し、異なる意味の数値は区別して説明できる世界を目指すことにした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>十件、九種類、五件という数字が並んでいます。全部を一つに統一する必要がありますか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>それぞれソース記録、人物ID、イベントという異なる粒度だ。定義を明示すれば矛盾ではない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>R006も原本の標準化ではACTIVE、後続イベント適用後はINACTIVEでした。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>時点と処理条件を区別しよう。原本と派生値、後続変更を混同しないことが大切だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>品質改善案、アクセス権限、リネージ、文書の保持条件まで一緒に確認したいです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。11の知識領域の成果物をつなぎ、誰が承認し、何を試験し、何を監視するか整理しよう。</p></div></div></div>
+<h2>11の知識領域を一つの目的に結びつける</h2><p>DMBOKの知識領域は、データを管理するための活動を異なる観点から整理しています。実務では一つの問題が複数の領域に関係するため、ある領域だけで完結するとは限りません。今回の目的は住民情報とサービス利用情報を、必要な条件で信頼して利用できるようにすることです。</p>
+<p>データガバナンスでは利用目的、品質要求、判断の責任を明確にします。データアーキテクチャでは原本から検証・統合、分析提供へ至る構成とデータの流れを設計します。データモデリングとデザインではソース記録、人物、世界、イベントなどの意味と関係を定義します。</p>
+<p>データストレージとオペレーションでは保存、処理、復旧などの要件を管理します。データセキュリティでは目的に応じたアクセスと保護を設計します。データ統合と相互運用性では共通コードへの変換、再送や順序の管理を行います。</p>
+<p>文書とコンテンツ管理では確認証拠や業務文書の版、保持、処分を管理します。マスター・参照データ管理では人物の対応と採用値、世界IDやコードの定義を管理します。データウェアハウスとBIでは利用目的に応じた指標と分析構造を提供します。</p>
+<p>メタデータ管理はこれらの意味、構造、来歴、依存関係を説明します。データ品質管理は必要な条件を定義し、検査し、例外や原因を調査して改善します。このように各領域の成果物を関連付けることで、一つの改善活動として進められます。</p>
+<h2>原本からマスター、分析提供までの統合</h2><p>原本の領域では取得した十件の住民記録と五件のイベントを維持します。元の値や時刻を無断で変更せず、出所やアクセス条件を管理します。原本には意図的に不正な参照や欠損が含まれるため、クリーン層と同じ制約を無条件に強制する構成にはしません。</p>
+<p>検証・統合の領域では、品質ルールを使って不備を検出し、確認証拠や対応表によって改善候補を作ります。人物の対応についてはR001とR003を同じP001へ関連付け、R009とR010は別人として扱います。暫定単独三種類の確認状態を維持し、九種類のIDをすべて本人確認済みと表示しません。</p>
+<p>人物マスターと参照データでは、人物IDの識別と属性の採用、コードの意味と版を管理します。人物の複数の所属や住所の履歴を必要に応じて保持します。元の記録と統合後の情報を関連付け、訂正が必要になった場合に調査できる構成を考えます。</p>
+<p>分析提供の領域では、五件の利用イベントをファクトとして保持し、目的に応じて人物や日付、住所などの次元と関連付けます。住所履歴との結合には発生日を使用し、行が増えて数量を誤って集計しないようにします。今回の正しい数量合計は58です。</p>
+<p>これらの領域は論理上の役割を表しています。必ず三つの物理基盤を作るという意味ではありません。必要な保護、性能、履歴、運用の条件に応じて実装を設計します。</p>
+<h2>判断条件と成果の検証</h2><p>総合演習では、個々の領域の活動によって何が確認できたかを整理します。人物ID九種類という結果は暫定単独を含むため、確認済み人物ID六種類とは区別します。利用イベントに登場する人物ID三種類にも暫定のP002が含まれます。</p>
+<p>R006の元の状態コードAは、版1の対応表ではACTIVEに標準化されます。変更イベントの演習では、同じメッセージIDの再送と古いsequenceを区別し、最終sequence=2のINACTIVEを得ます。二つの結果は対象時点と適用処理が異なります。基準原本の時刻や値を後続の状態で上書きする必要はありません。</p>
+<p>品質ルールについては、原本のQ01が9/10、Q02が8/9、Q03からQ07はそれぞれ9/10です。確認証拠による三属性の補正と二属性の標準化を適用した改善候補では、Q01、Q02、Q03、Q04、Q07が10/10になります。Q05とQ06は9/10のままです。原本と後日証拠を用いた再評価、実際の改善後の新規データを区別します。</p>
+<p>文書管理ではD001の版1が保存期限切れの廃棄候補ですが、候補であることと処分を承認したことは異なります。保留中のD002を処分してはいけません。実際の保持や処分には正式な条件と権限の確認が必要です。</p>
+<p>メタデータ管理ではbirth_dateの下流に三項目の依存関係が記録されています。これは変更時に調査すべき対象を示します。実装を確認していないため、三つの項目で必ず障害が発生するとは断定できません。</p>
+<h2>優先順位と実施計画の作成</h2><p>すべての改善課題を同時に実施することは難しい場合があります。業務への影響、データの機密性、誤りによるリスク、改善の費用や依存関係を考慮して優先順位を決めます。具体的な順序は業務責任者との合意が必要です。</p>
+<p>本教材では第一に利用目的と責任を明確にし、原本と機密情報の保護、判定状態の表示を維持する案を考えます。次に品質ルールと確認証拠を用いた改善候補を審査し、名寄せや標準化、参照条件の適用を検討します。その後、分析指標とリネージを整え、運用の試行と測定を進めます。</p>
+<p>到着遅延と情報の古さは原因調査と新しい観測が必要です。暫定人物IDについても、適切な利用条件を定め、必要な確認を進める必要があります。全件が確認済みになったように表示したり、過去の時刻を変更して品質検査に合格させたりしてはいけません。</p>
+<p>改善計画には各活動の成果物、承認者、実施者、検査条件、例外時の対応、効果を確認する方法を含めることが考えられます。まきは設計と検算を基に案を提出します。正式な承認と実装は関係者が行い、支援ナビゲーターは判断に必要な情報を整理します。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="11知識領域の総合演習・rawからmasterとBIへ・改善計画" style="width:100%;height:auto;"><rect x="35" y="5" width="570" height="52" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="50" y="25" font-size="15" font-weight="bold" fill="#184d3e">ガバナンス・保護・メタデータ・品質</text><text x="50" y="45" font-size="14" fill="#184d3e">全領域の責任・条件・来歴・検査</text><path d="M320 57v21m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="35" y="78" width="570" height="52" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="50" y="98" font-size="15" font-weight="bold" fill="#184d3e">原本・保存</text><text x="50" y="118" font-size="14" fill="#184d3e">住民10件／イベント5件</text><path d="M320 130v21m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="35" y="151" width="570" height="52" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="50" y="171" font-size="15" font-weight="bold" fill="#184d3e">検証・統合・マスター</text><text x="50" y="191" font-size="14" fill="#184d3e">人物ID9種類／確認済み6・暫定3</text><path d="M320 203v21m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="35" y="224" width="570" height="52" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="50" y="244" font-size="15" font-weight="bold" fill="#184d3e">分析・利用</text><text x="50" y="264" font-size="14" fill="#184d3e">数量58／粒度・時点・権限を確認</text></svg><figcaption>教材上の構成・改善案。正式承認や本番実装は未実施。</figcaption></figure>
+<h2>実務例：改善報告会で部門ごとの数字が食い違う</h2><p>11知識領域の成果物を関連付け、基準時点の原本と後日の確認証拠を用いた改善候補について、既存の期待値と照合します。今回は統合計画の設計であり、本番への登録や処分は実行しません。</p><div style="overflow-x:auto;"><table><caption>11知識領域の成果物マップ</caption><thead><tr><th scope="col">知識領域</th><th scope="col">共通ケースの成果物・設計</th></tr></thead><tbody><tr><th scope="row">ガバナンス</th><td>責任・品質要求・承認経路</td></tr>
+<tr><th scope="row">アーキテクチャ</th><td>原本→検証・統合→分析提供の構成</td></tr>
+<tr><th scope="row">モデリングとデザイン</th><td>World、SourceResident、Person、Eventなど</td></tr>
+<tr><th scope="row">ストレージとオペレーション</th><td>保存・復旧条件の案</td></tr>
+<tr><th scope="row">セキュリティ</th><td>アクセス権限表、提供範囲の条件</td></tr>
+<tr><th scope="row">統合と相互運用性</th><td>状態コード対応、変更イベント処理</td></tr>
+<tr><th scope="row">文書とコンテンツ管理</th><td>証拠・版・保存期限・保留</td></tr>
+<tr><th scope="row">マスター・参照データ管理</th><td>人物対応、属性採用、世界・状態コード</td></tr>
+<tr><th scope="row">DWH・BI</th><td>イベント粒度、住所時点結合、指標</td></tr>
+<tr><th scope="row">メタデータ管理</th><td>用語集・辞書・カタログ・リネージ</td></tr>
+<tr><th scope="row">データ品質</th><td>7ルール、改善候補、残存問題</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>統合報告の数値</caption><thead><tr><th scope="col">対象</th><th scope="col">結果</th><th scope="col">注意</th></tr></thead><tbody><tr><th scope="row">ソース記録</th><td>10件</td><td>基準原本を維持</td></tr>
+<tr><th scope="row">人物ID</th><td>9種類（確認済み6・暫定3）</td><td>全員の本人確認完了ではない</td></tr>
+<tr><th scope="row">利用イベント</th><td>5件・58単位</td><td>人物IDは3種類</td></tr>
+<tr><th scope="row">変更イベント</th><td>R006：sequence=2、INACTIVE</td><td>原本の標準化結果とは時点が異なる</td></tr>
+<tr><th scope="row">品質改善候補</th><td>5/7ルールで全件合格</td><td>Q05・Q06は各9/10</td></tr>
+<tr><th scope="row">文書</th><td>D001 v1が廃棄候補</td><td>D002は保留、処分なし</td></tr>
+<tr><th scope="row">リネージ</th><td>birth_dateの下流3項目</td><td>記録済み範囲の依存</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>実施に向けた判断案</caption><thead><tr><th scope="col">優先候補</th><th scope="col">完了条件</th></tr></thead><tbody><tr><th scope="row">責任・保護</th><td>必要な権限と承認条件を確認</td></tr>
+<tr><th scope="row">訂正・標準化</th><td>証拠・対応表・原本との照合</td></tr>
+<tr><th scope="row">提供・分析</th><td>粒度と時点、数量58を確認</td></tr>
+<tr><th scope="row">残存品質問題</th><td>遅延と古さの原因調査、新規データで再測定</td></tr></tbody></table></div><p>今回の報告では原本十件、人物ID九種類、イベント五件、数量58を共通データから検算しました。後続の状態更新もsequence=2のINACTIVEであることを確認しました。既存の品質検算、文書候補、依存関係の期待値を統合し、どの結果をどの条件で利用するか整理しました。</p>
+<p>この成果は全知識領域を関連付けた教材上の設計と検証であり、組織の本番改善を完了したことを示すものではありません。未解決の課題を明示し、次に行うべき確認を残すことも、信頼できるデータ管理の一部です。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>原本10件と人物ID9種類の違いを説明する適切な方法は？</p><ol type="A"><li>どちらかを削除して同じ数にする</li><li>9種類を全員確認済みとする</li><li>すべてをイベント数と呼ぶ</li><li>粒度と確認状態を区別して定義する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：元の情報と意味を失う。</li><li>B：暫定三種類が含まれる。</li><li>C：異なる事象である。</li><li>D：正解。対象と条件を明示する。</li></ul></details>
+<h3>問題2</h3><p>R006のACTIVEとINACTIVEが異なる理由は？</p><ol type="A"><li>原本の標準化と後続変更の適用条件が違う</li><li>必ず両方の値が誤りである</li><li>人物IDが二つ存在するため</li><li>原本の時刻を変更したため</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。時点と処理を区別する。</li><li>B：条件を比較する必要がある。</li><li>C：状態と人物識別は別である。</li><li>D：時刻は保持している。</li></ul></details>
+<h3>問題3</h3><p>改善候補で5ルールが全件合格した後に必要なことは？</p><ol type="A"><li>全品質問題の解決を宣言する</li><li>残存問題の原因調査と承認、実施後の効果確認</li><li>未確認人物を全員確定する</li><li>原本を削除する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：二ルールに問題が残る。</li><li>B：正解。設計の検算と運用改善を区別する。</li><li>C：証拠が必要である。</li><li>D：出所と検証の根拠を保全する。</li></ul></details>
+<h2>参考資料</h2><ul><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li><li><a href="https://www.damadmbok.org/dmbok2-revisions">DAMA-DMBOK2改訂情報</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>11の知識領域は別々の専門分野ではありますが、一つの改善活動の中でつながっているんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。定義、責任、保護、構造、処理、品質、利用を関連付けよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>これまでの学習内容を理解できたか、今度は試験形式で確認したいです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は14分野の独自英語模擬試験に挑戦しよう。</p></div></div></div></article>
