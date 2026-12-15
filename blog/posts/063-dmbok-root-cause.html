@@ -1,0 +1,59 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 063
+Bloggerタイトル: 【DMBOK】根本原因分析・PDCA・再発防止・責任｜直したデータがまた間違っています！【063】
+ファイル名: 063-dmbok-root-cause.html
+パーマリンク: 063-dmbok-root-cause
+検索向け説明文: 誤った値を訂正しても、その値が生まれる仕組みが変わらなければ、同じ問題が再発する可能性があります。今回は根本原因分析と継続的改善の方法を学びます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データ品質, 根本原因分析, PDCA, 再発防止, 責任
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: DQ05
+使用データ: residents_raw.csv, verification_evidence.csv, quality_rules.csv
+アイキャッチ案: 訂正候補を作った後も入力元の規則が変わっていないの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-063.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article"><p>誤った値を訂正しても、その値が生まれる仕組みが変わらなければ、同じ問題が再発する可能性があります。今回は根本原因分析と継続的改善の方法を学びます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>訂正候補を作った後も入力元の規則が変わっていない</h2><p>まきは前回の演習で五つの属性値を補正・標準化した結果を報告した。管理者からは、これで次回の住民記録にも不備が発生しないのかと質問された。まきは返答に困った。今回変更したのは基準時点の原本を複製した作業用データだけであり、元の入力システムや連携処理を変更したわけではない。</p>
+<p>R005の2099年という生年月日について、担当者は入力画面に未来日を防ぐ検査がなかったのだろうと考えた。別の担当者は、外部ファイルを取り込む処理に原因があるのかもしれないと指摘した。いずれも可能性のある説明だが、元のCSVとE005から分かるのは値の不一致であり、どの工程で誤りが発生したかではない。</p>
+<p>支援ナビゲーターは、原因を仮定して対策を決める前に、登録経路、処理の仕様、ログなどを確認するよう助言した。まきは入力画面だけを直しても、外部連携から同じ値が入る可能性があると気付いた。そこで、どの経路で未来日が受理されるかを試験する計画を作った。</p>
+<p>今回の物語では再発の危険性を扱う。新たな不良記録が実際に発生したことを示すデータはなく、共通原本も変更していない。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>R005の生年月日を訂正できたので、問題は解決したと思っていました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>今回確認したのは訂正候補だ。元の入力や連携の仕組みが改善されたかは別に確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>未来日が入っていたということは、入力画面のチェックがなかったのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>それは原因仮説の一つだ。外部取込や変換処理で誤りが生まれた可能性もある。証拠を調べよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>登録経路ごとの検査を試し、原因が確認できたら対策を実施する案を作ります。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。担当者と評価条件を決め、対策後の新しいデータで再発防止の効果を測ろう。</p></div></div></div>
+<h2>根本原因分析（Root Cause Analysis）</h2><p>根本原因分析は、観測された問題について、なぜ発生したのかを調べ、再発の可能性を減らすために原因を明らかにする活動です。データ品質管理では、誤った値を個別に訂正するだけでなく、その値を生み出す業務やシステムの仕組みを調べることが重要になります。</p>
+<p>例えば生年月日が未来になっている場合、値を正しい生年月日に訂正することは既存記録に対する処置です。一方、入力や連携の仕組みを見直して不適切な値が登録されにくくすることは、再発防止につながる対策の候補です。</p>
+<p>ただし原因は一つとは限りません。業務ルールが定義されていない、定義はあるが実装されていない、実装されているが一部の経路で回避される、検査に失敗しても通知されないなど、複数の条件が重なって問題が発生する場合があります。</p>
+<p>根本原因を調べる目的は、担当者を非難することではありません。再現できる証拠と業務の仕組みに着目し、どの条件を変えれば問題の発生や影響を減らせるかを明確にします。原因が十分に確認できていない場合は、仮説と記載して調査を継続します。</p>
+<h2>原因仮説の整理と検証</h2><p>原因の整理には、なぜを繰り返して原因を掘り下げる方法や、特性要因図（フィッシュボーン図）を使って要因を分類する方法などがあります。これらは原因を考えるための補助手段であり、図に記載した要因が実際の原因であることを証明するものではありません。</p>
+<p>R005では生年月日2099年1月1日という観測結果と、E005の1999年1月1日という確認値があります。年の差が100年であることから、入力時の誤記や年の変換処理を疑うことはできます。しかし差が100年であるという事実だけで、特定の処理が原因であるとは断定できません。</p>
+<p>調査では、まずR005がどの経路から登録されたか、いつ値が変化したかを確認することが考えられます。入力画面、API、ファイル取込、変換処理などを対象に、実際の仕様と利用可能なログを確認します。必要に応じて試験環境で同じ条件を再現します。</p>
+<p>試験では、正常な値を受理できること、不適切な未来日を検出できること、例外時に必要な記録や通知が行われることを確認します。すべての登録経路が同じ業務条件を満たす必要がある場合は、一つの画面の試験だけでは十分ではありません。</p>
+<p>共通CSVには入力画面やAPIの仕様、登録時のログが含まれていません。今回の原因分析は、観測した問題から検証すべき仮説を整理する段階です。根本原因の確定や実際の再現試験は行っていません。</p>
+<h2>改善サイクルとPDCA</h2><p>PDCAは、Plan（計画）、Do（実施）、Check（確認）、Act（改善・処置）を繰り返す一般的な改善の考え方です。データ品質の活動にも適用できます。ただしPDCAを、DMBOKのすべての品質管理活動を表す唯一の手順とみなす必要はありません。</p>
+<p>Planでは、改善対象と業務上の影響、基準値、原因仮説、目標、担当者、実施方法を整理します。今回のR005では、未来日の登録を防ぐ必要性を確認し、どの入力経路で検査が必要かを調べる計画が考えられます。</p>
+<p>Doでは、確認した原因や要件に応じて対策を試験し、適切な承認を得て実装します。例えば未来日を受理しない検査を追加する案がありますが、対象の基準日や時刻、正当な例外、エラー時の処理なども明確にする必要があります。</p>
+<p>Checkでは、対策後に得られた新しいデータや試験結果を用いて、期待する効果が得られたかを確認します。過去の十件に対する補正後の合格率100%は、既存データに対する改善候補の結果です。次の取込で不良が発生しなかったことを示す結果ではありません。</p>
+<p>Actでは、確認結果をもとに有効な対策を標準化したり、残った問題に対して計画を見直したりします。対策によって正常な登録まで拒否されていないか、利用者の業務に過度な負担が生じていないかも確認します。</p>
+<h2>役割と再発防止の管理</h2><p>品質問題の対応では、業務上の許容条件を決める人、原因を調査する人、技術的な対策を実装する人、結果を監視する人などの責任を明確にします。</p>
+<p>業務オーナーは必要な品質条件や例外を判断し、データスチュワードは問題の整理や調査の調整を支援する構成が考えられます。技術担当者は実装と試験を行い、運用担当者は監視と例外への対応を行います。本教材のまきは改善案の作成と調整を担い、支援ナビゲーターには正式な承認権限がありません。</p>
+<p>品質問題の管理票には、問題ID、発見時点、影響する記録や業務、観測結果、原因仮説、確認した証拠、対応責任者、進捗、効果確認の結果などを記録できます。仮説が反証された場合も、その調査結果を残すと同じ調査を繰り返さずに済みます。</p>
+<p>またR007の到着遅延とR008の情報の古さには異なる対策が必要です。連携の遅延については処理経路や待ち時間を調べ、情報の古さについては再確認や更新の業務が必要か調べます。過去の時刻を書き換えず、対策後の新しい観測結果で効果を評価します。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 265" role="img" aria-label="未来日の原因仮説、入力、外部取込、変換、業務ルール" style="width:100%;height:auto;"><g fill="#e7f4ed" stroke="#458a73"><rect x="15" y="15" width="270" height="42" rx="6"/><rect x="15" y="75" width="270" height="42" rx="6"/><rect x="15" y="135" width="270" height="42" rx="6"/><rect x="15" y="195" width="270" height="42" rx="6"/><rect x="400" y="105" width="225" height="64" rx="6"/></g><g fill="#184d3e" font-size="15" text-anchor="middle"><text x="150" y="41">入力検証の不足？</text><text x="150" y="101">外部取込で回避？</text><text x="150" y="161">年の変換誤り？</text><text x="150" y="221">業務ルールの不明確さ？</text><text x="512" y="131">観測された問題</text><text x="512" y="153">R005：2099-01-01</text></g><g stroke="#458a73" fill="none" stroke-width="1.7"><path d="M285 36H330L400 137M285 96H330L400 137M285 156H330L400 137M285 216H330L400 137"/></g></svg><figcaption>原因仮説図。矢印は調査候補であり、原因が確定したことを意味しません。</figcaption></figure>
+<h2>実務例：訂正候補を作った後も入力元の規則が変わっていない</h2><p>R005の未来日を対象に原因仮説と検証計画を整理します。現在の事実はQ02の不合格、E005による訂正候補です。実際の登録経路は未確認です。</p><div style="overflow-x:auto;"><table><caption>原因仮説と検証計画</caption><thead><tr><th scope="col">原因仮説</th><th scope="col">確認方法</th><th scope="col">期待する確認結果</th></tr></thead><tbody><tr><th scope="row">入力時の検証不足</th><td>入力画面の仕様と試験</td><td>未来日が受理されるか確認</td></tr><tr><th scope="row">外部取込で検査を回避</th><td>API・取込経路の仕様と試験</td><td>経路別に検査されるか確認</td></tr><tr><th scope="row">変換処理の年の誤り</th><td>元の入力値・変換規則・ログ</td><td>どの工程で2099になったか確認</td></tr><tr><th scope="row">業務ルールの不明確さ</th><td>定義・責任者・承認記録</td><td>未来日禁止の適用条件を確認</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>改善計画案</caption><thead><tr><th scope="col">段階</th><th scope="col">担当候補</th><th scope="col">成果物</th></tr></thead><tbody><tr><th scope="row">Plan</th><td>業務オーナー・スチュワード</td><td>原因仮説と検査条件</td></tr><tr><th scope="row">Do</th><td>技術担当者</td><td>承認された対策と試験結果</td></tr><tr><th scope="row">Check</th><td>運用・品質担当者</td><td>新規データの不良件数と対象数</td></tr><tr><th scope="row">Act</th><td>業務オーナー・関係者</td><td>標準化または追加改善案</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>残存する時間品質問題</caption><thead><tr><th scope="col">対象</th><th scope="col">調査候補</th><th scope="col">過去の測定結果</th></tr></thead><tbody><tr><th scope="row">R007</th><td>連携処理・待ち時間・再送の状況</td><td>40分：Q05不合格</td></tr><tr><th scope="row">R008</th><td>更新責任・再確認の必要性</td><td>61日3時間：Q06不合格</td></tr></tbody></table></div><p>今回のデータからはR005の未来日がどのように発生したかは確定できません。入力検証不足は仮説であり、実際の原因を確認するための試験を提案しています。</p>
+<p>対策後の効果を測定する際には、新規に登録された対象件数と未来日不合格件数を記録します。対象がゼロの場合は測定不能として扱う案を設けます。Q02の基準日は今回の固定された教材基準であり、実際の継続監視では新しい測定時点に対応した基準を正式に定義する必要があります。</p>
+<p>元の十件について訂正候補を作ったことは、再発防止を実施したこととは異なります。まきは原因調査と対策の計画を提出し、次回は品質スコアカードを使って改善結果を説明することにします。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>R005の未来日から入力画面の検査不足を断定できるか？</p><ol type="A"><li>必ず断定できる</li><li>原因仮説として登録し証拠で検証する</li><li>入力担当者の責任と決める</li><li>確認証拠E005だけで入力経路も分かる</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：原因経路の証拠がない。</li><li>B：正解。観測結果と原因を区別する。</li><li>C：個人への責任転嫁では原因は確認できない。</li><li>D：E005は確認値の証拠であり経路の証拠ではない。</li></ul></details>
+<h3>問題2</h3><p>再発防止策の効果確認として適切なのは？</p><ol type="A"><li>過去の値を上書きして合格にする</li><li>目標を下げるだけ</li><li>新規データと試験結果で不良の発生状況を測定する</li><li>例外の記録を削除する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：過去の測定根拠を失う。</li><li>B：原因が改善されたとは限らない。</li><li>C：正解。対策後の実際の結果を評価する。</li><li>D：証跡を失う。</li></ul></details>
+<h3>問題3</h3><p>PDCAのCheckで行う活動は？</p><ol type="A"><li>計画だけを作成する</li><li>承認なしで実装する</li><li>問題を隠す</li><li>実施結果を基準や目標と比較する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：Planに相当する。</li><li>B：適切な承認が必要である。</li><li>C：品質管理に反する。</li><li>D：正解。効果や副作用を確認する。</li></ul></details>
+<h2>参考資料</h2><ul><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li><li><a href="https://www.damadmbok.org/dmbok2-revisions">DAMA-DMBOK2改訂情報</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>データを訂正することと、同じ問題が発生しない仕組みを作ることは違うんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。原因を証拠で確認してから対策を実施し、新しいデータで効果を評価しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>改善の結果と残った問題を管理者に分かりやすく伝えたいです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は品質指標とスコアカードを学び、改善前後を比較しよう。</p></div></div></div></article>
