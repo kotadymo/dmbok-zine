@@ -1,0 +1,52 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 028
+Bloggerタイトル: 【DMBOK】機密性・完全性・可用性とセキュリティリスク｜誰かが世界のデータを書き換えています！【028】
+ファイル名: 028-dmbok-security.html
+パーマリンク: 028-dmbok-security
+検索向け説明文: データを守るとは、誰にも見せないことでしょうか。必要な人が必要なときに利用でき、許可されていない変更を防ぐことも重要です。今回はデータセキュリティの三つの基本特性とリスクを整理します。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データセキュリティ, 機密性, 完全性, 可用性とセキュリティリスク
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: SE01
+使用データ: data/audit_log.csv, data/access_matrix.csv
+アイキャッチ案: 許可された書き込みを見つけた管理室の馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-028.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>データを守るとは、誰にも見せないことでしょうか。必要な人が必要なときに利用でき、許可されていない変更を防ぐことも重要です。今回はデータセキュリティの三つの基本特性とリスクを整理します。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>許可された書き込みを見つけた管理室</h2><p>仮想都市の管理室で、まきは監査ログを見せられた。住民原データに対する書き込みが許可されたという記録がある。同僚は、誰かが世界の情報を改ざんしたのではないかと心配していた。</p>
+<p>まきも最初は不正な更新を疑ったが、ログには操作を許可したという結果しか記載されていない。どの項目にどのような値を書き込んだのか、実際に処理が完了したのか、業務上の承認を受けていたのかは分からなかった。共通ケースでは原本を変更しないという方針もあるため、書き込みの許可と運用上の適切さを区別しなければならない。</p>
+<p>一方、別の担当者は安全のために全員のアクセスを停止する案を出した。しかし必要な住民サービスまで止めてしまえば、データを管理する目的が達成できない。まきは不正利用の可能性を調べるとともに、必要な利用を継続できる条件を考え始めた。支援ナビゲーターは、守る対象と脅威、影響を整理してから対策を選ぶよう助言した。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>書き込みが許可されたログがあります。不正にデータが変えられたのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>許可という記録だけでは内容や完了、業務承認は分からない。まず確認できる事実と疑いを分けよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>安全のため全員のアクセスを止めればよいという意見もあります。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>必要な業務ができなくなる。セキュリティは機密性だけでなく完全性と可用性も守る必要がある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>では、どんなデータにどんな脅威があり、何が起きると困るかを整理するんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。対策の費用と業務への影響も考え、残るリスクを責任者が判断できるようにしよう。</p></div></div></div>
+<h2>CIA：データを守る三つの特性</h2><p>機密性（Confidentiality）は、許可された主体だけが情報にアクセスできるようにする性質です。住民の生年月日を閲覧する必要がない担当者には、元の値を提供しないという設計が例です。情報を隠すだけでなく、必要な範囲で適切に共有する条件を整えることが重要です。</p>
+<p>完全性（Integrity）は、情報の正確さや完全な状態を維持し、不正な変更や破損などから守る性質です。承認されていない修正を防ぐ仕組み、変更の記録、制約による検査などが関係します。ただしセキュリティ上の完全性を守ることと、データ品質のすべての問題を解消することは異なります。最初から誤って登録された値は、変更されなくても正しいとは限りません。</p>
+<p>可用性（Availability）は、許可された利用者が必要なときに情報や関連する機能を利用できる性質です。障害や過負荷に備えること、バックアップと復旧の条件を整えることなどが関係します。すべてのアクセスを禁止する方法は機密性の保護に役立つ場合があっても、業務上必要な可用性を損なう可能性があります。</p>
+<p>三つの英語の頭文字を取ってCIAと呼びます。一つの対策が複数の特性に影響することもあります。例えばアクセス制御は不正な閲覧と変更を防ぐ助けになりますが、誤った権限設定によって必要な処理ができなくなることもあります。利用目的とリスクに応じたバランスを考えます。</p>
+<h2>資産・脅威・脆弱性・リスク</h2><p>資産（Asset）は組織が保護する価値を持つ対象です。データ本体だけでなく、関連するメタデータ、監査ログ、バックアップ、システムや業務の機能も保護対象になり得ます。まず何を守るべきかを把握します。</p>
+<p>脅威（Threat）は、資産に望ましくない影響を与える可能性のある事象や要因です。不正アクセスだけでなく、誤操作、機器障害、災害なども含まれます。脆弱性（Vulnerability）は、脅威によって悪用されたり問題を生じさせたりし得る弱点です。過剰な権限や不十分な復旧手順などが例になります。</p>
+<p>リスク（Risk）は、不確実な事象が目的に与える影響として考えます。セキュリティの評価では、脅威が弱点を通じて問題を起こす可能性と、発生した場合の影響を検討する方法が一般的です。単純な評価表で可能性と影響を組み合わせることもできますが、数値の算出方法や区分は組織の基準に従います。</p>
+<p>脅威があることだけで実際の事故が発生したとは判断できません。逆に過去に事故がなかったことだけでリスクがないとも言えません。対策（Control）を設計し、その実施状況と有効性を確認し、対策後に残るリスクを適切な責任者が評価します。</p>
+<h2>データ分類（Data Classification）と保護条件</h2><p>データ分類は、情報の重要性や機密性、利用条件などに応じて区分を定める活動です。例えば公開可能、内部利用限定、機密などの区分を用いる組織があります。区分名や基準は一律ではなく、組織の方針や適用される要件に基づいて設計します。</p>
+<p>個人の詳細な情報を含むデータと、公開を承認された統計情報では、必要なアクセス制御や提供方法が異なります。ただし集計済みという理由だけで公開可能と判断してはいけません。少人数の集計や他の情報との組み合わせによって個人を推定できる場合があるからです。</p>
+<p>分類はラベルを付けることだけではありません。分類ごとに閲覧権限、保存や転送時の保護、共有方法、保持や廃棄の条件などを具体化します。新しい利用目的が生じた場合や、データを組み合わせた場合には分類の妥当性を見直します。</p>
+<p>セキュリティの対策には、事故を防ぐ予防的対策、異常を発見する検知的対策、影響を抑えて状態を回復する是正的対策などがあります。アクセス制御、監査、復旧は互いに代替するのではなく、必要に応じて組み合わせるものです。</p>
+<h2>実務例：許可された書き込みを見つけた管理室</h2><p>監査ログL003とアクセス権限表を比較します。OPERATORにはresident_rawの書込権限がありますが承認権限はありません。ログのALLOWは操作が許可されたことを記録しているだけで、変更内容や業務承認の証明ではありません。</p>
+<div style="overflow-x:auto;"><table><caption>CIAとリスクの対応例</caption><thead><tr><th scope="col">特性</th><th scope="col">想定する問題</th><th scope="col">対策案</th></tr></thead><tbody><tr><th scope="row">機密性</th><td>不要な個人情報の閲覧</td><td>最小権限・提供項目の限定</td></tr><tr><th scope="row">完全性</th><td>承認されていない原本変更</td><td>変更制御・証跡・原本保全</td></tr><tr><th scope="row">可用性</th><td>障害により記録を参照できない</td><td>冗長化・復旧試験</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>L003から確認できること</caption><thead><tr><th scope="col">項目</th><th scope="col">確認結果</th></tr></thead><tbody><tr><th scope="row">役割</th><td>OPERATOR</td></tr><tr><th scope="row">対象・操作</th><td>resident_raw / WRITE</td></tr><tr><th scope="row">判定</th><td>ALLOW</td></tr><tr><th scope="row">変更された値・完了</th><td>ログには記載なし</td></tr><tr><th scope="row">業務上の承認</th><td>確認できない</td></tr></tbody></table></div><p>今回のログから不正な改ざんが発生したと断定することはできません。一方、技術上の許可があるから問題がないとも言えません。実際の更新結果、関連する承認記録、原本保全方針との整合性を権限のある担当者に確認する必要があります。</p>
+<p>リスク表に示した問題は想定であり、事故の発生確率や実際の損失を算出したものではありません。まきは調査事項を記録して、必要な業務を維持しながら対応する案を提出します。次の回では、どの主体にどの操作を認めるかを詳しく考えます。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>許可されていない閲覧を防ぐ性質は？</p><ol type="A"><li>可用性</li><li>機密性</li><li>永続性</li><li>適時性</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：必要なときに利用できる性質。</li><li>B：正解。許可された主体による利用を管理する。</li><li>C：確定変更の保持に関係する。</li><li>D：品質の時間的な観点である。</li></ul></details>
+<h3>問題2</h3><p>L003のALLOWから確実に判断できることは？</p><ol type="A"><li>操作の許可が記録されている</li><li>業務承認済みである</li><li>原本の変更が完了した</li><li>不正侵入が成功した</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。ログに記載された範囲の事実である。</li><li>B：承認記録が必要。</li><li>C：完了や変更内容は不明。</li><li>D：侵入の証拠ではない。</li></ul></details>
+<h3>問題3</h3><p>リスク対策を選ぶとき適切なのは？</p><ol type="A"><li>すべての利用を恒久的に禁止する</li><li>過去に事故がなければ対策不要とする</li><li>分類ラベルだけで安全と判断する</li><li>資産・脅威・弱点・影響を確認し対策を評価する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：必要な可用性を損なう。</li><li>B：将来のリスクは残る。</li><li>C：具体的な保護が必要。</li><li>D：正解。目的とリスクに応じた管理を行う。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>データを守ることは隠すことだけではないんですね。機密性、完全性、可用性を一緒に考えます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。ログで分かる事実と疑いを区別し、必要な利用を保ちながらリスクを管理しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>誰に何を見せるかは、どう決めればいいのでしょう？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は認証と認可、アクセス制御の仕組みを学ぼう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>

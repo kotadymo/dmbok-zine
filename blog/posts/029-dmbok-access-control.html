@@ -1,0 +1,54 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 029
+Bloggerタイトル: 【DMBOK】認証・認可・RBAC・ABACと最小権限｜このデータを見てもいいんですか？【029】
+ファイル名: 029-dmbok-access-control.html
+パーマリンク: 029-dmbok-access-control
+検索向け説明文: 正しいアカウントでログインできても、すべてのデータを見てよいとは限りません。今回は認証と認可を区別し、役割や属性に基づくアクセス制御を学びます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データセキュリティ, 認証, 認可, RBAC, ABACと最小権限
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: SE02
+使用データ: data/access_matrix.csv, data/audit_log.csv
+アイキャッチ案: 分析担当者から原データの閲覧を頼まれるの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-029.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>正しいアカウントでログインできても、すべてのデータを見てよいとは限りません。今回は認証と認可を区別し、役割や属性に基づくアクセス制御を学びます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>分析担当者から原データの閲覧を頼まれる</h2><p>住民サービスの分析を担当する同僚が、まきに原データを渡してほしいと頼んだ。分析担当者は正規の職員であり、本人のアカウントで管理画面にログインしているという。まきは身元が確認できていれば渡してよいのか迷った。</p>
+<p>アクセス権限表を調べると、分析担当者にはマスキングされた住民情報を読む権限がある一方、原データに対する読取権限はなかった。監査ログにも、原データの閲覧要求が拒否され、その後マスキングされたデータへの読取要求が許可されたことが残っていた。</p>
+<p>同僚は分析の作業が増えるため原本が必要だと主張したが、具体的にどの項目を使うのかは説明していなかった。支援ナビゲーターは、本人であることと、特定の資源に対する操作を認められることを区別するよう助言した。まきは分析目的を確認し、既に許可されているデータで実施できるかを検討することにした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>正式な職員なら原データを渡してもよいのではないでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>職員本人であることを確認する認証と、特定のデータを閲覧できるか判断する認可は別だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>分析担当者にはresident_maskedの読取権限があります。でもresident_rawは拒否されています。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。資源と操作ごとに権限を確認する。別の資源を読めることは原本を読めることを意味しない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>仕事に必要な項目が足りなければ、私が権限を増やしてあげるのですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>必要性を整理して正式な承認経路に申請しよう。権限の追加は目的と期間、範囲を限定して判断する。</p></div></div></div>
+<h2>識別・認証・認可</h2><p>識別（Identification）は、利用者やシステムがどの主体であるかを識別するための情報を用いることです。アカウント名やシステムIDなどが例になります。識別子が提示されたことだけでは、その主体であることを確認したとは言えません。</p>
+<p>認証（Authentication）は、主体が主張している身元などを確認する仕組みです。パスワード、認証用の機器、生体情報などを利用する方法があります。異なる種類の認証要素を組み合わせる多要素認証は、適切に設計すれば単一の要素に依存する場合より安全性を高める助けになります。</p>
+<p>認可（Authorization）は、認証された主体などに対して、特定の資源へのアクセスや操作を認めるか判断することです。住民原データの読取、品質ルールの変更、監査ログの閲覧などは別の操作として管理できます。認証に成功したからといって、すべての操作が認可されるわけではありません。</p>
+<p>アクセス制御（Access Control）は、定められた方針に基づいてアクセスを許可または拒否する仕組みや活動を指します。認証、認可、操作の記録、権限の付与と見直しなどを組み合わせ、許可された利用を実現します。</p>
+<h2>RBACとABAC</h2><p>RBAC（Role-Based Access Control：役割ベースアクセス制御）は、役割に権限を関連付け、利用者などに適切な役割を割り当てる方式です。例えば分析担当者には分析用データの読取権限を、監査担当者には監査ログの読取権限を割り当てます。個々の利用者に同じ権限を何度も設定する負担を減らせる場合があります。</p>
+<p>役割を細かく作りすぎると管理が複雑になり、反対に広すぎる役割では不要な権限まで付与してしまう可能性があります。役割の設計は業務内容、職務分離、必要なデータや操作を考慮して行います。</p>
+<p>ABAC（Attribute-Based Access Control：属性ベースアクセス制御）は、主体、資源、操作、環境などの属性を方針と照合してアクセスを判断する方式です。例えば担当部門、データの分類、要求された操作、接続環境などの条件を組み合わせる設計が考えられます。</p>
+<p>ABACでは細かな条件を表現できる場合がありますが、属性の正確性や更新、方針の複雑さを管理する必要があります。RBACとABACは必ずどちらか一方だけを採用するものではありません。役割を基本として、追加条件を属性で評価する構成も考えられます。</p>
+<h2>最小権限と職務分離</h2><p>最小権限（Least Privilege）は、業務を行うために必要な範囲の権限だけを与える考え方です。必要な情報が集計値だけであれば、個々の住民の詳細情報まで提供する必要はないかもしれません。権限の対象、操作、期間などを限定することが重要です。</p>
+<p>職務分離（Separation of Duties）は、一人の担当者に重要な処理のすべての権限が集中することによるリスクを減らす考え方です。例えば品質ルールの変更案を作る役割と、承認する役割、実装する役割を区別する構成が考えられます。必要な分離の程度は業務やリスクに応じて決めます。</p>
+<p>権限は採用時や異動時だけに確認するものではありません。業務の変更、退職、委託契約の終了、臨時権限の期限などに合わせて付与や取消しを管理します。定期的な棚卸しによって、不要になった権限や役割の組み合わせを確認することも重要です。</p>
+<p>また、アクセス権限を持つことと業務上の利用条件を満たすことは別です。技術的には可能な操作でも、利用目的や承認された手順に反する場合には行ってはいけません。</p>
+<h2>アクセス制御の検証</h2><p>権限を設計した後は、許可されるべき操作が成功し、拒否されるべき操作が拒否されることを確認します。正常な利用だけを試験すると、不要な権限が付与されていることを見落とす場合があります。</p>
+<p>試験では役割、資源、操作、期待する結果を明確にします。画面のボタンが表示されないことだけで制御が実施されていると判断せず、実際のデータ提供や処理を行う側で方針が適用されるか確認します。権限の変更記録やアクセスの記録も、後から判断を説明するために利用できます。</p>
+<h2>実務例：分析担当者から原データの閲覧を頼まれる</h2><p>共通データaccess_matrix.csvの6行を使います。1はその行の対象資源に対する操作権限あり、0はなしを表します。記載されていない役割と資源の組み合わせについては、権限があると推測しません。</p>
+<div style="overflow-x:auto;"><table><caption>共通アクセス権限表</caption><thead><tr><th scope="col">役割／資源</th><th scope="col">読取</th><th scope="col">書込</th><th scope="col">承認</th></tr></thead><tbody><tr><th scope="row">STEWARD / resident_raw</th><td>1</td><td>0</td><td>0</td></tr><tr><th scope="row">OWNER / quality_rules</th><td>1</td><td>1</td><td>1</td></tr><tr><th scope="row">OPERATOR / resident_raw</th><td>1</td><td>1</td><td>0</td></tr><tr><th scope="row">ANALYST / resident_masked</th><td>1</td><td>0</td><td>0</td></tr><tr><th scope="row">ANALYST / resident_raw</th><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">AUDITOR / audit_log</th><td>1</td><td>0</td><td>0</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>分析担当者のアクセス検証案</caption><thead><tr><th scope="col">要求</th><th scope="col">期待判定</th><th scope="col">根拠</th></tr></thead><tbody><tr><th scope="row">resident_rawの読取</th><td>拒否</td><td>read=0</td></tr><tr><th scope="row">resident_maskedの読取</th><td>許可</td><td>read=1</td></tr><tr><th scope="row">resident_maskedの書込</th><td>拒否</td><td>write=0</td></tr></tbody></table></div><p>監査ログL001はANALYSTによるresident_rawのREADがDENY、L002はresident_maskedのREADがALLOWとなっています。この二つの記録は教材の権限表と整合します。ただし、ログには実際に返された値や分析の目的は記載されていません。</p>
+<p>まきは原データの提供を行わず、マスキング済みデータで必要な分析が可能か確認します。追加権限が必要なら正式な申請と承認を求めます。今回の表は教材用の簡略化した権限設計であり、本番システムの制御が適切に実装されたことを試験したものではありません。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>ログインした利用者が特定の表を閲覧できるか判断する活動は？</p><ol type="A"><li>認証</li><li>識別</li><li>認可</li><li>復元</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：主体の身元を確認する。</li><li>B：主体を識別する情報を扱う。</li><li>C：正解。資源への操作を認めるか判断する。</li><li>D：データを回復する操作。</li></ul></details>
+<h3>問題2</h3><p>権限表に従うANALYSTの操作は？</p><ol type="A"><li>resident_rawを自由に読む</li><li>resident_maskedを読む</li><li>resident_maskedを書き換える</li><li>quality_rulesを承認する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：read=0である。</li><li>B：正解。read=1である。</li><li>C：write=0である。</li><li>D：その承認権限は示されていない。</li></ul></details>
+<h3>問題3</h3><p>最小権限の考え方に合うものは？</p><ol type="A"><li>業務に必要な資源と操作だけを認める</li><li>職員全員に管理者権限を付ける</li><li>異動後も旧権限を必ず保持する</li><li>認証成功者にすべての権限を付ける</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。必要な範囲に限定する。</li><li>B：過剰な権限になる。</li><li>C：不要な権限は見直す。</li><li>D：認証と認可を混同している。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>認証は本人確認、認可は操作を許すかの判断ですね。分析担当者には必要な範囲だけ提供します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。役割と属性を利用して権限を設計し、異動や変更に合わせて見直そう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>元の生年月日を見せずに年齢の傾向だけ分析できれば便利ですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は暗号化、マスキング、匿名化などの保護手法を比較しよう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>

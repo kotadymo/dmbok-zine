@@ -1,0 +1,52 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 030
+Bloggerタイトル: 【DMBOK】データ分類・暗号化・鍵管理・マスキング・匿名化｜機密データをどうやって守る？【030】
+ファイル名: 030-dmbok-protection.html
+パーマリンク: 030-dmbok-protection
+検索向け説明文: 機密データをそのまま渡さなくても、必要な分析ができる場合があります。今回は暗号化、マスキング、仮名化、匿名化を区別し、利用目的に応じた保護を設計します。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データセキュリティ, データ分類, 暗号化, 鍵管理, マスキング, 匿名化
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: SE03
+使用データ: data/residents_raw.csv（項目のみ）, data/lineage.csv
+アイキャッチ案: 年齢の分析に生年月日が必要か考えるの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-030.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>機密データをそのまま渡さなくても、必要な分析ができる場合があります。今回は暗号化、マスキング、仮名化、匿名化を区別し、利用目的に応じた保護を設計します。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>年齢の分析に生年月日が必要か考える</h2><p>分析担当者は住民の年齢層ごとの利用傾向を調べたいと説明した。まきは、生年月日を含む原データを提供しなくても、年齢の区分だけを提供できるのではないかと考えた。しかし元のデータには生年月日の欠損や未来日があるため、すべての記録について正しい年齢区分を作れるわけではなかった。</p>
+<p>別の担当者は、データを暗号化して渡せば個人情報ではなくなると提案した。支援ナビゲーターは、暗号化は鍵によって元の値に戻せる保護方法であり、匿名化と同じではないと説明した。また氏名を隠しても、年齢、世界、その他の属性を組み合わせることで人物が推定される可能性がある。</p>
+<p>まきは分析に必要な項目、正しい年齢区分を作るための前提、提供先の権限、再識別の可能性を整理することにした。今回の目的は原本を加工して上書きすることではなく、利用目的に適合した派生データの提供方法を設計することだった。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>年齢層の分析なら生年月日をそのまま渡さなくてよさそうです。暗号化して渡す方法もありますか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>暗号化は鍵を使ってデータを保護する方法だ。分析に元の値が不要なら、そもそも提供しない方法も考えよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>氏名だけを隠せば匿名化できたと言えますか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>ほかの属性や外部情報から個人を推定できる可能性がある。マスキングと匿名化は同じではない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>欠損や未来日の生年月日から年齢区分を作ることもできませんね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。基準日と算出規則、未確認値の扱いを決める。保護と品質を両方確認してから提供を判断しよう。</p></div></div></div>
+<h2>暗号化（Encryption）と鍵管理</h2><p>暗号化は、データをそのままでは理解しにくい形式へ変換し、適切な鍵などを用いて復号できるようにする保護方法です。保存時の暗号化は保存媒体やバックアップなどの保護に、通信時の暗号化は転送中の情報の保護に役立ちます。</p>
+<p>共通鍵暗号は暗号化と復号に共通の秘密鍵を利用する方式です。公開鍵暗号では公開鍵と秘密鍵の組を利用します。実際のシステムではそれぞれの特性を生かして組み合わせることがあります。採用する方式や設定はセキュリティ要件と適切な技術基準に基づいて選びます。</p>
+<p>暗号化の効果は鍵管理（Key Management）に大きく依存します。鍵の生成、保管、アクセス制御、更新、失効、必要に応じた復旧などを設計します。データと鍵が同じ不適切な権限で取得できるなら、暗号化による保護が十分に働かない可能性があります。逆に必要な鍵を失えば、正規の利用者もデータを回復できなくなるおそれがあります。</p>
+<p>暗号化されたデータを正規のアプリケーションが復号して表示する場合、その画面を閲覧できる主体に対しては別のアクセス制御が必要です。暗号化は利用目的や認可を代替するものではありません。</p>
+<h2>マスキング・仮名化・匿名化</h2><p>マスキング（Data Masking）は、元の値を隠したり置き換えたりして、利用者に表示する情報を限定する方法です。氏名の一部を伏せる、詳細な日付を表示しない、試験用データに架空の値を使うなどの方法があります。提供先や利用目的に応じて、表示時に適用する方法や別の派生データを作る方法が考えられます。</p>
+<p>仮名化（Pseudonymization）は、直接的な識別情報を別の識別子などに置き換え、追加情報を用いなければ個人との対応が分かりにくい状態にする考え方です。対応表などが存在する場合は、その情報を適切に分離して保護する必要があります。具体的な法的定義は適用される制度によって異なります。</p>
+<p>匿名化（Anonymization）は、個人を識別できないようにすることを目指す処理です。ただし氏名やIDを消すだけで匿名性が確保されるわけではありません。年齢、地域、職業などの組み合わせや、別の情報源との照合によって個人が推定される可能性を評価します。単に暗号化した値や仮名を用いることと、再識別の可能性を十分に抑えた状態を同一視しないようにします。</p>
+<p>ハッシュ化（Hashing）は入力から一定の規則で値を生成する方法であり、暗号化のように鍵で復号する操作を前提としません。しかし候補値が少ない場合には照合によって元の値を推測できることがあります。ハッシュ化だけで匿名化を保証できるわけではありません。</p>
+<h2>データ最小化と再識別リスク</h2><p>データ最小化（Data Minimization）は、利用目的に必要な範囲にデータの取得や処理、提供を限定する考え方です。年齢層ごとの統計を作るだけなら、詳細な生年月日を提供する必要がない場合があります。必要な属性だけを派生データとして提供することで、情報漏えいなどの影響を抑える助けになります。</p>
+<p>ただし年齢区分を使うことだけで再識別リスクがなくなるわけではありません。小さな集団について詳しい内訳を公開した場合、特定の人物に関する情報が推定される可能性があります。集計の粒度、対象人数、利用先、他の情報との組み合わせを確認します。</p>
+<p>提供する情報を粗くしすぎると分析の目的を達成できなくなる場合もあります。必要な精度と保護の程度を比較し、目的に適した情報を提供できるように設計します。必要性やリスクが変化する場合は見直します。</p>
+<p>保護方法の選択では、分類、権限、保持期間、提供経路、監査などを組み合わせることが重要です。特定の技術を一つ導入することだけで、すべてのセキュリティやプライバシー要件が満たされるわけではありません。</p>
+<h2>実務例：年齢の分析に生年月日が必要か考える</h2><p>共通ケースのlineage.csvにはmaster.birth_dateからbi.age_bandを導出する関係が記録されています。年齢層の分析用に派生項目を提供する案を検討します。この段階では人物対応や生年月日の正しい値は未確定です。</p>
+<div style="overflow-x:auto;"><table><caption>保護手法の比較</caption><thead><tr><th scope="col">方法</th><th scope="col">目的・特徴</th><th scope="col">注意点</th></tr></thead><tbody><tr><th scope="row">暗号化</th><td>保存や通信時の内容保護</td><td>鍵と復号後のアクセス管理</td></tr><tr><th scope="row">マスキング</th><td>表示や提供する値を限定</td><td>他属性からの推定</td></tr><tr><th scope="row">仮名化</th><td>直接識別情報を置換</td><td>対応情報の分離・保護</td></tr><tr><th scope="row">匿名化</th><td>個人の識別可能性を抑える</td><td>再識別リスクを評価</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>年齢層分析の提供設計案</caption><thead><tr><th scope="col">対象</th><th scope="col">扱い</th></tr></thead><tbody><tr><th scope="row">birth_date</th><td>権限のある処理でのみ使用</td></tr><tr><th scope="row">age_band</th><td>基準日・区分・算出条件を定義</td></tr><tr><th scope="row">欠損・未来日・未確認値</th><td>推測せず不明として扱う</td></tr><tr><th scope="row">少人数の集計</th><td>必要性と再識別リスクを確認</td></tr><tr><th scope="row">原データ</th><td>変更せず保持</td></tr></tbody></table></div><p>年齢区分を計算する際は、基準日を定め、確認された生年月日から算出します。例えば20代、30代という区分を使う場合も、境界の年齢や不明値をどう扱うか定義します。今回の演習では実際の住民ごとの年齢を確定したり、個別の値を提供したりしません。</p>
+<p>派生データを提供する前には、目的に必要な情報が得られるか、個人が推定される可能性がないか、適切な権限と承認があるかを確認します。年齢区分は保護のための設計案であり、匿名化が達成されたという証明ではありません。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>暗号化の効果を維持するために重要なのは？</p><ol type="A"><li>鍵の適切な保管とアクセス管理</li><li>鍵を全利用者へ公開する</li><li>復号後のアクセス制御を廃止する</li><li>バックアップを必ず消す</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。鍵管理は保護の前提となる。</li><li>B：秘密鍵などの保護が失われる。</li><li>C：復号された情報の保護も必要。</li><li>D：復旧要件を別に検討する。</li></ul></details>
+<h3>問題2</h3><p>氏名を隠して年齢区分を残したデータについて適切なのは？</p><ol type="A"><li>必ず匿名化されている</li><li>暗号化と同じである</li><li>他の属性との組み合わせによる再識別リスクを確認する</li><li>利用目的の確認は不要</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：氏名以外から推定できる場合がある。</li><li>B：異なる保護手法である。</li><li>C：正解。提供範囲や外部情報も考慮する。</li><li>D：目的に必要な範囲を確認する。</li></ul></details>
+<h3>問題3</h3><p>年齢層の分析だけが必要な場合の設計として適切なのは？</p><ol type="A"><li>生年月日を全員に配布する</li><li>必要な年齢区分を適切な条件で提供する</li><li>欠損を平均値で埋める</li><li>原本を上書きする</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：必要以上の提供になる可能性がある。</li><li>B：正解。目的に必要な範囲と品質を確認する。</li><li>C：根拠のない補正である。</li><li>D：原本保全に反する。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>暗号化、マスキング、匿名化は違うんですね。必要な年齢区分だけを提供する方法も考えます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。鍵や権限、再識別リスク、元のデータの品質を確認して保護を設計しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>誰がどんな情報にアクセスしたかを後から確認するにはどうすればいいでしょう？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は監査ログとセキュリティ運用を学ぼう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>
