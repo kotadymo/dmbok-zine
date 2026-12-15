@@ -1,0 +1,59 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 018
+Bloggerタイトル: 【DMBOK】エンティティ・属性・関係・ドメイン｜人間と建物をどうつなぐ？【018】
+ファイル名: 018-dmbok-entities.html
+パーマリンク: 018-dmbok-entities
+検索向け説明文: 一人の人物が引っ越したとき、住所を上書きすればよいのでしょうか。今回はデータモデルの基本要素であるエンティティ、属性、リレーションシップ、ドメインを学び、住所履歴を表現する方法を考えます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データモデリング, エンティティ, 属性, 関係, ドメイン
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: MD02
+使用データ: address_history.csv, worlds.csv（住所履歴は独立した設計演習）
+アイキャッチ案: 人物の欄に住所を詰め込みすぎるの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-018.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>一人の人物が引っ越したとき、住所を上書きすればよいのでしょうか。今回はデータモデルの基本要素であるエンティティ、属性、リレーションシップ、ドメインを学び、住所履歴を表現する方法を考えます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>人物の欄に住所を詰め込みすぎる</h2><p>まきは人物の情報を管理する設計案を作成した。人物ID、氏名、住所、世界IDを一つの表に並べると、初めは分かりやすく見えた。しかし担当者から、過去の住所も確認できるようにしてほしいという要望が届いた。引っ越しのたびに住所を上書きすると、以前の記録を説明できなくなるためだ。</p>
+<p>まきは住所1、住所2、住所3という列を追加する案を考えた。だが、何回引っ越すかは事前に決められない。住所の変更日も管理すると、さらに列が増えてしまう。人物の名前と住所の履歴は、管理する単位が異なるのではないかと疑問を持った。</p>
+<p>支援ナビゲーターは、人物と住所履歴を別々の実体として設計し、識別子で関連付ける方法を説明した。建物そのものの管理が必要になれば、建物を別の実体として扱うこともできる。今回は住所IDを用いる簡略化した履歴設計を考えることにした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>人物の表に住所1、住所2、住所3と列を増やせば、引っ越しの履歴を残せますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>回数が増えるたびに列を追加する必要がある。人物と住所履歴を異なる管理単位として考えてみよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>人物は一つのエンティティで、氏名は属性ということですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。住所履歴も独自の期間や属性を持つなら別のエンティティとして扱うことができる。両者を関係で結ぶ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>住所IDは建物の識別子と同じ意味ですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>必ずしも同じではない。何を識別するかは業務定義で決める。今回の教材では住所IDを使い、建物の詳細は扱わない。</p></div></div></div>
+<h2>エンティティ（Entity）とは</h2><p>エンティティは、業務上識別して情報を管理したい対象を表します。人物、世界、注文、製品、文書など、物理的な存在だけでなく、取引、契約、分類、関係の履歴といった概念も対象になります。どの対象を独立して管理するかは、業務要件と管理の粒度によって決まります。</p>
+<p>エンティティタイプは対象の種類を表し、エンティティインスタンスはその具体的な一件を表します。Worldという種類に対してMATRIX-01という世界の一件が存在するという関係です。関係データベースではエンティティをテーブル、インスタンスを行として表すことが多いものの、概念上の実体と物理テーブルが必ず一対一になるわけではありません。</p>
+<p>独立した識別が必要か、複数の属性を持つか、他の対象との関係を管理するか、履歴が必要かなどを確認すると、エンティティを設計する際の判断材料になります。住所を単なる文字列として扱う業務もあれば、住所や建物を独立した管理対象として扱う業務もあります。</p>
+<h2>属性（Attribute）とドメイン（Domain）</h2><p>属性はエンティティの性質や特徴を表すデータ要素です。Worldであれば世界名や世界の種類、SourceResidentであれば氏名や生年月日、元システムなどが属性の例です。属性名だけでは意味が伝わらない場合があるため、定義、単位、利用条件を明確にします。</p>
+<p>ドメインは属性が取り得る値の集合や条件を表します。例えば共通状態コードのドメインをACTIVEとINACTIVEに限定するという設計が考えられます。日付のドメインでは形式だけでなく、業務上許容する範囲なども検討できます。データ型は値の技術的な表現に関係しますが、ドメインは業務上の意味や制約も扱う点が重要です。</p>
+<p>原データの状態コードにはAという値が存在します。これは共通の状態コードとしては直接利用できませんが、元システムのコードとしては対応表に記録されています。どのドメインを適用するかは対象となるデータ層によって異なります。原本の値を保持することと、標準化された値の制約を適用することを区別します。</p>
+<h2>リレーションシップ（Relationship）とER図</h2><p>リレーションシップはエンティティ同士の業務上の関係を表します。世界とソース記録の間には、記録が世界を参照するという関係があります。人物と住所履歴の間には、一人の人物について住所の履歴が管理されるという関係があります。関係を設計するときには、どの方向から見ても意味が分かる名前や定義を付けることが役立ちます。</p>
+<p>ER図（Entity Relationship Diagram）は、エンティティ、属性、関係を表現する代表的な図です。採用する記法によって属性や多重度の表示方法が異なります。本教材では読みやすさを優先し、実体の枠と関係の説明を用います。次の回以降で識別子と多重度を詳しく扱います。</p>
+<p>住所履歴は人物との関係を表しながら、住所IDや世界ID、適用開始日、終了日など独自の属性を持ちます。このような関係に関する情報を別の実体として表現すれば、人物の基本情報を変更せずに履歴を追加できる構造になります。ただし履歴の識別方法や重複を防ぐ条件は別途設計が必要です。</p>
+<h2>業務要件から設計する</h2><p>モデルを作るときには、現在の画面や入力フォームの構成をそのままテーブルに写すだけでは不十分な場合があります。画面上で複数の情報が一緒に表示されることと、それらが同じ管理単位であることは異なります。</p>
+<p>例えば画面では人物名と現在の住所を一緒に表示しても、保存上は人物と住所履歴を別の構造として管理できます。必要な情報を取得する際に、基準日や人物IDを用いて関係をたどります。こうすることで現在の住所と過去の住所を区別しやすくなります。</p>
+<figure style="margin:1em 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-labelledby="fig018" style="width:100%;height:auto;"><title id="fig018">エンティティ・属性・関係・ドメインの考え方</title><rect x="15" y="8" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="28" font-size="16" font-weight="bold" fill="#184d3e">Person（人物）</text><text x="30" y="48" font-size="13" fill="#184d3e">person_id：人物の識別</text><path d="M320 64v20" fill="none" stroke="#458a73" stroke-width="2"/><text x="333" y="78" font-size="11" fill="#184d3e">1 ─ 0..*</text><rect x="15" y="84" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="104" font-size="16" font-weight="bold" fill="#184d3e">AddressHistory（住所履歴）</text><text x="30" y="124" font-size="13" fill="#184d3e">住所ID・世界ID・開始日・終了日</text><path d="M320 140v20" fill="none" stroke="#458a73" stroke-width="2"/><text x="333" y="154" font-size="11" fill="#184d3e">0..* ─ 1</text><rect x="15" y="160" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="180" font-size="16" font-weight="bold" fill="#184d3e">World（世界）</text><text x="30" y="200" font-size="13" fill="#184d3e">world_id：参照先の世界</text></svg><figcaption>エンティティ・属性・関係・ドメインの考え方（教材独自の簡略図）</figcaption></figure>
+<h2>実務例：人物の欄に住所を詰め込みすぎる</h2><p>住所履歴を独立した実体として設計します。共通演習データaddress_history.csvにはperson_id、address_id、world_id、valid_from、valid_toが存在します。ここでは個別の住民記録との対応を明らかにせず、属性と構造の設計に限定します。</p>
+<div style="overflow-x:auto;"><table><caption>エンティティと属性の整理</caption><thead><tr><th scope="col">エンティティ</th><th scope="col">主な属性</th><th scope="col">管理単位</th></tr></thead><tbody><tr><th scope="row">Person（設計案）</th><td>person_id</td><td>人物ID単位</td></tr>
+<tr><th scope="row">AddressHistory</th><td>person_id, address_id, world_id, valid_from, valid_to</td><td>人物と住所の適用期間</td></tr>
+<tr><th scope="row">World</th><td>world_id, world_name, world_type</td><td>世界単位</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>属性のドメイン案</caption><thead><tr><th scope="col">属性</th><th scope="col">条件案</th></tr></thead><tbody><tr><th scope="row">person_id</th><td>人物を識別する値。対応の確認状態は別途管理</td></tr>
+<tr><th scope="row">address_id</th><td>住所を識別する値</td></tr>
+<tr><th scope="row">world_id</th><td>検証済み層では有効な世界ID</td></tr>
+<tr><th scope="row">valid_from</th><td>適用開始日</td></tr>
+<tr><th scope="row">valid_to</th><td>排他的な終了日。空欄は終了未設定</td></tr></tbody></table></div><p>住所履歴は一件の人物情報に住所列を追加し続けるのではなく、期間ごとの記録として管理する設計です。終了日が排他的であるとは、その日を含まず、終了日の直前までを有効期間とする意味です。開始日と終了日の条件や、同じ人物の期間が重複してよいかどうかは業務要件に従います。</p>
+<p>住所IDから建物の詳細や所在地を推測することはできません。建物管理が必要ならBuildingなどの実体を追加し、その定義と関係を設計します。今回は共通データに存在する項目だけを使うため、建物の属性や住所の詳細を追加で作ったとは扱いません。</p>
+<p>人物と住所履歴を分離しても、それだけで人物の識別や住所の正しさが保証されるわけではありません。モデルで定義した識別子と関係を、実際のデータで検証する必要があります。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>人物と住所履歴を別々のエンティティにする理由として適切なのは？</p><ol type="A"><li>一人の履歴を期間ごとの複数記録として管理できるため</li><li>すべての住所が正しいと保証されるため</li><li>人物IDを不要にするため</li><li>建物の実在を自動的に確認できるため</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。異なる管理単位を分ける。</li><li>B：データの正確性は別途確認する。</li><li>C：人物との関連付けが必要である。</li><li>D：実在の確認はモデルの役割ではない。</li></ul></details>
+<h3>問題2</h3><p>属性のドメインとは？</p><ol type="A"><li>データベースの設置場所</li><li>表の行数</li><li>属性が取り得る値の集合や条件</li><li>利用者の人数</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：配置の概念である。</li><li>B：件数を示す。</li><li>C：正解。値の意味や許容条件を定める。</li><li>D：利用者数とは関係しない。</li></ul></details>
+<h3>問題3</h3><p>ER図でエンティティ同士の関係を表す目的は？</p><ol type="A"><li>すべての属性を一列にまとめる</li><li>対象同士の業務上のつながりを明確にする</li><li>例外を無断で削除する</li><li>人物の同一性を名前だけで確定する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：構造の区別を失う。</li><li>B：正解。関係の意味を共有する。</li><li>C：例外の管理は別途必要である。</li><li>D：確認証拠が必要である。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>エンティティは管理したい対象、属性はその性質、関係は対象同士のつながりなんですね。住所履歴も別の実体として表せます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。属性の値の条件をドメインとして定義し、必要な関係を表現しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>別々の実体をつなぐには、どんなIDを使えばよいのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は候補キー、主キー、外部キー、代理キーを区別しよう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>

@@ -1,0 +1,57 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 017
+Bloggerタイトル: 【DMBOK】概念・論理・物理データモデル｜人間をデータで表現できますか？【017】
+ファイル名: 017-dmbok-model-levels.html
+パーマリンク: 017-dmbok-model-levels
+検索向け説明文: 同じ住民情報を表す設計でも、業務担当者が理解する図と、データベースを実装する設計書は異なります。今回は概念、論理、物理という三つのモデルの目的と使い分けを学びます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データモデリング, 概念, 論理, 物理データモデル
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: MD01
+使用データ: worlds.csv, residents_raw.csv
+アイキャッチ案: 住民の設計図を見せる相手によって変えるの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-017.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>同じ住民情報を表す設計でも、業務担当者が理解する図と、データベースを実装する設計書は異なります。今回は概念、論理、物理という三つのモデルの目的と使い分けを学びます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>住民の設計図を見せる相手によって変える</h2><p>新しい世界のデータ構成案を作ったまきは、次に住民記録を具体的に表す設計図を描こうとした。最初の図には、人物、世界、住民記録という三つの枠を描いた。窓口担当者は、その図を見て、自分が扱う情報と他の世界の情報との違いを理解できた。</p>
+<p>ところが技術担当者は、識別子の型、空欄を許可するかどうか、検索方法が書かれていないため、その図だけでは実装できないと指摘した。まきは詳細なテーブルの仕様を追加したが、今度は業務担当者が何を表しているのか分からなくなった。</p>
+<p>支援ナビゲーターは、設計図を読む人の目的に応じて表現の詳細さを変えるよう提案した。まきは業務上の概念を説明する図、データの構造を整理する図、実装を具体化する仕様を分けることにした。図が三種類あるからといって、三つの異なる業務定義を作るわけではない。共通の意味を、異なる詳細さで表現することが重要だった。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>業務担当者には分かりやすい図なのに、技術担当者には情報が足りないと言われました。どちらの図が正しいんでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>どちらも目的が違う。概念モデルは業務上の重要な対象を、論理モデルは属性や関係、制約を、物理モデルは実装に必要な詳細を表す。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>概念モデルにデータ型やインデックスまで書く必要はないんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。詳細を追加するときも、業務上の意味や関係が変わっていないか確認する。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>原データには存在しない世界IDがあります。物理モデルでは外部キーを必ず設定するのですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>原本を保持する層と検証済みの層を区別しよう。制約はデータの目的と品質条件に応じて設計する。</p></div></div></div>
+<h2>概念データモデル（Conceptual Data Model）</h2><p>概念データモデルは、業務上重要な対象とその関係を理解するための高い抽象度の表現です。人物、世界、登録記録などの概念を示し、関係者の間で何を管理するのかについて共通理解を作ります。特定のデータベース製品の詳細な仕様を示すことが主な目的ではありません。</p>
+<p>例えば世界ごとに住民記録が存在し、一人の人物に複数の登録記録が対応する可能性があるという考え方を表します。ここでは人物の識別方法や具体的な属性をすべて確定する必要はありません。ただし、業務上重要な関係や区別については関係者と確認します。</p>
+<p>概念モデルは新しいシステムの設計だけでなく、既存システム間の用語の違いを整理するためにも利用できます。異なる部門が住民という語を異なる意味で使っている場合、人物とソース記録を分けて説明することが役立ちます。</p>
+<h2>論理データモデル（Logical Data Model）</h2><p>論理データモデルは、業務上の概念を属性、識別子、関係、制約などによって具体的に表現します。関係モデルを採用する場合は、実体に対応する構造と属性、キー、関係などを整理します。特定のDBMSの索引方式やファイル配置といった物理実装の詳細には通常依存しません。</p>
+<p>例えばSourceResidentという実体にrecord_id、source_system、local_id、world_idなどの属性を定義します。record_idはソースレコードを識別するために使い、world_idは登録記録の所属世界を表す項目として扱います。人物との対応はIdentityResolutionという別の構造で管理する案が考えられます。</p>
+<p>論理モデルでは、識別子が一意であるという条件や、参照先が存在するという条件を明確にすることが重要です。ただし、設計で望ましい状態を定義することと、原データがその条件を満たすことは異なります。原データに不備がある場合は、検証や例外処理の設計を行います。</p>
+<h2>物理データモデル（Physical Data Model）</h2><p>物理データモデルは、実際の技術環境でデータを保存し処理するための構造を具体化します。テーブルや列の名称、データ型、主キー、外部キー、索引、ストレージやパーティションなど、採用する技術や実装に必要な詳細を設計します。物理モデルは関係データベースだけに限定されるものではありません。</p>
+<p>例えば関係データベースに世界参照一覧を保存する場合、world_idを文字列型の主キーとし、名称や世界の種類を列として持つ構成を検討できます。原データの受取領域では不正な参照値も保持する必要がありますが、検証済み領域では外部キーなどによって有効な参照関係を維持することができます。</p>
+<p>物理設計では処理性能、容量、同時アクセス、保護、運用なども考慮します。索引を追加すると検索性能の向上が期待できる場合がある一方、更新や保存容量の負担も生じます。実際の要件と測定結果に基づいて判断することが必要です。</p>
+<h2>三つのモデルの整合性</h2><p>モデルの詳細さは単純な優劣ではありません。概念モデルは業務関係者との合意、論理モデルはデータ構造の設計、物理モデルは実装というように異なる目的を持ちます。実際には採用する開発方法によって境界や成果物の名称が異なることもあります。</p>
+<p>一方向に設計を進めるだけでなく、物理設計の制約が判明したときに論理モデルを見直したり、業務要件の変更に合わせて概念モデルを更新したりする必要があります。変更した理由とモデル間の対応を記録し、意味の不整合が生じないようにします。</p>
+<figure style="margin:1em 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-labelledby="fig017" style="width:100%;height:auto;"><title id="fig017">概念・論理・物理データモデルの考え方</title><rect x="15" y="8" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="28" font-size="16" font-weight="bold" fill="#184d3e">概念モデル</text><text x="30" y="48" font-size="13" fill="#184d3e">世界・ソース記録・人物の意味を整理</text><path d="M320 64v20" fill="none" stroke="#458a73" stroke-width="2"/><text x="333" y="78" font-size="11" fill="#184d3e">詳細化</text><rect x="15" y="84" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="104" font-size="16" font-weight="bold" fill="#184d3e">論理モデル</text><text x="30" y="124" font-size="13" fill="#184d3e">識別子・属性・関係・業務制約を定義</text><path d="M320 140v20" fill="none" stroke="#458a73" stroke-width="2"/><text x="333" y="154" font-size="11" fill="#184d3e">実装設計</text><rect x="15" y="160" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="180" font-size="16" font-weight="bold" fill="#184d3e">物理モデル</text><text x="30" y="200" font-size="13" fill="#184d3e">採用技術に応じた型・制約・索引を設計</text></svg><figcaption>概念・論理・物理データモデルの考え方（教材独自の簡略図）</figcaption></figure>
+<h2>実務例：住民の設計図を見せる相手によって変える</h2><p>共通データのWorld、SourceResidentと、将来の人物管理のためのPersonを三つのモデル層で整理します。人物対応は未確認なので、具体的な人物IDの割当は行いません。物理仕様は例示であり、実際のDDLや実装結果ではありません。</p>
+<div style="overflow-x:auto;"><table><caption>三つのモデルの比較</caption><thead><tr><th scope="col">層</th><th scope="col">主な読者</th><th scope="col">表現例</th></tr></thead><tbody><tr><th scope="row">概念</th><td>業務担当者・責任者</td><td>世界、ソース記録、人物という概念と関係</td></tr>
+<tr><th scope="row">論理</th><td>データ設計者・業務担当者</td><td>Worldのworld_id、SourceResidentのrecord_idと参照関係</td></tr>
+<tr><th scope="row">物理</th><td>開発・運用担当者</td><td>文字列型、主キー、検証済み層の外部キー</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>論理から物理への対応案</caption><thead><tr><th scope="col">論理要素</th><th scope="col">物理設計案</th><th scope="col">確認事項</th></tr></thead><tbody><tr><th scope="row">World.world_id</th><td>文字列・主キー</td><td>一意・非NULL</td></tr>
+<tr><th scope="row">SourceResident.record_id</th><td>文字列・主キー</td><td>原データ10行の識別</td></tr>
+<tr><th scope="row">SourceResident.world_id</th><td>文字列</td><td>rawでは不正値も保持</td></tr>
+<tr><th scope="row">Person.person_id</th><td>文字列・主キー</td><td>割当と確認条件は後続設計</td></tr></tbody></table></div><p>共通原データは10行あり、世界参照一覧は3行です。rawのworld_idにはMATRIX-99という未登録値が存在するため、原本に参照制約を強制して受取を失敗させる設計は今回の目的に適しません。検証済みの層で制約を適用する案とします。</p>
+<p>この例で重要なのは、概念モデルに人物を描いたことだけで、10件の記録が何人に対応するか分かるわけではない点です。モデルは管理対象と関係の設計を示します。実際の人物対応には証拠が必要です。次の回ではモデルを構成する実体、属性、関係を詳しく学びます。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>業務責任者と主要な管理対象について合意するため、最初に適したモデルは？</p><ol type="A"><li>物理モデルのみ</li><li>概念モデル</li><li>索引一覧</li><li>バックアップ設定</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：実装の詳細が中心である。</li><li>B：正解。業務上の概念を整理する。</li><li>C：検索性能の設計資料である。</li><li>D：復旧のための運用設定である。</li></ul></details>
+<h3>問題2</h3><p>特定のDBMSの索引や列型を具体的に設計するのは？</p><ol type="A"><li>物理モデル</li><li>概念モデル</li><li>業務用語集だけ</li><li>ガバナンス評議会の議事録</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。実装環境に依存する詳細を扱う。</li><li>B：抽象度の高い業務概念を扱う。</li><li>C：用語の定義が中心である。</li><li>D：意思決定記録である。</li></ul></details>
+<h3>問題3</h3><p>原データに未登録世界IDがある。適切な設計は？</p><ol type="A"><li>値を推測して修正する</li><li>概念モデルから世界を消す</li><li>人物数を確定する</li><li>原本を保持し検証済み層で参照制約を設計する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：証拠のない変更である。</li><li>B：業務上の概念は必要である。</li><li>C：記録件数から人数は確定できない。</li><li>D：正解。目的の異なる層を区別する。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>モデルは詳細なほど良いというわけではなく、読む人と目的に合わせて概念、論理、物理を使い分けるんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。三つのモデルの意味を整合させ、原データの状態と設計上の制約を区別しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>人物や世界を表す枠の中には何を入れればよいのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はエンティティ、属性、関係、ドメインを学ぼう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>
