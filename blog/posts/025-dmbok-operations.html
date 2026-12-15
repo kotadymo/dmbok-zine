@@ -1,0 +1,62 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 025
+Bloggerタイトル: 【DMBOK】可用性・性能・運用監視と障害対応｜データベースが突然止まりました！【025】
+ファイル名: 025-dmbok-operations.html
+パーマリンク: 025-dmbok-operations
+検索向け説明文: 画面がなかなか表示されないとき、データベースは停止しているのでしょうか。今回は可用性と性能を区別し、監視、運用手順、障害対応の基本を学びます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データストレージとオペレーション, 可用性, 性能, 運用監視と障害対応
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: SO02
+使用データ: 独立した教材用障害・監視演習
+アイキャッチ案: 遅い検索を停止だと思い込んだ管理室の馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-025.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>画面がなかなか表示されないとき、データベースは停止しているのでしょうか。今回は可用性と性能を区別し、監視、運用手順、障害対応の基本を学びます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>遅い検索を停止だと思い込んだ管理室</h2><p>仮想都市の試験環境で住民記録の検索画面が急に遅くなった。窓口担当者はデータベースが止まったと考え、まきに連絡した。管理端末を見ると、検索要求には応答が返っているものの、通常より長い時間がかかっていた。</p>
+<p>別の担当者はCPU使用率を見て、処理能力が不足していると判断した。しかし同じ時間帯に分析処理が実行されていた可能性もあり、ロック待ちやストレージの遅延など、ほかの原因も考えられた。まきはすぐに再起動すればよいか迷った。</p>
+<p>支援ナビゲーターは、利用者への影響と観測した事実を先に整理するよう助言した。処理が遅い状態と完全に利用できない状態を区別し、どの処理でどの程度の影響が生じているかを調べる必要があった。まきは応答時間、エラー率、処理件数、資源の使用状況などを確認し、運用担当者に調査を依頼することにした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>検索画面が遅いのでデータベースが停止したと思いました。でも応答は返ってきています。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>応答があることと、必要な性能を満たしていることは違う。サービスの利用条件に照らして可用性と性能を評価しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>CPU使用率が高ければ原因はCPU不足ですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>一つの観測値だけでは原因を確定できない。処理の内容、待ち時間、エラー、ストレージや接続の状態も確認する。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>再起動すると一時的に直るかもしれませんが、証拠が失われることもありますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。影響を抑える対応と原因調査を区別し、承認された手順で実施する。復旧したことを利用者側からも確認しよう。</p></div></div></div>
+<h2>可用性（Availability）と性能（Performance）</h2><p>可用性は、必要なときにサービスやデータを利用できる性質を表します。観測期間に対する利用可能時間の割合として測定する方法があり、どのサービスを対象にするか、何を利用不能と判定するか、計画停止をどう扱うかを定義する必要があります。</p>
+<p>性能は、処理がどれだけ速く、どれだけの量を処理できるかに関係します。応答時間（Response Time）やスループット（Throughput）は代表的な指標です。応答時間は要求から結果までの時間、スループットは単位時間当たりの処理量です。両者は関連しますが、同じ指標ではありません。</p>
+<p>サービスが応答していても、許容時間を大幅に超えるなら利用者にとって実質的に利用困難な場合があります。そのため遅延と停止を区別しつつ、サービスの可用性の定義に性能条件を含める場合もあります。単にDBMSのプロセスが起動しているだけでは、業務サービスが利用可能であることを保証できません。</p>
+<p>可用性を高める設計には冗長化や障害時の切替などがあります。ただし冗長化された構成でも、共通の障害原因や誤操作、データの破損などで利用不能になる場合があります。可用性とバックアップによる復旧能力は別の観点で評価します。</p>
+<h2>監視（Monitoring）と観測する指標</h2><p>監視は、データ基盤やサービスの状態を継続的に把握し、異常や変化に対応するための活動です。CPU、メモリ、ストレージ容量、入出力の待ち時間、接続数、ロック待ちなどの技術指標に加えて、業務処理の成功率、応答時間、処理件数なども確認します。</p>
+<p>平均応答時間だけを利用すると、一部の利用者が経験する長い待ち時間を把握できない場合があります。例えば95パーセンタイル（p95）は、定義された計算方法で観測値の約95%がその値以下となる位置を示す指標です。平均と分布の両方を調べることで、特定の処理が遅くなっている可能性を検討できます。</p>
+<p>監視のしきい値は、通常時の基準、業務への影響、許容される性能を考慮して設定します。CPU使用率が高いこと自体が直ちに障害を意味するわけではありません。高い使用率が継続しているか、応答時間やエラー率と同時に変化しているかを確認する必要があります。</p>
+<p>ログは、処理の結果、エラー、変更などを調査する手掛かりになります。時刻の整合性や関連する要求の識別子を管理すると、異なるシステムの事象を関連付けやすくなります。ただしログに個人情報や秘密情報を不用意に記録しないよう、収集内容や閲覧権限、保持期間も設計します。</p>
+<h2>日常の運用管理と障害対応</h2><p>データベースの運用には、状態監視、容量管理、保守、性能調整、アクセス管理、バックアップ、復旧試験、変更管理などの活動が含まれます。運用担当者が異常時に何を確認し、どのような判断を誰に求めるかを運用手順書（Runbook）として整備すると、対応のばらつきを減らすことができます。</p>
+<p>障害が発生した場合には、利用者への影響、対象範囲、発生時刻、観測値などを記録し、必要な連絡を行います。まず業務への影響を抑えるための対応を検討しますが、対応による追加の影響や証拠の消失にも注意します。再起動や設定変更を行う場合は、権限と手順、切戻し条件を確認します。</p>
+<p>サービスが回復した後は、利用者が必要な処理を実行できること、データが適切な状態であることを検証します。原因が未確定の場合は調査を継続し、再発を防ぐための改善を検討します。症状が消えたことと根本原因が解消したことは同じではありません。</p>
+<p>運用の成果は、障害件数だけで評価するものではありません。サービスの利用可能性、処理性能、復旧の所要時間、変更の成功率、容量の余裕などを目的に合わせて把握します。監視指標や手順も、業務やシステムの変化に合わせて見直す必要があります。</p>
+<h2>サービス目標と測定条件</h2><p>サービスレベル目標（Service Level Objective：SLO）は、サービスの品質について目指す水準を示します。サービスレベル合意（Service Level Agreement：SLA）は、提供者と利用者などの間で合意した条件を指します。実際の定義や契約上の扱いは組織によって異なります。</p>
+<p>例えば検索要求のp95応答時間を2秒以内とする目標を設定する場合、測定地点、対象要求、測定期間、失敗要求の扱いも定義する必要があります。測定条件が違えば数値を単純に比較できません。</p>
+<p>容量不足の予兆を見つけるためには、現在の使用量だけでなく増加傾向を観測する方法があります。異常が発生してから資源を増やすのではなく、予測と検証に基づいて必要な対応を計画することも運用管理の重要な活動です。</p>
+<figure style="margin:1em 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 292" role="img" aria-labelledby="fig025" style="width:100%;height:auto;"><title id="fig025">可用性・性能・運用監視と障害対応の考え方</title><rect x="15" y="8" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="28" font-size="16" font-weight="bold" fill="#184d3e">利用者の視点</text><text x="30" y="48" font-size="13" fill="#184d3e">応答時間・成功率・利用可能性</text><rect x="15" y="78" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="98" font-size="16" font-weight="bold" fill="#184d3e">DBMSの視点</text><text x="30" y="118" font-size="13" fill="#184d3e">接続・ロック待ち・処理件数</text><rect x="15" y="148" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="168" font-size="16" font-weight="bold" fill="#184d3e">基盤の視点</text><text x="30" y="188" font-size="13" fill="#184d3e">CPU・メモリ・容量・入出力</text><rect x="15" y="218" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="238" font-size="16" font-weight="bold" fill="#184d3e">対応と確認</text><text x="30" y="258" font-size="13" fill="#184d3e">影響を記録し手順に従い復旧を検証</text></svg><figcaption>可用性・性能・運用監視と障害対応の考え方（教材独自の簡略図）</figcaption></figure>
+<h2>実務例：遅い検索を停止だと思い込んだ管理室</h2><p>ここでは共通CSVとは独立した試験環境の仮定を使います。観測期間は60分、完全に利用できない時間は3分とし、計画停止はありません。別の時間帯に検索遅延が観測されています。利用可能時間の計算では完全停止だけを除外するという教材上の条件を設定します。</p>
+<div style="overflow-x:auto;"><table><caption>監視値の仮定</caption><thead><tr><th scope="col">指標</th><th scope="col">通常時</th><th scope="col">遅延時</th></tr></thead><tbody><tr><th scope="row">検索のp95応答時間</th><td>0.8秒</td><td>4.5秒</td></tr>
+<tr><th scope="row">検索のエラー率</th><td>0.2%</td><td>0.2%</td></tr>
+<tr><th scope="row">CPU使用率</th><td>40%</td><td>85%</td></tr>
+<tr><th scope="row">ロック待ち件数</th><td>2件/分</td><td>20件/分</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>評価と次の調査</caption><thead><tr><th scope="col">項目</th><th scope="col">判定・行動</th></tr></thead><tbody><tr><th scope="row">可用性</th><td>(60−3)÷60×100＝95%</td></tr>
+<tr><th scope="row">性能</th><td>p95が2秒の目標を超過</td></tr>
+<tr><th scope="row">原因</th><td>CPUやロック待ちとの関係を追加調査</td></tr>
+<tr><th scope="row">復旧確認</th><td>利用者の検索とデータの状態を確認</td></tr></tbody></table></div><p>この例では完全停止だけを利用不能と数える条件で可用性は95%です。応答時間の目標を超えた時間も利用不能とする別の定義なら、結果は変わります。60分間の値から月間や年間の可用性を断定することもできません。</p>
+<p>ロック待ち件数が増えていても、それだけで根本原因が確定するわけではありません。負荷の発生元や実行中の処理、トランザクションの状態を運用担当者が調査する必要があります。今回の監視値は教材用の仮定であり、実際のシステムから取得した測定結果ではありません。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>60分中3分間利用不能で、他の時間は利用可能と定義した場合の可用性は？</p><ol type="A"><li>90%</li><li>97%</li><li>95%</li><li>5%</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：停止時間の割合が異なる。</li><li>B：3分を3%と混同している。</li><li>C：正解。57÷60＝95%。</li><li>D：利用不能時間の割合である。</li></ul></details>
+<h3>問題2</h3><p>CPU使用率と応答時間が同時に上昇した。適切な判断は？</p><ol type="A"><li>CPU不足が確定した</li><li>関連する処理や待ち時間を追加調査する</li><li>直ちに原データを削除する</li><li>エラー率が低ければ問題はない</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：相関だけで原因を確定できない。</li><li>B：正解。複数の観測値と処理の状況を確認する。</li><li>C：データ保全に反する。</li><li>D：性能目標を超えている場合がある。</li></ul></details>
+<h3>問題3</h3><p>障害対応後に必要なことは？</p><ol type="A"><li>業務処理とデータの状態を確認し原因調査を継続する</li><li>プロセスが起動すれば必ず完了とする</li><li>記録をすべて消す</li><li>監視を停止する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。復旧の確認と再発防止を区別する。</li><li>B：業務サービスの利用を保証しない。</li><li>C：調査や説明の根拠を失う。</li><li>D：継続的な状態把握が必要である。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>動いているかどうかだけではなく、応答時間や成功率、利用者への影響も確認する必要があるんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。監視値は原因調査の手掛かりだ。条件を明確にして、復旧したかも確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>もしデータそのものが失われてしまったら、どこまで元に戻せるのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はバックアップと復元、RPOとRTOを学ぼう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>

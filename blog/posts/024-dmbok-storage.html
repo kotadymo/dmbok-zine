@@ -1,0 +1,62 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 024
+Bloggerタイトル: 【DMBOK】DBMS・RDB・NoSQL・ストレージと索引｜世界のデータはどこに保存される？【024】
+ファイル名: 024-dmbok-storage.html
+パーマリンク: 024-dmbok-storage
+検索向け説明文: データモデルが完成しても、データをどのような技術で保存するかは別の設計課題です。今回はデータベース管理システム、ストレージ、索引、容量計画を学び、検索と分析で異なる要件を整理します。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データストレージとオペレーション, DBMS, RDB, NoSQL, ストレージと索引
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: SO01
+使用データ: data/residents_raw.csv, data/events.csv
+アイキャッチ案: 住民台帳とイベントを一つの箱に入れる計画の馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-024.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>データモデルが完成しても、データをどのような技術で保存するかは別の設計課題です。今回はデータベース管理システム、ストレージ、索引、容量計画を学び、検索と分析で異なる要件を整理します。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>住民台帳とイベントを一つの箱に入れる計画</h2><p>まきは仮想都市の住民記録を管理する設計を技術担当者に渡した。住民の問い合わせに答えるにはrecord_idで一件を探す機能が必要であり、都市の利用状況を把握するには日付ごとのイベントを集計する機能も必要だった。</p>
+<p>担当者の一人は、すべての記録を一つのデータベースに保存すれば管理が簡単になると提案した。別の担当者は、イベントが将来増えることを見越して別の保存基盤を採用したいと言う。どちらの案にも理由があったが、必要な応答時間や更新頻度、保持期間はまだ整理されていなかった。</p>
+<p>まきは最新の製品を導入することで問題を解決できると考えた。しかし支援ナビゲーターは、データベースの種類を先に決めるのではなく、利用する処理を明確にするよう助言した。まきは住民原データとイベントの粒度を確認し、それぞれの検索、更新、集計の要件をまとめることにした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>住民台帳もイベントもCSVですから、同じデータベースに入れれば十分でしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>CSVはデータを表現する形式だ。保存する技術の選択には、検索や更新、整合性、容量、運用の要件を確認する必要がある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>住民記録はIDで探したいですが、イベントは日付で範囲を指定して集計したいです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>それぞれ異なるアクセスパターンだね。関係データベースでも両方を処理できる場合があるし、用途によって別の構成を選ぶこともある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>検索したい項目に全部索引を作れば速くなりますか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>索引には更新や容量の負担がある。実際の問い合わせと実行計画を確認して必要な索引を選ぼう。</p></div></div></div>
+<h2>DBMSとストレージを区別する</h2><p>データベース管理システム（Database Management System：DBMS）は、データベースの定義、検索、更新、制約、並行処理、アクセス管理などを支援するソフトウェアです。データベースは管理されるデータの集合であり、DBMSはそれを扱う仕組みです。</p>
+<p>ストレージ（Storage）はデータを保持するための基盤です。ブロックストレージは一定の単位で読み書きする領域を提供し、ファイルストレージはファイルやディレクトリを扱い、オブジェクトストレージは識別子やメタデータを伴うオブジェクトとしてデータを保持します。これらは利用方法や性能、運用条件が異なります。</p>
+<p>例えばCSVをオブジェクトとして保管することと、DBMSで行単位の更新や整合性制約を管理することは同じではありません。DBMSがどの種類のストレージを使用できるかは製品や構成によって異なります。保存先だけを選んでも、必要な業務処理を実現できるとは限りません。</p>
+<p>保存技術の設計では、データの機密性、保持期間、復旧、アクセス方法、運用の責任も考慮します。原本を保存する領域と、検証済みのデータを提供する領域は、同じ技術で実装する場合でも役割を区別する必要があります。</p>
+<h2>RDBとNoSQL</h2><p>関係データベース（Relational Database：RDB）は、関係モデルに基づいてデータを管理します。表、行、列、キー、制約を利用して構造と関係を表現する実装が一般的です。SQLによって検索や更新、結合、集計などを行う製品が広く使われています。</p>
+<p>住民記録と世界参照一覧を外部キーで関連付ける設計や、複数の変更を一つのトランザクションとして処理する設計では、関係DBMSが有力な候補になります。ただし、実際に利用できる制約やトランザクションの機能は製品によって確認する必要があります。</p>
+<p>NoSQLは関係モデル以外のさまざまなデータ管理技術をまとめて呼ぶ名称です。キー・バリュー型、文書型、ワイドカラム型、グラフ型などが含まれます。キーによる取得、入れ子の文書、特定の大規模なアクセスパターン、関係探索など、用途ごとに異なる特徴があります。</p>
+<p>NoSQLなら構造の設計が不要である、あるいは整合性やトランザクションが一切ないという理解は適切ではありません。製品ごとに保証する整合性、問い合わせの機能、更新の範囲、障害時の動作が異なります。関係DBMSにもJSONを扱う機能などがあるため、単純な二者択一ではなく要件に基づいて選択します。</p>
+<h2>物理設計と索引（Index）</h2><p>索引は、条件に合うデータへ効率よくアクセスするための補助構造です。例えばrecord_idの等値検索や、occurred_atの日付範囲検索に適した索引を検討できます。代表的な木構造の索引は等値条件や範囲条件で役立つ場合がありますが、実際の利用はDBMSや問い合わせ条件に依存します。</p>
+<p>索引を追加すると検索時に読むデータ量を減らせる場合があります。一方、行の挿入や更新、削除の際には索引も維持する必要があり、追加の記憶容量や処理負担が生じます。小さな表では全件を読む方が効率的なこともあります。索引の数を増やせば常に性能が向上するわけではありません。</p>
+<p>複合索引では属性の順序も重要です。例えば記録IDで絞り込んだうえで日時範囲を検索する処理と、全記録を対象に日時範囲で検索する処理では、適切な索引が異なる可能性があります。実行計画や応答時間、書き込み負荷を確認して選びます。</p>
+<p>物理設計ではパーティション、圧縮、キャッシュ、保存装置の特性なども検討します。データの配置を変更するときには、性能だけでなく復旧や保守、セキュリティへの影響も確認する必要があります。</p>
+<h2>容量計画とデータ移行</h2><p>容量計画（Capacity Planning）は、データ量の増加や処理負荷の変化を予測し、必要な資源を準備する活動です。データ本体だけでなく索引、履歴、ログ、バックアップ、作業領域、複製なども考慮します。平均値だけでは一時的な負荷の集中を見落とす場合があるため、ピーク時の条件も確認します。</p>
+<p>例えば一日当たりのイベント数を10万件、一件当たりの保存量を1KB、保持期間を30日と仮定すると、データ本体の単純な見積もりは300万KB、十進単位で約3GBです。これは独立した仮定による計算であり、実際のDBMSの容量や共通ケースの実績ではありません。圧縮率や索引、ログなどによって必要容量は変わります。</p>
+<p>既存のデータを新しい基盤へ移行する場合は、形式や型の対応、件数やキーの照合、例外の扱い、停止可能時間、切戻しの条件を計画します。ファイルのコピーが完了したことだけで移行の成功を判断せず、必要な業務処理が実行できるかを確認します。</p>
+<figure style="margin:1em 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 222" role="img" aria-labelledby="fig024" style="width:100%;height:auto;"><title id="fig024">DBMS・RDB・NoSQL・ストレージと索引の考え方</title><rect x="15" y="8" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="28" font-size="16" font-weight="bold" fill="#184d3e">住民記録の検索</text><text x="30" y="48" font-size="13" fill="#184d3e">一件の記録を識別して取得</text><rect x="15" y="78" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="98" font-size="16" font-weight="bold" fill="#184d3e">イベントの分析</text><text x="30" y="118" font-size="13" fill="#184d3e">日時範囲・集計・粒度を確認</text><rect x="15" y="148" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="168" font-size="16" font-weight="bold" fill="#184d3e">保存基盤の選定</text><text x="30" y="188" font-size="13" fill="#184d3e">制約・性能・容量・復旧・費用を評価</text></svg><figcaption>DBMS・RDB・NoSQL・ストレージと索引の考え方（教材独自の簡略図）</figcaption></figure>
+<h2>実務例：住民台帳とイベントを一つの箱に入れる計画</h2><p>共通データの住民原データ10件とイベント5件について、異なる利用目的を比較します。EV001とEV002はどちらもR001を参照しますが、一件ずつ異なるイベントを表します。イベントの合計数量は58です。</p>
+<div style="overflow-x:auto;"><table><caption>保存・処理の要件比較</caption><thead><tr><th scope="col">用途</th><th scope="col">粒度と検索条件</th><th scope="col">設計案</th></tr></thead><tbody><tr><th scope="row">住民記録の検索</th><td>record_idで一件を検索</td><td>関係DBMS・主キー索引を検討</td></tr>
+<tr><th scope="row">イベント集計</th><td>occurred_atの日付範囲</td><td>日時索引や分析用構造を検討</td></tr>
+<tr><th scope="row">原本保全</th><td>受取ファイル単位</td><td>変更しない保管領域を検討</td></tr>
+<tr><th scope="row">関係探索</th><td>人物・記録・世界の関連</td><td>必要ならグラフ型も比較</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>イベント演習の確認結果</caption><thead><tr><th scope="col">項目</th><th scope="col">結果</th></tr></thead><tbody><tr><th scope="row">全イベント件数</th><td>5件</td></tr>
+<tr><th scope="row">R001のイベント件数</th><td>2件</td></tr>
+<tr><th scope="row">数量合計</th><td>58</td></tr>
+<tr><th scope="row">粒度</th><td>1イベント1行</td></tr></tbody></table></div><p>この規模のデータから製品の優劣や処理性能を決定することはできません。実際に選択する場合は想定するデータ量、検索頻度、更新頻度、可用性、費用を明確にし、代表的な処理を試験します。R001のイベントが二件あることも、人物が二人いることを意味しません。</p>
+<p>まきは、住民記録とイベントを同じDBMSに置く案を否定せず、要件を満たせるか検証する案を提出します。異なる製品を導入する場合には運用や連携の負担も増えるため、その費用も比較します。今回は保存基盤の選定案であり、実際のDBMSを構築したり索引の性能を測定したりしたものではありません。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>DBMSの役割として適切なのは？</p><ol type="A"><li>保存装置の容量だけを増やす</li><li>データの定義・検索・更新・制約などを管理する</li><li>すべての業務定義を独断で決める</li><li>本人確認を自動的に完了する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：容量はストレージの一要素である。</li><li>B：正解。データベースを管理する仕組みである。</li><li>C：業務上の決定責任は別に必要である。</li><li>D：確認証拠が必要である。</li></ul></details>
+<h3>問題2</h3><p>索引に関する説明として適切なのは？</p><ol type="A"><li>検索の便益と更新・容量の負担を評価する</li><li>多いほど必ず速くなる</li><li>索引があればバックアップは不要</li><li>どの問い合わせでも同じ索引が最適</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。アクセスパターンと負荷に基づいて選ぶ。</li><li>B：更新負担なども増える。</li><li>C：復旧とは別の機能である。</li><li>D：条件によって適切な索引は異なる。</li></ul></details>
+<h3>問題3</h3><p>NoSQLの選択で適切なのは？</p><ol type="A"><li>必ずRDBより高速と判断する</li><li>モデル設計を省略する</li><li>全製品の整合性保証が同じと考える</li><li>問い合わせ・更新・整合性・運用要件を比較する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：性能は条件による。</li><li>B：データの構造と意味は設計する必要がある。</li><li>C：保証は製品によって異なる。</li><li>D：正解。用途に適した技術を選ぶ。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>保存する技術は、データの種類だけでなく、どんな検索や更新を行うかで選ぶんですね。索引や容量の負担も考える必要があります。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。データモデルと物理設計を関連付け、実際の要件に対して検証しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>保存できるようになっても、システムが止まったり検索が遅くなったりしたら困りますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は可用性、性能、監視、日常の運用管理を考えよう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>
