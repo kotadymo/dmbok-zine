@@ -6,10 +6,10 @@ Bloggerタイトル: 【DMBOK】マッピング・交換標準・スキーマ版
 パーマリンク: 037-dmbok-interoperability
 検索向け説明文: 連携を開始した後に送信元のデータ形式やコードが変化すると、これまで正常だった処理が誤った結果を生む可能性があります。今回はデータ交換の仕様、変換規則、版管理と契約テストを学びます。
 ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データ統合, マッピング, 交換標準, スキーマ版管理, 連携品質
-ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+ステータス: 第2稿・独立再校閲済み／DMBOK正規本文逐項照合・Blogger実機表示待ち／Blogger未投稿
 対応学習単位: II04
 使用データ: data/status_codes.csv（版1）・独立した未知コードの試験入力
-アイキャッチ案: 対応表に存在しないコードが届くの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ案: 対応表にない状態コードを受け取り、意味を確かめる馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
 アイキャッチ予定: dmbok/images/dmbok-037.webp（未生成）
 共通CSS: blog/css/blogger-dialogue.css
 -->
@@ -50,7 +50,7 @@ Bloggerタイトル: 【DMBOK】マッピング・交換標準・スキーマ版
 <h3>問題2</h3><p>状態コードの追加で文字列型が変わらない場合、適切な判断は？</p><ol type="A"><li>意味や許容値の契約への影響を確認する</li><li>必ず互換性がある</li><li>契約テストは不要である</li><li>版管理を廃止する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。構文だけで互換性は判断できない。</li><li>B：既存処理が未知値を扱えない可能性がある。</li><li>C：例外や変更の試験が必要である。</li><li>D：処理の再現性が損なわれる。</li></ul></details>
 <h3>問題3</h3><p>データ契約の目的として適切なのは？</p><ol type="A"><li>保存容量だけを決める</li><li>提供者と利用者の間で構造・意味・品質・変更条件を明確にする</li><li>すべてのデータを公開する</li><li>未知値を自由に補完する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：容量は一要件に過ぎない。</li><li>B：正解。交換条件と責任の合意を支援する。</li><li>C：利用条件や権限が必要である。</li><li>D：変換には根拠が必要である。</li></ul></details>
 <h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>形式が変わらなくてもコードの意味や許容値が変わると連携に影響するんですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。マッピングと交換仕様を版管理し、未知値や新旧の互換性を試験しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>未知コードを止める仕組みまで含めて、マッピングと交換仕様の変更を試験しよう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>対応表の承認記録や古い仕様書も必要ですね。どこに保存すれば見つけられるのでしょうか？</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回からは文書とコンテンツ管理編だ。文書の版と記録の管理を学ぼう。</p></div></div></div>
 <h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>

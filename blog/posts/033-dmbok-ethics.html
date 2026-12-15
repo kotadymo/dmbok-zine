@@ -5,11 +5,11 @@ Bloggerタイトル: 【DMBOK】データ倫理・公平性・バイアス・説
 ファイル名: 033-dmbok-ethics.html
 パーマリンク: 033-dmbok-ethics
 検索向け説明文: データの値が正確で、処理も設計どおりに動いていても、その結果が妥当とは限りません。今回はデータ倫理、公平性、偏り、説明責任を学び、利用を見直すべき状況を考えます。
-ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データ倫理, データ倫理, 公平性, バイアス, 説明責任
-ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データ倫理, 公平性, バイアス, 説明責任
+ステータス: 第2稿・独立再校閲済み／DMBOK正規本文逐項照合・Blogger実機表示待ち／Blogger未投稿
 対応学習単位: ET02
 使用データ: 独立した架空評価ルール演習（共通データの人物評価には使用しない）
-アイキャッチ案: 世界Bの住民だけが低評価になる分析案の馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ案: 世界Bへの一律減点ルールを比較し、根拠を確かめるまで適用を保留する馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
 アイキャッチ予定: dmbok/images/dmbok-033.webp（未生成）
 共通CSS: blog/css/blogger-dialogue.css
 -->
@@ -41,8 +41,8 @@ Bloggerタイトル: 【DMBOK】データ倫理・公平性・バイアス・説
 <h2>実務例：世界Bの住民だけが低評価になる分析案</h2><p>架空の二つの評価ルールを比較します。基礎点が同じ80点で、所属世界だけが異なる二つの仮想入力を用います。世界Bに対する減点20点は説明用に仮定した値であり、実際の住民記録や支援の必要性を表しません。</p><div style="overflow-x:auto;"><table><caption>架空の評価ルール比較</caption><thead><tr><th scope="col">入力</th><th scope="col">ルールA：世界Bを一律減点</th><th scope="col">ルールB：所属世界で減点しない</th></tr></thead><tbody><tr><th scope="row">世界A・基礎点80</th><td>80</td><td>80</td></tr><tr><th scope="row">世界B・基礎点80</th><td>60</td><td>80</td></tr></tbody></table></div>
 <div style="overflow-x:auto;"><table><caption>倫理判断の確認表</caption><thead><tr><th scope="col">観点</th><th scope="col">確認する事項</th></tr></thead><tbody><tr><th scope="row">目的</th><td>支援の必要性を評価できるか</td></tr><tr><th scope="row">属性</th><td>世界IDを使う必要性と根拠</td></tr><tr><th scope="row">公平性</th><td>利用機会や記録方法の違い</td></tr><tr><th scope="row">説明責任</th><td>判断者・規則・根拠・承認</td></tr><tr><th scope="row">監督</th><td>再評価や異議への対応、停止条件</td></tr></tbody></table></div><p>ルールAでは所属世界だけで20点の差が発生します。この演習では減点の妥当性を示す根拠がないため、自動適用を保留する案が適切です。ルールBではその差がなくなりますが、基礎点自体に偏りがないことは確認されていません。世界IDを除外しただけで公平性が保証されるとは限りません。</p>
 <p>まきは支援の目的と評価基準を業務担当者に確認し、記録の収集条件や利用機会の違いを調査する案を提出します。今回は二つの架空入力に対する算術的な比較であり、統計的な公平性評価や実在する個人のスコアリングを行ったものではありません。</p>
-<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>正確なデータを使っていても倫理上の問題が起こる理由は？</p><ol type="A"><li>正確性が高いと必ず漏えいするため</li><li>評価の目的や規則が不適切な場合があるため</li><li>正確な値は保存できないため</li><li>すべての分析が禁止されているため</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：必然的な関係ではない。</li><li>B：正解。品質と利用の妥当性は異なる。</li><li>C：保存とは無関係である。</li><li>D：適切な分析は可能である。</li></ul></details>
-<h3>問題2</h3><p>特定集団の利用記録が少ない場合、適切な判断は？</p><ol type="A"><li>支援の必要性が低いと断定する</li><li>記録の少ない集団を除外する</li><li>収集条件や利用機会の違いを調査する</li><li>自動的に全記録を同じ値にする</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：記録数だけでは判断できない。</li><li>B：偏りを悪化させる可能性がある。</li><li>C：正解。データ生成の背景を確認する。</li><li>D：事実を失う可能性がある。</li></ul></details>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>正確なデータを使っていても倫理上の問題が起こる理由は？</p><ol type="A"><li>全員に同じ評価規則を適用すれば、不利益は生じないため</li><li>評価の目的や規則が不適切な場合があるため</li><li>評価の理由を説明できれば、目的や影響の検討は不要なため</li><li>品質の高いデータを使えば、評価規則に偏りは生じないため</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：同じ規則でも、目的や出発条件によって異なる影響が生じ得る。</li><li>B：正解。品質と利用の妥当性は異なる。</li><li>C：説明可能性だけでは、目的や結果の妥当性を保証しない。</li><li>D：正確な入力でも、評価規則に偏りがあれば問題となり得る。</li></ul></details>
+<h3>問題2</h3><p>特定集団の利用記録が少ない場合、適切な判断は？</p><ol type="A"><li>支援の必要性が低いと断定する</li><li>記録の少ない集団を除外する</li><li>収集条件や利用機会の違いを調査する</li><li>母集団や収集条件を調べず、全集団に同じ平均値を当てはめる</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：記録数だけでは判断できない。</li><li>B：偏りを悪化させる可能性がある。</li><li>C：正解。データ生成の背景を確認する。</li><li>D：記録の背景を確認せず平均値を補うと、偏りや誤った判断を隠すおそれがある。</li></ul></details>
 <h3>問題3</h3><p>倫理上の懸念がある評価規則への対応は？</p><ol type="A"><li>説明と影響評価を行い必要に応じて利用を保留する</li><li>承認経路を省略する</li><li>結果だけを隠す</li><li>属性を一つ除けば公平と断定する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。監督と再評価を行う。</li><li>B：説明責任を損なう。</li><li>C：問題の解決にならない。</li><li>D：他の偏りが残る可能性がある。</li></ul></details><h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>データが正しくても使い方が不適切なら、人に不利益を与える可能性があるんですね。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。目的と影響、偏り、説明責任を確認し、必要なときは利用を見直そう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>各世界でデータの意味や記録方法が違うことも、判断に影響しそうです。</p></div></div>

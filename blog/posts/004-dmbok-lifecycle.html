@@ -6,10 +6,10 @@ Bloggerタイトル: 【DMBOK】データライフサイクル・保存と廃棄
 パーマリンク: 004-dmbok-lifecycle
 検索向け説明文: 仮想世界の文書廃棄依頼を例に、データの取得・利用・保管・廃棄、保存要件と保留の考え方を学ぶ。
 ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データライフサイクル, 保存期間, データ廃棄
-ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+ステータス: 第2稿・独立再校閲済み／DMBOK正規本文逐項照合・Blogger実機表示待ち／Blogger未投稿
 対応学習単位: DM04
 使用データ: data/documents.csv
-アイキャッチ案: 期限切れの記録を削除する依頼の馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ案: 保存期限と保留を示す一覧を見比べ、廃棄候補を確認する馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
 アイキャッチ予定: dmbok/images/dmbok-004.webp（未生成）
 共通CSS: blog/css/blogger-dialogue.css
 -->
@@ -24,11 +24,11 @@ Bloggerタイトル: 【DMBOK】データライフサイクル・保存と廃棄
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>保存期限を過ぎた記録が二つあります。でも一つには保留の印が付いています。消してよいのはどちらでしょう？</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>期限は廃棄の判断材料の一つだ。保留や法的・契約上の要件、業務上の必要性も確認する。期限切れは必ず削除してよいという意味ではない。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>期限は廃棄の判断材料の一つだ。保留や法的・契約上の要件、業務上の必要性も確認する。期限切れは必ず削除してよいという意味ではない。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>データは古くなったら不要というわけではないんですね。逆に、何でも永久に保存すれば安全ですか？</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>保存し続けることにも費用や情報漏えいなどのリスクがある。必要な期間と処分の条件を、データの取得時から考えておくことが大切だ。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>保存し続けることにも費用や情報漏えいなどのリスクがある。必要な期間と処分の条件を、データの取得時から考えておくことが大切だ。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>同じ文書番号の版もあります。最新版だけを残せばよいとは限らないんですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。過去の判断を証明するために旧版が必要な場合もある。データの種類と利用目的によって、適切な管理を設計しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。過去の判断を証明するために旧版が必要な場合もある。データの種類と利用目的によって、適切な管理を設計しよう。</p></div></div>
 </div>
 <h2>データライフサイクル（Data Lifecycle）</h2>
 <p>データライフサイクルは、データが生成・取得され、利用や維持を経て、保管または廃棄されるまでの過程を捉える考え方です。第3話で学んだPDCOは管理活動の性質を整理する切り口でした。ライフサイクルはデータそのものがどのように扱われるかに注目します。両者は関係しますが、同じ分類ではありません。</p>
@@ -60,9 +60,9 @@ Bloggerタイトル: 【DMBOK】データライフサイクル・保存と廃棄
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>データを取得する時点から、利用、維持、最後の処分まで考えておく必要があるんですね。期限切れでも保留がある記録は消せません。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。保存の理由と処分の条件はデータによって異なる。廃棄候補と実行の承認を区別しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>廃棄判断は期限の一覧だけでは完結しない。保留や他の要件、承認の記録もそろえて、候補と実行を分けよう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>管理することには費用がかかりますね。そもそも、どれくらい管理に投資する価値があるのでしょうか？</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はデータ戦略と、価値・費用・リスクの関係を考えよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>今度はデータ戦略と、価値・費用・リスクの関係を考えよう。</p></div></div>
 </div>
 <h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
 </article>

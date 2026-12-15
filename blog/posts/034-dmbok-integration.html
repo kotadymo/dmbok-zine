@@ -5,11 +5,11 @@ Bloggerタイトル: 【DMBOK】データ統合・構文と意味の相互運用
 ファイル名: 034-dmbok-integration.html
 パーマリンク: 034-dmbok-integration
 検索向け説明文: 異なるシステムから同じ形式のデータを受け取っても、同じ意味として利用できるとは限りません。今回はデータ統合と相互運用性の違いを学び、状態コードの意味を保った連携を設計します。
-ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データ統合, データ統合, 構文と意味の相互運用性
-ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データ統合, 構文と意味の相互運用性
+ステータス: 第2稿・独立再校閲済み／DMBOK正規本文逐項照合・Blogger実機表示待ち／Blogger未投稿
 対応学習単位: II01
 使用データ: data/residents_raw.csv, data/status_codes.csv
-アイキャッチ案: 稼働中の住民記録が一件足りないの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ案: 稼働中の住民記録が一件足りない理由を調べる馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
 アイキャッチ予定: dmbok/images/dmbok-034.webp（未生成）
 共通CSS: blog/css/blogger-dialogue.css
 -->
@@ -47,7 +47,7 @@ Bloggerタイトル: 【DMBOK】データ統合・構文と意味の相互運用
 <h3>問題2</h3><p>原データ10件を版1で変換したACTIVEの記録数は？</p><ol type="A"><li>8</li><li>10</li><li>9</li><li>1</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：変換前の文字列一致件数。</li><li>B：INACTIVEの1件も含めている。</li><li>C：正解。R006を加え9件。</li><li>D：INACTIVEの件数である。</li></ul></details>
 <h3>問題3</h3><p>統合の設計で適切なのは？</p><ol type="A"><li>元の値をすべて削除する</li><li>元システム・意味・粒度・変換条件を明確にする</li><li>同じ列名なら意味も同じとする</li><li>記録数を人物数と呼ぶ</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：追跡可能性を失う。</li><li>B：正解。意味と利用条件の整合を確認する。</li><li>C：意味が異なる場合がある。</li><li>D：粒度が異なる。</li></ul></details>
 <h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>同じ形式で受け取れても、意味がそろっていないと正しく集計できないんですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。元システムと対応表の版を確認し、変換後も出所を追えるようにしよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>列の形式だけで意味まで判断しないことが要点だ。元システムと対応表の版を確かめ、変換後も出所を追えるようにしよう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>変換する処理は、データを保存する前と後のどちらで行えばいいのでしょうか？</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はETLとELT、例外の隔離と件数照合を学ぼう。</p></div></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次の話ではETLとELT、例外の隔離と件数照合を学ぼう。</p></div></div></div>
 <h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>

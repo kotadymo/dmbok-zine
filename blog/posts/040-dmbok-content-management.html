@@ -6,7 +6,7 @@ Bloggerタイトル: 【DMBOK】ECM・分類・検索・アクセス制御｜膨
 パーマリンク: 040-dmbok-content-management
 検索向け説明文: 必要な記録を保存していても、見つけられなければ業務には活用できません。今回はエンタープライズコンテンツ管理（ECM）、分類、索引、検索、アクセス制御を学び、必要な資料を適切な権限で取得する仕組みを設計します。
 ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, 文書とコンテンツ管理, ECM, 分類, 索引, 検索, メタデータ
-ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+ステータス: 第2稿・独立再校閲済み／DMBOK正規本文逐項照合・Blogger実機表示待ち／Blogger未投稿
 対応学習単位: DC03
 使用データ: data/documents.csv
 アイキャッチ案: 監査資料が名前だけでは見つからない場面の馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
@@ -66,7 +66,7 @@ Bloggerタイトル: 【DMBOK】ECM・分類・検索・アクセス制御｜膨
 <h3>問題2</h3><p>categoryがAUDIT、owner_roleがAUDITORの両方に一致する候補は？</p><ol type="A"><li>D001 v1</li><li>D003 v1</li><li>D002 v1</li><li>D001 v2</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：POLICYかつOWNERである。</li><li>B：MAPPINGかつSTEWARDである。</li><li>C：正解。両方の条件に一致する。</li><li>D：POLICYかつOWNERである。</li></ul></details>
 <h3>問題3</h3><p>検索結果に文書が存在し、owner_roleも分かった場合の適切な対応は？</p><ol type="A"><li>閲覧権限と正式な適用版を別に確認する</li><li>所有役割をそのまま全閲覧権限とする</li><li>検索結果の本文を誰にでも公開する</li><li>最大の版番号を必ず有効版とする</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。検索、認可、版管理は異なる条件である。</li><li>B：所有責任と認可は別である。</li><li>C：検索結果も保護対象になり得る。</li><li>D：承認状態と発効日を確認する必要がある。</li></ul></details>
 <h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>文書を保存するだけでなく、分類やメタデータ、索引を使って必要な資料を見つけられるようにするんですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。候補検索と閲覧権限を区別し、適切な版を利用できるようにしよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>見つけることと読めることは別の条件だ。検索結果にも閲覧権限を適用し、適切な版を確かめよう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>文書もデータも信頼する対象を明確にする必要があるんですね。住民の記録が複数ある場合、どれを基準にすればよいのでしょうか？</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回からはマスター・参照データ管理編だ。まず人物などのマスターデータと、状態コードや世界の参照データ、取引データの違いを考えよう。</p></div></div></div>
 <h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>

@@ -6,10 +6,10 @@ Bloggerタイトル: 【DMBOK】11知識領域・文脈図・PDCO｜世界のデ
 パーマリンク: 003-dmbok-knowledge-areas
 検索向け説明文: 仮想世界の住民台帳問題を使い、DMBOKの知識領域と文脈図、計画・開発・統制・運用の活動分類を学ぶ。
 ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, 知識領域, PDCO, データ管理活動
-ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+ステータス: 第2稿・独立再校閲済み／DMBOK正規本文逐項照合・Blogger実機表示待ち／Blogger未投稿
 対応学習単位: DM03
 使用データ: data/residents_raw.csv, data/worlds.csv
-アイキャッチ案: 管理室で責任の押し付け合いが始まったの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ案: 世界IDの不整合について複数の担当者から話を聞き、調査の分担を整理する馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
 アイキャッチ予定: dmbok/images/dmbok-003.webp（未生成）
 共通CSS: blog/css/blogger-dialogue.css
 -->
@@ -17,18 +17,18 @@ Bloggerタイトル: 【DMBOK】11知識領域・文脈図・PDCO｜世界のデ
 <p>データの不備を発見したとき、データベース担当者だけに相談すればよいのでしょうか。今回はDMBOKの11知識領域を実際の問題に対応付け、データ管理の活動と関係者を整理します。知識領域と活動分類を区別できるようになることが目標です。</p>
 <p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
-<h2>管理室で責任の押し付け合いが始まった</h2>
+<h2>世界IDの不整合、相談先が見つからない</h2>
 <p>まきは世界ID別の集計表を持って運用担当者を訪ねた。ところが運用担当者は、登録されていない世界IDがあるのは連携処理の問題ではないかと言う。連携担当者は、世界IDの定義が不明だから変換方法を決められないと返した。参照データ担当者は、どの世界を正式に登録するかは業務部門の判断だと説明した。</p>
 <p>次に画面の住民数を調べようとしたが、分析担当者は渡されたデータを集計しているだけだと言う。元の記録が同一人物を指すのかどうかは、集計処理だけでは判断できない。まきはそれぞれの説明をメモした。どの担当者も自分の役割を果たそうとしているが、問題全体を解決するための連携が見えていなかった。</p>
 <p>支援ナビゲーターは、まきのメモを大きな画面に並べた。そこには定義の確認、データの検証、変換、承認、運用という異なる活動が書かれていた。「部署を増やすことから始める必要はない。まず必要な活動と、誰がその活動の結果を受け取るかを整理しよう。」まきは問題と担当者を結ぶ地図を作ることにした。</p>
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>どの担当者に相談しても、別の担当者のところへ行くように言われます。データ管理は11の部署を作らないとできないんですか？</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>11の知識領域は知識と活動を整理する枠組みで、必ず11部署を置くという規則ではないよ。小さな組織では同じ人が複数の役割を担うこともある。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>11の知識領域は知識と活動を整理する枠組みで、必ず11部署を置くという規則ではないよ。小さな組織では同じ人が複数の役割を担うこともある。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>世界IDの不備ならデータ品質の担当者が全部解決してくれると思っていました。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>品質の問題を検出することと、正しい世界IDを定義すること、連携処理を直すことは別の活動だ。必要な成果物と決定責任をつなげよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>品質の問題を検出することと、正しい世界IDを定義すること、連携処理を直すことは別の活動だ。必要な成果物と決定責任をつなげよう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>では、最初に何を受け取って、どんな作業をして、誰に結果を渡すのかを書けばよいですか？</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その視点が文脈図の理解につながる。さらに計画、開発、統制、運用という活動の分類を使うと、何のための作業なのかも整理しやすい。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その視点が文脈図の理解につながる。さらに計画、開発、統制、運用という活動の分類を使うと、何のための作業なのかも整理しやすい。</p></div></div>
 </div>
 <h2>知識領域は問題を整理するための地図</h2>
 <p>第1話では、データガバナンスを含む11の知識領域（Knowledge Areas）を紹介しました。第3話では名称を繰り返し暗記するのではなく、一つの問題を複数領域から見る練習をします。知識領域には関連する目的、活動、成果物、役割や技術などが整理されています。実際の仕事を一つの領域だけに押し込める必要はありません。</p>
@@ -40,7 +40,7 @@ Bloggerタイトル: 【DMBOK】11知識領域・文脈図・PDCO｜世界のデ
 <p>成果物（Deliverable）は活動を通して作られる結果です。照合結果、例外一覧、承認記録、定義書などが例です。それを受け取る利用者は誰か、どのように活用するのかも考えます。品質検査の結果を関係者に渡さず放置していては、改善にはつながりません。</p>
 <p>役割、ツール、技法、指標も重要です。照合を実行する担当者、コードの追加を承認する業務責任者、例外を通知する仕組みは異なる役割を持ちます。指標は単に作業をしたかどうかだけでなく、不備の件数や解決状況を把握できるように設計します。文脈図を利用する目的は、図の記号を暗記することではなく、活動同士の関係を理解することです。</p>
 <h2>計画・開発・統制・運用（PDCO）</h2>
-<p>2024年改訂版の公開改訂情報では、データ管理活動をPlan、Develop、Control、Operate（PDCO）として整理する考え方が示されています。これは知識領域とは異なる切り口です。領域が何についての知識かを表すのに対し、活動分類はどのような性質の仕事かを捉える助けとなります。</p>
+<p>本教材では、計画・開発・統制・運用（Plan, Develop, Control, Operate：PDCO）という活動分類も補助的な視点として使います。11知識領域が何についての知識かを示すのに対し、PDCOは仕事の性質を整理する枠組みです。これは原典本文の逐項照合が済んでいない段階での教材上の整理であり、公式な改訂内容として断定するものではありません。</p>
 <p>計画（Plan）では目的や要件を理解し、方針、優先順位、資源、実施方法などを考えます。開発（Develop）ではデータモデル、ルール、連携処理などを設計・構築します。統制（Control）では方針への適合、監視、承認、評価などを通じて活動が適切に行われるようにします。運用（Operate）では日常的な処理、保守、データの提供や問題対応などを行います。</p>
 <p>たとえば品質ルールの管理では、どのデータを検査するか決めることは計画的な活動、検査処理を作ることは開発、基準への適合を評価することは統制、日常的に検査を実行し例外を処理することは運用と整理できます。ただし、活動の分類は文脈によって重なる場合があります。PDCOを必ず一方向に進むプロジェクト工程や、個々のデータの生成から廃棄までのライフサイクルと同一視しないようにしましょう。</p>
 <p>日々の運用から新しい問題が見つかれば、計画の見直しや開発、統制の変更が必要になります。この反復を支えるのが組織のデータ管理です。特定の知識領域を一つの活動分類だけに対応させるのではなく、各領域の仕事の性質を確認して整理します。</p>
@@ -64,9 +64,9 @@ Bloggerタイトル: 【DMBOK】11知識領域・文脈図・PDCO｜世界のデ
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>11の知識領域は部署の数ではなく、必要な活動を整理する地図なんですね。入力と成果物をつなげれば、担当者の間で問題を共有できそうです。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。PDCOは活動を別の切り口で整理する。運用で見つけた問題を次の計画や開発につなげよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>PDCOは活動の性質を見る補助線として使える。運用で見つかった問題を、次の計画や開発にどうつなげるか考えてみよう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>データは作って使い続けるだけではありませんよね。古い記録はどんなときに消してよいのでしょうか？</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はデータの生成から廃棄までを考えるライフサイクルを学ぼう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次はデータの生成から廃棄までを考えるライフサイクルを学ぼう。</p></div></div>
 </div>
-<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li><li><a href="https://www.damadmbok.org/dmbok2-revisions">DMBOK2改訂概要</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li><li><a href="https://dama.org/dama-dmbok-revision/">DAMA International：DAMA-DMBOK 2.0改訂概要</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
 </article>

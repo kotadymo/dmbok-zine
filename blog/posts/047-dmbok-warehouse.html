@@ -6,10 +6,10 @@ Bloggerタイトル: 【DMBOK】DWH・OLTP・OLAP・分析用データ取得｜�
 パーマリンク: 047-dmbok-warehouse
 検索向け説明文: 現在の状態を管理するデータベースと、過去の活動を比較するためのデータ基盤は、同じ目的で設計されるとは限りません。今回はOLTP、OLAP、データウェアハウスの役割を学びます。
 ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, DWH・BI, DWH, OLTP, OLAP, 分析用データ取得
-ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+ステータス: 第2稿・独立再校閲済み／DMBOK正規本文逐項照合・Blogger実機表示待ち／Blogger未投稿
 対応学習単位: BI01
 使用データ: events.csv, residents_raw.csv, identity_resolution.csv
-アイキャッチ案: 現在の住民台帳だけでは過去を説明できないの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ案: イベント記録を分析用に整理し、OLTPとデータウェアハウスの役割を見比べる馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
 アイキャッチ予定: dmbok/images/dmbok-047.webp（未生成）
 共通CSS: blog/css/blogger-dialogue.css
 -->
@@ -33,9 +33,9 @@ Bloggerタイトル: 【DMBOK】DWH・OLTP・OLAP・分析用データ取得｜�
 <p>分析の観点を次元（Dimension）として整理し、日付や地域などの条件を変えて集計する方法があります。期間の合計から日別の内訳を見るドリルダウンや、詳細から上位の集計へ移るロールアップなどが代表的な操作です。どの階層を使うかは業務上の定義によって決まります。</p>
 <p>OLAPでは複数の行をまとめて読む処理が多くなる場合があります。そのため個別行の更新を重視する構造とは異なる保存や索引、事前集計などが適する場合があります。ただし実際の性能はデータ量や処理環境に依存し、分析という用途だけで特定の技術の採用が決まるわけではありません。</p>
 <p>OLTPとOLAPは目的を区別するための概念です。同じ基盤で両方の処理を提供できる構成もあります。重要なのは、日常業務の応答性や整合性と、分析の性能や履歴の要件を両立できるかを確認することです。</p>
-<h2>データウェアハウス（Data Warehouse：DWH）</h2><p>DWHは、意思決定や分析のために複数の情報源からデータを取得し、必要な構造と意味を整えて利用できるようにするデータ基盤です。古典的な説明では、主題指向、統合、時系列、非揮発性といった特性が挙げられます。</p>
+<h2>データウェアハウス（Data Warehouse：DWH）</h2><p>DWHは、意思決定や分析のために複数の情報源からデータを取得し、必要な構造と意味を整えて利用できるようにするデータ基盤です。古典的な説明では、主題指向（subject-oriented）、統合（integrated）、時変性（time-variant）、非揮発性（non-volatile）といった特性が挙げられます。</p>
 <p>主題指向とは、個別の業務アプリケーションだけでなく、顧客や製品、サービスなど分析対象となる主題に沿って情報を整理することです。統合とは、異なる情報源の識別子、意味、単位などを必要に応じてそろえることです。</p>
-<p>時系列の特性は、過去の状態や発生した事象を時点と関連付けて分析できることに関係します。非揮発性は、日常の取引処理のように分析対象のデータを無秩序に上書きするのではなく、安定した分析や履歴の管理を重視する考え方です。訂正や承認された再処理が一切できないという意味ではありません。</p>
+<p>時変性は、データを時点や期間と関連付け、異なる時点の状態や発生した事象を分析できることに関係します。非揮発性は、日常の取引処理のように分析対象のデータを無秩序に上書きするのではなく、安定した分析や履歴の管理を重視する考え方です。訂正や承認された再処理が一切できないという意味ではありません。</p>
 <p>DWHにデータを取得する際には、元システムとの関係、変換の条件、品質の確認、取得時点を管理します。第035話で学んだETLやELTはそのための手段になります。第046話の人物マスターも、複数のソース記録を人物という分析軸に対応付けるために利用できます。</p>
 <p>ただし確認済みの人物対応と暫定の人物対応は区別する必要があります。分析基盤にデータを格納しただけで、すべての値が正しいことや、すべての利用が許可されたことを保証できません。</p>
 <h2>分析用取得と照合</h2><p>分析のためにデータを取得するときは、どの期間、どの種類のイベント、どの情報源を対象にしたかを記録します。発生時刻と取得時刻を区別し、遅れて到着したイベントや後から訂正された値をどう扱うかを決めます。</p>
@@ -50,10 +50,10 @@ Bloggerタイトル: 【DMBOK】DWH・OLTP・OLAP・分析用データ取得｜�
 <tr><th scope="row">EV004</th><td>R002</td><td>2026-11-20</td><td>5</td></tr>
 <tr><th scope="row">EV005</th><td>R004</td><td>2026-11-21</td><td>8</td></tr></tbody></table></div><p>取得対象は5件で、数量の合計は58単位です。発生日別では11月10日が10、11月20日が40、11月21日が8です。これは全イベントの数量を足した結果であり、住民の人数ではありません。</p>
 <p>まきはイベントを分析用に取得し、必要に応じて人物マスターを関連付ける案を作ります。基準時点の台帳と、12月3日に得られた人物対応を混同しないよう、分析の再計算時に利用した対応表を記録します。実際のDWHの構築や運用システムへの負荷測定は行っていません。</p>
-<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>日常の登録や更新を処理することに重点を置くのは？</p><ol type="A"><li>OLAP</li><li>OLTP</li><li>全文検索</li><li>リーガルホールド</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：分析処理に重点を置く。</li><li>B：正解。日常の取引処理を扱う。</li><li>C：文章などの検索方法である。</li><li>D：記録の保全に関する仕組みである。</li></ul></details>
-<h3>問題2</h3><p>DWHの役割として適切なのは？</p><ol type="A"><li>すべての原本を消す</li><li>本人確認を自動的に完了する</li><li>複数の情報源を分析目的に整えて利用できるようにする</li><li>過去の事象を現在の値で必ず上書きする</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：出所の保持が必要である。</li><li>B：証拠に基づく確認は別に必要。</li><li>C：正解。統合や履歴を考慮して分析を支援する。</li><li>D：過去の分析を損なう場合がある。</li></ul></details>
-<h3>問題3</h3><p>今回の5件の数量合計は？</p><ol type="A"><li>58単位</li><li>5単位</li><li>10単位</li><li>58人</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。10＋20＋15＋5＋8。</li><li>B：イベント数である。</li><li>C：一つのイベントの数量である。</li><li>D：数量と人数は異なる。</li></ul></details><h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>日常業務の処理と分析では、重視する条件が違うんですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。取得範囲や時点を明確にして、必要な分析ができるように設計しよう。</p></div></div>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>受付画面で住民記録を一件ずつ登録・更新し、整合性と応答性を重視する処理はどれですか？</p><ol type="A"><li>OLAP</li><li>OLTP</li><li>データウェアハウス</li><li>データマート</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：多くの記録を集計し、複数の観点で分析する処理です。</li><li>B：正解。個別の取引を登録・更新する業務処理に重点を置きます。</li><li>C：複数の情報源を分析目的に整えて提供する基盤です。</li><li>D：特定の業務目的に合わせた分析用データのまとまりです。</li></ul></details>
+<h3>問題2</h3><p>複数の情報源を期間や業務領域をまたいで比較する分析基盤として、最も適切なのはどれですか？</p><ol type="A"><li>取引の登録・更新を担う運用システム</li><li>一つの部門向けに絞ったデータマート</li><li>複数情報源を統合し、分析向けに整えたデータウェアハウス</li><li>原データを柔軟に保存するデータレイク</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：運用システムは日常の取引処理を担います。</li><li>B：部門向けの提供には適しますが、組織横断の統合基盤とは限りません。</li><li>C：正解。複数情報源を分析目的に統合して提供します。</li><li>D：多様な原データを保持できますが、統合済みの分析定義を保証するものではありません。</li></ul></details>
+<h3>問題3</h3><p>今回の5件の数量合計は？</p><ol type="A"><li>58単位</li><li>5単位</li><li>10単位</li><li>58人</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。10＋20＋15＋5＋8。</li><li>B：イベント数である。</li><li>C：一つのイベントの数量である。</li><li>D：数量と人数は異なる。</li></ul></details><h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p><h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>日常業務の処理と分析では、重視する条件が違うんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>取得範囲・反映時点・変換規則がそろうと、後から集計の根拠を説明できる。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>イベントを日付や人物ごとに分析しやすくするには、どんな表にすればよいですか？</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は次元モデルとスタースキーマを学ぼう。</p></div></div></div>
-<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>続いて次元モデルとスタースキーマを学ぼう。</p></div></div></div>
+</article>

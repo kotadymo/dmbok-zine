@@ -4,12 +4,12 @@ Blogger投稿管理メモ（公開時は削除）
 Bloggerタイトル: 【DMBOK】名寄せ・決定的照合・確率的照合・エンティティ解決｜この二人は本当に同一人物？【043】
 ファイル名: 043-dmbok-matching.html
 パーマリンク: 043-dmbok-matching
-検索向け説明文: 同じ氏名と生年月日を持つ記録が二組あります。今回はようやく確認証拠が届きます。見た目が似ている記録を候補として抽出することと、同一人物として確定することの違いを学びましょう。
+検索向け説明文: 同じ氏名と生年月日の記録が二組あります。照合条件だけで人物を統合すると、誤結合と未結合が起きる可能性があります。独立した確認証拠を用いて、候補の抽出と同一人物の確定を区別します。
 ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, マスター・参照データ管理, 名寄せ, 決定的照合, 確率的照合, エンティティ解決
-ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+ステータス: 第2稿・独立再校閲済み／DMBOK正規本文逐項照合・Blogger実機表示待ち／Blogger未投稿
 対応学習単位: MR03
 使用データ: residents_raw.csv, verification_evidence.csv, identity_resolution.csv
-アイキャッチ案: 二組の一致候補に確認証拠が届くの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ案: 同じ氏名と生年月日の二組を確認証拠と照らし合わせる馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
 アイキャッチ予定: dmbok/images/dmbok-043.webp（未生成）
 共通CSS: blog/css/blogger-dialogue.css
 -->
@@ -50,7 +50,7 @@ Bloggerタイトル: 【DMBOK】名寄せ・決定的照合・確率的照合・
 <h3>問題2</h3><p>R009とR010について証拠から分かることは？</p><ol type="A"><li>同一人物</li><li>どちらもP001</li><li>別々の人物IDに対応する</li><li>生年月日が異なる</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：証拠は異なる人物IDを示す。</li><li>B：P009とP010である。</li><li>C：正解。E009とE010を確認する。</li><li>D：生年月日は一致している。</li></ul></details>
 <h3>問題3</h3><p>九つの人物IDのうち確認済みでない暫定単独は何件か？</p><ol type="A"><li>3</li><li>0</li><li>9</li><li>6</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。P002、P006、P008。</li><li>B：全員確認済みではない。</li><li>C：全人物IDの数である。</li><li>D：確認済み人物IDの数である。</li></ul></details>
 <h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>氏名と生年月日が一致しても、同じ人物とは限らないんですね。ALEXは同一、RENは別人と確認できました。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。九つの人物IDには三つの暫定単独が含まれる。原本と証拠を残して管理しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>候補抽出だけで結論を出さず、証拠と確認状態を対応表に残すことが大切だ。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>人物の対応が分かっても、未来の生年月日などはまだ直っていませんね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は属性ごとの採用ルール、サバイバーシップを学ぼう。</p></div></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>続く回では属性ごとの採用ルール、サバイバーシップを学ぼう。</p></div></div></div>
 <h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>

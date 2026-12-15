@@ -6,10 +6,10 @@ Bloggerタイトル: 【DMBOK】監査ログ・証跡・セキュリティ運用
 パーマリンク: 031-dmbok-audit
 検索向け説明文: アクセスが拒否されたという記録は、不正侵入が成功した証拠なのでしょうか。今回は監査ログを読み解き、検知、調査、対応、証跡の保全を区別します。
 ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データセキュリティ, 監査ログ, 証跡, セキュリティ運用
-ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+ステータス: 第2稿・独立再校閲済み／DMBOK正規本文逐項照合・Blogger実機表示待ち／Blogger未投稿
 対応学習単位: SE04
 使用データ: data/audit_log.csv, data/access_matrix.csv
-アイキャッチ案: 拒否ログだけで侵入を断定する同僚の馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ案: 拒否・許可・書込のログを照合し、分かる事実と未確認事項を分ける馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
 アイキャッチ予定: dmbok/images/dmbok-031.webp（未生成）
 共通CSS: blog/css/blogger-dialogue.css
 -->
@@ -45,5 +45,5 @@ Bloggerタイトル: 【DMBOK】監査ログ・証跡・セキュリティ運用
 <h3>問題3</h3><p>ALLOWの書込ログから業務上の適切さを評価するには？</p><ol type="A"><li>変更内容や処理結果、承認記録を確認する</li><li>必ず適切と判断する</li><li>必ず不正と判断する</li><li>役割名を個人名とみなす</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。追加証拠が必要である。</li><li>B：許可と業務承認は別である。</li><li>C：不正とは確定できない。</li><li>D：個別主体を識別できない。</li></ul></details><h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>ログは重要ですが、記録されていること以上を断定してはいけないんですね。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。証跡を守り、権限や承認記録、処理結果を確認しよう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>正規の権限で取得したデータなら、別の目的に使ってもよいのでしょうか？</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はプライバシーと利用目的、必要な情報の範囲を考えよう。</p></div></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>続く回ではプライバシーと利用目的、必要な情報の範囲を考えよう。</p></div></div></div>
 <h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>

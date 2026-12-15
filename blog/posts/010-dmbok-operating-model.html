@@ -6,10 +6,10 @@ Bloggerタイトル: 【DMBOK】集中型・分散型・連邦型の運営モデ
 パーマリンク: 010-dmbok-operating-model
 検索向け説明文: 全組織で同じデータを使うなら、すべての判断を中央組織に集めればよいのでしょうか。今回はデータガバナンスの運営モデルを比較し、全体の統一と現場の自律性をどう両立するかを学びます。
 ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データガバナンス, 集中型, 分散型, 連邦型の運営モデル
-ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+ステータス: 第2稿・独立再校閲済み／DMBOK正規本文逐項照合・Blogger実機表示待ち／Blogger未投稿
 対応学習単位: DG05, OR01
 使用データ: status_codes.csv, residents_raw.csv
-アイキャッチ案: 仮想都市Bの担当者からの反論の馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ案: 仮想都市Bの担当者が共通コード案に懸念を示し、全体と現場の役割を考える馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
 アイキャッチ予定: dmbok/images/dmbok-010.webp（未生成）
 共通CSS: blog/css/blogger-dialogue.css
 -->
@@ -17,15 +17,15 @@ Bloggerタイトル: 【DMBOK】集中型・分散型・連邦型の運営モデ
 <p>全組織で同じデータを使うなら、すべての判断を中央組織に集めればよいのでしょうか。今回はデータガバナンスの運営モデルを比較し、全体の統一と現場の自律性をどう両立するかを学びます。</p>
 <p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
-<h2>仮想都市Bの担当者からの反論</h2><p>まきは仮想都市Aと仮想都市Bの担当者を集め、住民の状態コードを統一する案を説明した。仮想都市AのシステムではACTIVEという値のほかにAという値も利用されている。現実世界管理区域からも住民記録が届くため、全体で集計する際に意味の共通化が必要だった。</p>
+<h2>仮想都市Bの担当者からの問い返し</h2><p>まきは仮想都市Aと仮想都市Bの担当者を集め、住民の状態コードを統一する案を説明した。仮想都市AのシステムではACTIVEという値のほかにAという値も利用されている。現実世界管理区域からも住民記録が届くため、全体で集計する際に意味の共通化が必要だった。</p>
 <p>まきは中央の管理部門がすべてのコードを決定し、各世界のシステムも同時に変更する案を考えた。しかし仮想都市Bの担当者は、地域固有の業務で使うコードまで中央で決めるのは困ると反論した。仮に将来、独自の業務状態が必要になった場合、変更のたびに中央の承認を待つことになるからだ。今回の原データにはその新しい独自コードは存在しないが、運営方法を考えるうえで重要な指摘だった。</p>
 <p>支援ナビゲーターは、組織全体で共通にする必要がある意味と、現場で管理できる実装方法を分けるよう提案した。まきは全世界で比較するための共通コードを管理しながら、各世界が承認済みの対応表に従ってローカルコードを扱う仕組みを検討することにした。</p>
 <h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>コードを統一するなら、全部中央で決めた方が簡単ではないでしょうか？</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>統一したいものが意味なのか、データの保存場所なのか、意思決定権なのかを区別しよう。それぞれ別に設計できる。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>統一したいものが意味なのか、データの保存場所なのか、意思決定権なのかを区別しよう。それぞれ別に設計できる。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>同じ意味なら、仮想都市AのAを共通のACTIVEへ対応付ける方法もありますね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。中央が共通の意味を決定し、現場が対応表に従って運用する構成なら、既存のシステムを一度に変更しなくても連携できる場合がある。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。中央が共通の意味を決定し、現場が対応表に従って運用する構成なら、既存のシステムを一度に変更しなくても連携できる場合がある。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>でも、各世界が勝手に対応表を変更したら意味がずれてしまいます。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>変更の責任、承認経路、版管理、監視が必要だね。連邦型だからといって共通の統制が不要になるわけではない。</p></div></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>変更の責任、承認経路、版管理、監視が必要だね。連邦型だからといって共通の統制が不要になるわけではない。</p></div></div></div>
 <h2>運営モデル（Operating Model）とは</h2><p>データガバナンスの運営モデルは、データに関する責任や意思決定、協議、実行、監督をどのように組織へ配置するかという考え方です。どの部門が共通標準を決め、どの部門が日常の管理を行い、部門間の問題をどのように解決するかを設計します。</p>
 <p>ここでいう集中や分散は主に組織の権限と活動の配置に着目したものです。データベースが一か所にあることと、すべての業務上の判断が中央で行われることは同じではありません。物理的なデータ配置や技術アーキテクチャについては後の回で学びます。</p>
 <p>運営モデルを選ぶ際は、事業の構造、組織規模、共通化の必要性、現場の知識、リスク、利用できる人員や技術を考慮します。名前だけで最適な方式を選ぶことはできません。実際の責任と決定の流れが組織の目的に合うかを確認します。</p>
@@ -56,7 +56,7 @@ Bloggerタイトル: 【DMBOK】集中型・分散型・連邦型の運営モデ
 <h3>問題2</h3><p>連邦型を運営する際に重要なことは？</p><ol type="A"><li>中央と各領域の決定範囲・調整経路を明確にする</li><li>すべての標準を廃止する</li><li>部門間の協議を禁止する</li><li>どの変更も現場の独断で実施する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。分担と統制を明確にする。</li><li>B：共通標準が必要な場合がある。</li><li>C：横断的な調整が重要である。</li><li>D：共通事項への影響を確認する必要がある。</li></ul></details>
 <h3>問題3</h3><p>SIM-AのAを共通利用する際の適切な処理は？</p><ol type="A"><li>すべての連携元でAは同じ意味と断定する</li><li>原本を削除する</li><li>未登録値もACTIVEにする</li><li>連携元と版に対応した変換規則を使用する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：連携元によって意味が異なり得る。</li><li>B：原本は証拠として保持する。</li><li>C：未知の値は確認が必要である。</li><li>D：正解。対応表の適用条件を確認する。</li></ul></details>
 <h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>集中型か分散型かは、データをどこに置くかだけではなく、誰が何を決めるかの違いなんですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。連邦型では共通事項と領域固有事項を分担する。境界と変更の経路を明確にしよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>今回なら、コードの共通の意味を中央で決め、各世界が承認済みの対応表を運用する案がある。変更の承認先も合わせて決めよう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>運営モデルを決めても、実際にデータ管理が改善したかはまだ分かりませんね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はガバナンスの成果を測る指標を考えよう。</p></div></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はガバナンスの成果を測る指標を考えよう。</p></div></div></div>
 <h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>

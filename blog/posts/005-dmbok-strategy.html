@@ -6,10 +6,10 @@ Bloggerタイトル: 【DMBOK】データ戦略・価値・コスト・リスク
 パーマリンク: 005-dmbok-strategy
 検索向け説明文: 仮想世界の改善予算を題材に、事業目的とデータ戦略の関係、価値の仮説、管理コストとリスクの評価を学ぶ。
 ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データ戦略, データ価値, 投資評価
-ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+ステータス: 第2稿・独立再校閲済み／DMBOK正規本文逐項照合・Blogger実機表示待ち／Blogger未投稿
 対応学習単位: DM05
 使用データ: data/residents_raw.csv（背景のみ）、独立した教材用工数仮説
-アイキャッチ案: 改善予算の審査会の馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ案: 改善効果を仮定値で試算し、予算審査会で説明する馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
 アイキャッチ予定: dmbok/images/dmbok-005.webp（未生成）
 共通CSS: blog/css/blogger-dialogue.css
 -->
@@ -24,11 +24,11 @@ Bloggerタイトル: 【DMBOK】データ戦略・価値・コスト・リスク
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>問題がたくさんあるので、全部直す予算が欲しいです。でも責任者から、どれくらい価値があるのかと聞かれてしまいました。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>データ管理の目的はデータをきれいにするだけではない。業務が正確に進む、判断が早くなる、リスクが下がるなど、組織の目的と結びつける必要がある。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>データ管理の目的はデータをきれいにするだけではない。業務が正確に進む、判断が早くなる、リスクが下がるなど、組織の目的と結びつける必要がある。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>たとえば住民記録を確認する時間が短くなれば、窓口対応が早くなるかもしれませんね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>それは価値の仮説だ。現状と改善後の見込み、費用、リスク、前提条件を整理し、実測して検証する計画を立てよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>それは価値の仮説だ。現状と改善後の見込み、費用、リスク、前提条件を整理し、実測して検証する計画を立てよう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>まだ確認作業の時間を測っていないので、見込みを実績として報告してはいけませんね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。費用削減だけでは評価できない安全性や法令上の必要性もある。数値化できる便益と、別に評価すべき価値を分けよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。費用削減だけでは評価できない安全性や法令上の必要性もある。数値化できる便益と、別に評価すべき価値を分けよう。</p></div></div>
 </div>
 <h2>事業戦略とデータ戦略（Data Strategy）</h2>
 <p>事業戦略は、組織がどのような価値を提供し、何を達成しようとするかという方向性を示します。データ戦略は、その目的に向けてデータをどのように取得し、管理し、保護し、活用するかの方向性を定めるものです。データ戦略を作る理由は、技術を導入すること自体ではなく、事業の目的達成を支援することです。</p>
@@ -66,9 +66,9 @@ Bloggerタイトル: 【DMBOK】データ戦略・価値・コスト・リスク
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>データの品質を改善することも、事業の目的につながって初めて価値を説明できるんですね。試算と実績を分け、工数だけでなく誤りやリスクも測る必要があります。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通りだ。データ戦略は方向性を示し、実行計画や評価につなげる。費用を減らすために確認や保護の条件を無視してはいけない。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>方向性を決めたら、担当・資源・測定方法を実行計画に落とし込もう。費用だけでは判断できない安全や信頼も、審査で説明する必要がある。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>改善案は作れそうです。でも、正しいデータの条件や予算を最終的に決めるのは誰なんでしょうか？</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回からはデータガバナンス編だ。まず管理の責任と意思決定の仕組みを考えよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回からはデータガバナンス編だ。まず管理の責任と意思決定の仕組みを考えよう。</p></div></div>
 </div>
 <h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
 </article>

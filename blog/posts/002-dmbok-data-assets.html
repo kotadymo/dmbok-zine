@@ -6,10 +6,10 @@ Bloggerタイトル: 【DMBOK】データ・情報・知識とデータ資産｜
 パーマリンク: 002-dmbok-data-assets
 検索向け説明文: 住民台帳の数字を例に、データと情報の違い、文脈、データ資産の再利用性と管理の必要性を学ぶ。
 ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データ資産, データと情報
-ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+ステータス: 第2稿・独立再校閲済み／DMBOK正規本文逐項照合・Blogger実機表示待ち／Blogger未投稿
 対応学習単位: DM02
 使用データ: data/residents_raw.csv, data/worlds.csv
-アイキャッチ案: 数字だけが届いた管理室の馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ案: 「10」とだけ記された報告を受け、集計条件を確かめる馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
 アイキャッチ予定: dmbok/images/dmbok-002.webp（未生成）
 共通CSS: blog/css/blogger-dialogue.css
 -->
@@ -24,11 +24,11 @@ Bloggerタイトル: 【DMBOK】データ・情報・知識とデータ資産｜
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>10とだけ報告されても困りますね。データの数が正しいなら、情報も正しいと思っていました。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>数値そのものが正しくても、何を表しているかが不明なら判断には使いにくい。単位、対象、時点、集計方法という文脈が必要だ。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>数値そのものが正しくても、何を表しているかが不明なら判断には使いにくい。単位、対象、時点、集計方法という文脈が必要だ。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>台帳の行数なら、10件と分かります。でも世界ごとの担当者に連絡するには全体件数だけでは足りません。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>利用する目的によって、必要な情報は変わる。同じ原データから別の情報を作れるが、その集計が適切か確認する必要があるよ。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>利用する目的によって、必要な情報は変わる。同じ原データから別の情報を作れるが、その集計が適切か確認する必要があるよ。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>世界IDの件数を数えてみます。登録されていないIDも、勝手に別の世界へ割り当てないようにします。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よいね。原本と加工結果を区別し、判断できない行は未確認として残そう。データを再利用するには、意味と来歴を管理することが大切だ。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よいね。原本と加工結果を区別し、判断できない行は未確認として残そう。データを再利用するには、意味と来歴を管理することが大切だ。</p></div></div>
 </div>
 <h2>データ・情報・知識の違い</h2>
 <p>データ（Data）は、物事の状態や出来事を表す記録です。文字、数値、日時、画像、音声など、形式は一つではありません。たとえば住民台帳のR001という識別子、ALEXという氏名、MATRIX-01という世界IDはいずれもデータです。数値や文字列に限定する必要はありません。記録を作成した時点で何を表すよう設計されたかも重要です。</p>
@@ -60,9 +60,9 @@ Bloggerタイトル: 【DMBOK】データ・情報・知識とデータ資産｜
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>10という値に意味を与えるには、何の記録か、いつの数字か、どう集計したかが必要なんですね。データは再利用できても管理が必要だと分かりました。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。利用目的と文脈を管理すると、同じ原データから別の業務に役立つ情報を作れる。未確認の値も、根拠なしに変えないことが大切だ。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>用途と文脈を書き添えれば、同じ原データから別の情報を作っても、受け取る人が意味を確かめられる。集計条件も一緒に残そう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>でもデータの意味を決める人と、品質を調べる人と、システムを作る人は別々ですよね。誰が何を担当するのでしょう？</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はDMBOKの知識領域を使い、複数の専門活動がどうつながるかを考えよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>続いてDMBOKの知識領域を使い、複数の専門活動がどうつながるかを考えよう。</p></div></div>
 </div>
 <h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
 </article>

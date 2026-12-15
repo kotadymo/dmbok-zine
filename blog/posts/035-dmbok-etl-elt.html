@@ -6,10 +6,10 @@ Bloggerタイトル: 【DMBOK】ETL・ELT・変換・隔離・件数照合｜デ
 パーマリンク: 035-dmbok-etl-elt
 検索向け説明文: データを取り込む処理では、異なる形式を変換し、利用条件を満たさない記録を適切に扱う必要があります。今回はETLとELTの違い、例外の隔離、入力と出力の照合を学びます。
 ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データ統合, ETL, ELT, 変換, 隔離, 件数照合
-ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+ステータス: 第2稿・独立再校閲済み／DMBOK正規本文逐項照合・Blogger実機表示待ち／Blogger未投稿
 対応学習単位: II02
 使用データ: data/residents_raw.csv, data/worlds.csv, data/status_codes.csv
-アイキャッチ案: 取り込みの途中で参照先のない世界が見つかるの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ案: 取り込みの途中で参照先のない世界IDを見つけ、例外として隔離する馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
 アイキャッチ予定: dmbok/images/dmbok-035.webp（未生成）
 共通CSS: blog/css/blogger-dialogue.css
 -->
@@ -50,7 +50,7 @@ Bloggerタイトル: 【DMBOK】ETL・ELT・変換・隔離・件数照合｜デ
 <h3>問題2</h3><p>参照検査に合格した9件のACTIVE件数は？</p><ol type="A"><li>8</li><li>9</li><li>10</li><li>1</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。ACTIVEのR007は隔離される。</li><li>B：全10件の変換後件数。</li><li>C：入力の全件数である。</li><li>D：INACTIVEの件数である。</li></ul></details>
 <h3>問題3</h3><p>隔離を行う際に適切なのは？</p><ol type="A"><li>例外を無断で削除する</li><li>例外の元の値・理由・識別子を保持し件数を照合する</li><li>合格率100%を原本の品質改善とする</li><li>正しい世界IDを推測する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：証拠を失う。</li><li>B：正解。追跡と調査につなげる。</li><li>C：分母が違う。</li><li>D：確認証拠が必要である。</li></ul></details>
 <h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>ETLとELTは変換とロードの順序が違い、どちらでも原本保全と例外管理が大切なんですね。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。入力、合格、隔離の件数と意味を明確にして結果を照合しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>10件を合格と隔離に分けても、原本は残っている。入力と処理結果を照合し、例外を調査につなげよう。</p></div></div>
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>定期的なファイル連携ではなく、変更が起きるたびに同期したい場合はどうすればいいですか？</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はAPI、CDC、ストリーミングと再送への対策を学ぼう。</p></div></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>続いてAPI、CDC、ストリーミングと再送への対策を学ぼう。</p></div></div></div>
 <h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>
