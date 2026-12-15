@@ -1,0 +1,49 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 032
+Bloggerタイトル: 【DMBOK】プライバシー・目的限定・最小化・保持｜人間のデータを勝手に使っていいの？【032】
+ファイル名: 032-dmbok-privacy.html
+パーマリンク: 032-dmbok-privacy
+検索向け説明文: 業務上取得した個人のデータは、別の目的にも自由に使えるのでしょうか。今回はプライバシーと目的限定、最小化、保持の考え方を整理します。特定の法令の適用判断ではなく、データ管理の基本原則を学びます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データ倫理, プライバシー, 目的限定, 最小化, 保持
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: ET01, SE05
+使用データ: data/residents_raw.csv（項目のみ）
+アイキャッチ案: 取得済みの住民情報を別目的へ転用する依頼の馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-032.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article"><p>業務上取得した個人のデータは、別の目的にも自由に使えるのでしょうか。今回はプライバシーと目的限定、最小化、保持の考え方を整理します。特定の法令の適用判断ではなく、データ管理の基本原則を学びます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>取得済みの住民情報を別目的へ転用する依頼</h2><p>まきのもとに、新しい分析企画の相談が届いた。住民サービスのために集めた情報を使い、年齢層ごとに別の案内を配信したいという。企画担当者は、既に生年月日が保存されているため、新たな情報を集める必要はないと説明した。</p>
+<p>まきは、取得した情報を別の目的に利用してよいかどうか疑問に思った。年齢層を把握するだけなら詳細な生年月日が必要とは限らない。また、個別の案内を送ることと、全体の傾向を集計することでは必要な情報もリスクも異なっている。</p>
+<p>支援ナビゲーターは、元の取得目的と新しい利用目的、利用の必要性、本人への影響、適用される要件を確認するよう助言した。まきは新しい利用を確定せず、目的と必要項目を整理して責任者に判断を求めることにした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>既に住民情報があるので、別の企画にも使えると思っていました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>取得済みであることと、新しい目的で利用してよいことは違う。利用目的と根拠を確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>年齢層の統計なら生年月日を渡さずに済みそうです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>必要な範囲に限定することが重要だ。ただし集計でも少人数の場合は個人を推定される可能性がある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>本人の同意があれば何に使ってもいいのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>同意の対象や条件、適用される制度、ほかの義務を確認する必要がある。同意だけで全ての利用が正当化されるわけではない。</p></div></div></div>
+<h2>プライバシーとデータセキュリティ</h2><p>プライバシー（Privacy）は、個人に関する情報がどのように取得され、利用され、共有されるかなど、人に関わる利益や権利を考える概念です。データセキュリティは情報を不正なアクセスや変更、利用不能などから保護することを重視します。両者は関係しますが、同じものではありません。</p>
+<p>例えば権限のある職員が安全なシステムを用いて情報を取得した場合でも、本人に説明された目的とは異なる方法で利用すれば、プライバシー上の問題が生じる可能性があります。反対に適切な目的を持つ処理であっても、情報の保護が不十分なら問題が起こり得ます。</p>
+<p>個人を識別する情報には、氏名や識別番号のような直接的な情報のほか、複数の属性を組み合わせることで個人を識別できる情報も含まれ得ます。具体的な法的定義は国や地域、適用される制度によって異なります。本教材の住民記録は架空ですが、実務では個人を識別できる可能性を考慮して分類と保護を設計します。</p>
+<p>プライバシーに関する管理は、データを提供する直前だけに行うものではありません。取得前の目的の確認から、保管、利用、共有、廃棄まで、ライフサイクル全体にわたって必要な条件を検討します。</p>
+<h2>目的限定とデータ最小化</h2><p>目的限定（Purpose Limitation）は、個人に関する情報を明確な目的に沿って取り扱い、別の目的への利用について必要な条件を確認する考え方です。最初に目的を明確にすると、必要な情報、利用者、保管期間、提供先などの判断がしやすくなります。</p>
+<p>データ最小化（Data Minimization）は、目的の達成に必要な範囲へ情報の取得や利用を限定する考え方です。例えば年齢区分だけで統計を作成できる場合、分析担当者に詳細な生年月日を提供する必要はないかもしれません。対象者の全属性をまとめて渡すのではなく、必要な項目と粒度を確認します。</p>
+<p>必要性の判断は用途によって変わります。正確な年齢確認を行う業務と、年代別の傾向を把握する分析では必要な精度が異なります。必要な情報を限定しすぎて業務が成立しない場合には、要件を見直して適切な範囲を決める必要があります。</p>
+<p>新しい利用目的が生じた場合は、従来の取得・利用条件との関係、適用される法令や契約、本人に対する説明、情報の提供先、想定される影響などを確認します。技術的に処理できることを理由に、必要な判断を省略してはいけません。</p>
+<h2>保持期間・透明性・利用の根拠</h2><p>個人に関する情報は、利用目的や適用される保持要件を踏まえて管理します。目的に必要なくなった情報を無条件に保存し続けると、漏えい時の影響や管理費用が増える可能性があります。一方、調査のための保留や法的な保存要件がある場合には、それらに従う必要があります。</p>
+<p>透明性（Transparency）は、情報の取扱いについて、必要な説明を利用者や本人などに分かる形で提供するという考え方です。何のためにどの情報を利用するのか、どのような相手に提供するのか、どのように問い合わせや訂正などを扱うかを検討します。具体的な説明義務や本人の権利は制度によって異なります。</p>
+<p>同意（Consent）は利用の根拠となり得るものの一つです。ただし同意だけが常に唯一の根拠であるとは限らず、取得した同意の範囲が無制限であるとも限りません。適用される制度や利用目的によって、必要な条件と手続を確認することが重要です。</p>
+<p>法令への適合と倫理的な妥当性も区別します。法的に認められる利用でも、人に与える影響や期待とのずれについて検討が必要な場合があります。反対に善意の目的であることだけで法的な義務が免除されるわけではありません。判断に迷う場合は、適切な法務やプライバシーの担当者と協議します。</p>
+<h2>実務例：取得済みの住民情報を別目的へ転用する依頼</h2><p>生年月日を利用する三つの用途について、必要な情報を比較します。共通データでは欠損と未来日があり、正しい生年月日はまだ確定していません。以下は利用を承認するものではなく、必要性の評価案です。</p><div style="overflow-x:auto;"><table><caption>目的と必要項目の対応案</caption><thead><tr><th scope="col">用途</th><th scope="col">必要な情報の候補</th><th scope="col">注意点</th></tr></thead><tbody><tr><th scope="row">年齢条件の確認</th><td>確認済み生年月日または条件判定結果</td><td>業務要件・権限・正確性を確認</td></tr><tr><th scope="row">年代別の統計</th><td>年齢区分と集計に必要な項目</td><td>少人数集計の再識別リスク</td></tr><tr><th scope="row">新しい個別案内</th><td>対象条件と必要最小限の連絡情報</td><td>転用の適切さ・利用根拠を確認</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>利用前の確認票</caption><thead><tr><th scope="col">確認事項</th><th scope="col">判断案</th></tr></thead><tbody><tr><th scope="row">目的</th><td>元の取得目的と新しい目的を区別</td></tr><tr><th scope="row">必要性</th><td>詳細な日付を提供する必要があるか確認</td></tr><tr><th scope="row">利用根拠</th><td>適用される制度と承認経路を確認</td></tr><tr><th scope="row">保持</th><td>必要期間と廃棄・保留条件を確認</td></tr><tr><th scope="row">提供</th><td>アクセス権限と再識別リスクを評価</td></tr></tbody></table></div><p>年齢層の統計であれば、年齢区分や集計値だけで目的を達成できる可能性があります。しかし区分を作る前に生年月日の品質を確認し、不明な値を推測で埋めないようにします。さらに集計結果を公開してよいかは別に評価します。</p>
+<p>個別案内への転用については、必要な条件が確認されていないため、この段階で提供を決定しません。今回の教材では特定の国の法律や条文に基づく適法性を判定せず、一般的な管理原則を整理しています。実務での判断には最新の適用法令や組織の方針の確認が必要です。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>目的限定の考え方として適切なのは？</p><ol type="A"><li>保存済み情報は自由に転用できる</li><li>新しい利用目的について必要な条件を確認する</li><li>目的は取得後に必ず削除する</li><li>取得目的を説明する必要はない</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：取得と転用は別の判断である。</li><li>B：正解。利用目的と根拠を確認する。</li><li>C：目的の記録は管理に重要である。</li><li>D：透明性の観点が必要である。</li></ul></details>
+<h3>問題2</h3><p>年代別集計だけに必要な情報を提供する考え方は？</p><ol type="A"><li>データ最小化</li><li>更新喪失</li><li>非正規化</li><li>復旧時間目標</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。目的に必要な範囲に限定する。</li><li>B：並行更新の問題である。</li><li>C：データ構造の設計方法である。</li><li>D：サービス復旧の目標である。</li></ul></details>
+<h3>問題3</h3><p>同意と倫理に関する説明として適切なのは？</p><ol type="A"><li>同意があればどんな利用も許される</li><li>善意なら法令確認は不要</li><li>合法であれば影響評価は不要</li><li>同意の範囲や適用要件、人への影響を確認する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：同意には範囲や条件がある。</li><li>B：善意は法的義務を免除しない。</li><li>C：倫理上の検討も必要になり得る。</li><li>D：正解。複数の観点から判断する。</li></ul></details><h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>取得済みのデータでも利用目的や必要性を確認しなければならないんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。プライバシーとセキュリティを両方考え、適用される条件を確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>適法で正確なデータでも、使い方によって不公平な結果が出ることはありませんか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はデータ倫理と公平性、偏りを考えよう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>

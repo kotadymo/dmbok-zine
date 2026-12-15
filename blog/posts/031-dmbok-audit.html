@@ -1,0 +1,49 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 031
+Bloggerタイトル: 【DMBOK】監査ログ・証跡・セキュリティ運用｜誰がデータを盗み見たの？【031】
+ファイル名: 031-dmbok-audit.html
+パーマリンク: 031-dmbok-audit
+検索向け説明文: アクセスが拒否されたという記録は、不正侵入が成功した証拠なのでしょうか。今回は監査ログを読み解き、検知、調査、対応、証跡の保全を区別します。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データセキュリティ, 監査ログ, 証跡, セキュリティ運用
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: SE04
+使用データ: data/audit_log.csv, data/access_matrix.csv
+アイキャッチ案: 拒否ログだけで侵入を断定する同僚の馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-031.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article"><p>アクセスが拒否されたという記録は、不正侵入が成功した証拠なのでしょうか。今回は監査ログを読み解き、検知、調査、対応、証跡の保全を区別します。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>拒否ログだけで侵入を断定する同僚</h2><p>管理室に警告が表示された。分析担当者による住民原データへの読取要求が拒否されたという記録だった。同僚は、誰かが住民の秘密を盗み見たに違いないと言い、担当者のアカウントを直ちに削除しようとした。</p>
+<p>まきはログを時系列に並べた。次の記録では同じ役割の主体によるマスキング済みデータへの読取が許可され、さらに運用担当者による原データへの書込が許可されていた。ただし役割名しか記録されておらず、最初の二つが同一人物による操作であるかさえ分からなかった。</p>
+<p>支援ナビゲーターは、ログが示す操作判定と、実際の被害や本人の意図を分けて考えるよう助言した。まきは元のログを変更せず、関係する記録と運用手順を確認するための調査票を作成した。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>DENYが記録されています。不正な閲覧が成功したのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>この記録は要求が拒否されたことを示す。成功した閲覧や情報漏えいの証明ではない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>次のALLOWは同じ分析担当者が別の方法で閲覧した証拠ですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>役割が同じでも個々の主体は特定できない。資源もresident_maskedと異なる。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>では書込のALLOWも、実際に変更された値は分からないんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。証拠を保全し、必要な追加情報と業務承認を確認しよう。</p></div></div></div>
+<h2>監査（Audit）とログ（Log）</h2><p>監査は、活動や管理の仕組みが定められた基準や方針に適合しているかを証拠に基づいて評価する活動です。監査ログはその証拠の一つとして利用できる、操作や事象の記録です。ログが存在することだけで監査が完了したとは言えません。</p>
+<p>例えば住民情報へのアクセスについて、誰が、いつ、何に対して、どのような操作を要求し、どのような判定や結果になったかを記録することが考えられます。変更内容の調査が必要な場合は、変更対象、処理の識別子、変更前後の値などが必要になることもあります。ただし記録すべき情報の範囲は目的とリスクに応じて設計します。</p>
+<p>アクセス制御のログは許可・拒否の判定を示す場合があります。一方、アプリケーションログは業務処理の進行や結果、DBMSのログはトランザクションなどに関する情報を記録する場合があります。異なるログを関連付けるには時刻や要求IDなどの対応関係を確認する必要があります。</p>
+<p>ログの記録範囲には限界があります。記録されていない操作が存在しないとは断定できず、ログに記載された役割名だけでは実際の利用者を識別できない場合もあります。監査の目的に必要な記録が得られるか、事前に設計して検証します。</p>
+<h2>証跡の保全と追跡可能性</h2><p>追跡可能性（Traceability）は、事象や処理について、関連する情報をたどり、その経緯を確認できるようにする性質です。監査に利用する記録は、必要な期間保持し、無断の変更や削除から保護する必要があります。</p>
+<p>ログを保管するときはアクセス権限を限定し、収集元、収集時刻、保管先などを管理します。調査用のコピーを作る場合は原本との関係を明確にします。必要に応じてハッシュ値などでコピーの整合性を確認する方法も考えられます。ただしハッシュ値が一致しても、元のログが記録した内容の真実性まで保証するものではありません。</p>
+<p>時刻の整合性も重要です。複数のシステムの時計がずれている場合、単純に表示時刻だけで操作順序を確定すると誤った判断になる可能性があります。時刻の基準、同期状況、記録方式を確認し、異なるシステム間の関連を調べます。</p>
+<p>また、監査ログ自体が機密情報を含むことがあります。調査に必要だからといってパスワードや個人の詳細情報を無制限に記録してよいわけではありません。目的に必要な情報に限定し、閲覧、保持、廃棄の条件も設定します。</p>
+<h2>検知とインシデント対応</h2><p>セキュリティ監視では、異常なアクセス、権限変更、通常と異なる操作などを検知する仕組みを設計します。警告は調査のきっかけであり、必ずしも事故が確定したことを意味しません。正当な業務要求でも拒否されることがあり、反対に許可された操作でも業務上の不適切な利用が起こる可能性があります。</p>
+<p>対応時には、発見した事象、影響範囲、関係する資産、確認済みの事実と未確認事項を整理します。必要に応じて権限の制限などによる影響の封じ込めを検討し、定められた責任者へ報告します。具体的な対応は業務継続への影響と組織の手順に従って判断します。</p>
+<p>原因の調査、必要な修復、復旧確認を行った後は、記録の不足や制御の弱点、運用手順などを見直します。検知、調査、封じ込め、復旧、改善は実務上相互に関連し、状況に応じて並行することもあります。単純な順番だけを暗記するのではなく、それぞれの目的を理解することが大切です。</p>
+<p>監査担当者には必要な証拠へのアクセスを認める一方、調査対象のデータや記録を無断で変更できないようにする設計が考えられます。職務分離と証跡の保護を組み合わせて、調査結果を説明できる状態を維持します。</p>
+<h2>実務例：拒否ログだけで侵入を断定する同僚</h2><p>共通監査ログの3件を時刻順に確認します。時刻はUTCです。ログに個別アカウントIDや変更内容は含まれていません。</p><div style="overflow-x:auto;"><table><caption>監査ログの時系列（2026年12月1日 UTC）</caption><thead><tr><th scope="col">時刻・ID</th><th scope="col">役割／資源</th><th scope="col">操作・判定</th></tr></thead><tbody><tr><th scope="row">10:00 L001</th><td>ANALYST / resident_raw</td><td>READ / DENY</td></tr><tr><th scope="row">10:01 L002</th><td>ANALYST / resident_masked</td><td>READ / ALLOW</td></tr><tr><th scope="row">10:02 L003</th><td>OPERATOR / resident_raw</td><td>WRITE / ALLOW</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>追加調査の整理</caption><thead><tr><th scope="col">記録</th><th scope="col">確認事項</th></tr></thead><tbody><tr><th scope="row">L001</th><td>要求主体・拒否理由・関連する要求</td></tr><tr><th scope="row">L002</th><td>提供内容・利用目的・個別主体</td></tr><tr><th scope="row">L003</th><td>処理結果・変更内容・業務承認・原本保全方針</td></tr></tbody></table></div><p>3件ともアクセス権限表の判定と整合しています。しかしこの照合は、実際にデータが返されたこと、書込が完了したこと、業務上の承認があったことを確認したものではありません。L001とL002が同じ人物による操作だったという推測も保留します。</p>
+<p>まきは元のログを保存し、必要な追加情報を取得できる担当者に調査を依頼する案を作ります。監査担当者の役割AUDITORにはaudit_logの読取権限があり、書込と承認の権限はありません。今回は教材CSVの読み取りと照合に限定し、実際の事故調査やアカウント停止は行っていません。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>DENYというアクセスログの意味として最も適切なのは？</p><ol type="A"><li>不正侵入が成功した</li><li>要求が拒否されたと記録されている</li><li>個人情報が漏えいした</li><li>利用者の悪意が確定した</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：成功の証拠ではない。</li><li>B：正解。判定結果を示す。</li><li>C：別の証拠が必要。</li><li>D：意図はログだけでは分からない。</li></ul></details>
+<h3>問題2</h3><p>監査ログの保全として適切なのは？</p><ol type="A"><li>調査の都合で原本を書き換える</li><li>誰でも削除できるようにする</li><li>時刻を推測で修正する</li><li>原本を保護し調査用コピーとの関係を記録する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：証跡が失われる。</li><li>B：改変リスクが増える。</li><li>C：元の記録を保持すべきである。</li><li>D：正解。追跡可能性を維持する。</li></ul></details>
+<h3>問題3</h3><p>ALLOWの書込ログから業務上の適切さを評価するには？</p><ol type="A"><li>変更内容や処理結果、承認記録を確認する</li><li>必ず適切と判断する</li><li>必ず不正と判断する</li><li>役割名を個人名とみなす</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。追加証拠が必要である。</li><li>B：許可と業務承認は別である。</li><li>C：不正とは確定できない。</li><li>D：個別主体を識別できない。</li></ul></details><h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>ログは重要ですが、記録されていること以上を断定してはいけないんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。証跡を守り、権限や承認記録、処理結果を確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>正規の権限で取得したデータなら、別の目的に使ってもよいのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はプライバシーと利用目的、必要な情報の範囲を考えよう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>

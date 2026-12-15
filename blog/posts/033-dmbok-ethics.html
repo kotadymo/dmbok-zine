@@ -1,0 +1,50 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 033
+Bloggerタイトル: 【DMBOK】データ倫理・公平性・バイアス・説明責任｜正しいデータでも使ってはいけない？【033】
+ファイル名: 033-dmbok-ethics.html
+パーマリンク: 033-dmbok-ethics
+検索向け説明文: データの値が正確で、処理も設計どおりに動いていても、その結果が妥当とは限りません。今回はデータ倫理、公平性、偏り、説明責任を学び、利用を見直すべき状況を考えます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データ倫理, データ倫理, 公平性, バイアス, 説明責任
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: ET02
+使用データ: 独立した架空評価ルール演習（共通データの人物評価には使用しない）
+アイキャッチ案: 世界Bの住民だけが低評価になる分析案の馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-033.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article"><p>データの値が正確で、処理も設計どおりに動いていても、その結果が妥当とは限りません。今回はデータ倫理、公平性、偏り、説明責任を学び、利用を見直すべき状況を考えます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>世界Bの住民だけが低評価になる分析案</h2><p>仮想都市のサービス改善会議で、住民への支援の優先順位を自動的に決める案が示された。担当者は過去の利用状況を参考に、世界Bに属する住民の評価点を一律に下げる規則を作ろうとしていた。</p>
+<p>まきは世界Bの記録の内容が正しいとしても、所属世界だけで支援の優先順位を下げる理由が説明されていないことに気付いた。世界によってサービスの利用機会や記録の方法が異なる可能性もあった。過去の利用数が少ないことは、支援の必要性が低いことを必ずしも意味しない。</p>
+<p>支援ナビゲーターは、評価の目的と使う属性の関係、データが集められた過程、結果が人に与える影響を確認するよう提案した。まきは評価の自動適用を保留する案を作り、別の判断方法と人による確認を検討した。これは独立した架空の演習であり、共通ケースの住民を実際に評価するものではない。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>世界IDが正しいなら、それを使った評価も正しいのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>入力値の正しさと、評価に使う規則の妥当性は別だ。所属世界を使う必要性を説明できるか確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>過去の利用数が少ない世界では支援が必要ないと思うかもしれません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>利用の機会が少なかった可能性もある。記録された結果だけで必要性を判断できるとは限らない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>自動評価を使う前に、影響を受ける人や判断の理由を確認する必要がありますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。説明、異議への対応、監督、必要なら利用の中止も設計しよう。</p></div></div></div>
+<h2>データ倫理（Data Ethics）</h2><p>データ倫理は、データの取得、管理、分析、利用などが人や社会に与える影響について、何が望ましい行動であるかを考える領域です。法令への適合、プライバシー、透明性、公平性、説明責任などの観点が関係します。法令を守ることは重要ですが、法的に認められることだけであらゆる倫理上の問題が解消するわけではありません。</p>
+<p>データマネジメントでは、データの品質を維持するだけでなく、どのような目的のためにどのような判断へ利用するかを確認する必要があります。誤ったデータを使えば問題が発生する可能性がありますが、正確なデータを不適切な目的や規則で使う場合にも問題が起こります。</p>
+<p>倫理上の判断では、利用によって利益を受ける人と不利益を受ける人、情報の取得方法、本人への説明、利用の必要性、代替方法などを検討します。関係者によって価値観や利害が異なる場合には、意思決定の根拠を共有し、適切な責任者の判断を求めることが大切です。</p>
+<p>データ倫理はAIだけの問題ではありません。単純な集計、手作業で作成する表、検索条件、固定された業務ルールなどでも、不適切な扱いや偏った判断が生じる可能性があります。処理方法の複雑さによらず、利用目的と影響を確認します。</p>
+<h2>公平性（Fairness）とバイアス（Bias）</h2><p>公平性は、データや判断の利用によって不当な不利益が生じないようにする観点です。公平な扱いの具体的な条件は目的や状況によって異なります。全員を同じ条件で扱うことが適切な場合もあれば、異なる必要性や利用機会を考慮する必要がある場合もあります。</p>
+<p>バイアスとは、データの収集、選択、測定、解釈、評価規則などに生じる系統的な偏りを指すことがあります。例えば特定の集団の記録が少ない場合、その集団について十分な情報が得られない可能性があります。過去の判断に偏りがあれば、その記録を利用した新しい判断にも影響する場合があります。</p>
+<p>選択バイアスは、対象の選び方によって分析対象が本来知りたい集団を適切に表さなくなる問題です。測定の偏りは、同じ現象でも集団やシステムによって記録方法が異なる場合などに生じ得ます。評価規則そのものが、目的に関係のない属性によって結果を変えることもあります。</p>
+<p>例えば世界Bの住民だけ点数を下げる規則では、世界IDと支援の必要性の関係を検討しなければなりません。世界IDが別の属性や過去の利用機会の違いを間接的に反映する可能性もあります。ただしこの架空の例から実際の集団の特性について結論を出すことはできません。</p>
+<p>結果の差が観測されたことだけで偏りの原因や不公平性が確定するわけでもありません。目的、母集団、測定条件、評価基準を確認し、関係者への影響を調査します。公平性の指標も複数あり、何を重視するかは用途に応じて判断します。</p>
+<h2>説明責任・透明性・人による監督</h2><p>説明責任（Accountability）は、データ利用の判断や管理について、責任を持つ主体がその理由や結果を説明できるようにする考え方です。評価ルールの目的、使用する情報、判断基準、適用範囲、確認したリスク、承認記録などを管理することが役立ちます。</p>
+<p>透明性（Transparency）は、判断の仕組みやデータ利用について、関係者が理解できる形で必要な説明を行うことに関係します。機密情報をすべて公開することとは異なり、本人や監督者が判断の理由を適切に確認できるように設計します。</p>
+<p>人による監督は、自動処理の結果を無条件に採用せず、必要な場面で担当者が確認し、訂正や再評価を行えるようにする仕組みです。確認担当者には判断に必要な情報と権限を提供します。単に人が承認ボタンを押すだけでは、十分な監督になるとは限りません。</p>
+<p>利用を始めた後も、結果の変化、苦情、データの偏り、目的との整合性などを確認します。重大な懸念が判明した場合には、影響を抑えるために利用を一時停止し、再評価する判断も必要になります。ガバナンスで定めた決定権と責任に従って対応します。</p>
+<h2>実務例：世界Bの住民だけが低評価になる分析案</h2><p>架空の二つの評価ルールを比較します。基礎点が同じ80点で、所属世界だけが異なる二つの仮想入力を用います。世界Bに対する減点20点は説明用に仮定した値であり、実際の住民記録や支援の必要性を表しません。</p><div style="overflow-x:auto;"><table><caption>架空の評価ルール比較</caption><thead><tr><th scope="col">入力</th><th scope="col">ルールA：世界Bを一律減点</th><th scope="col">ルールB：所属世界で減点しない</th></tr></thead><tbody><tr><th scope="row">世界A・基礎点80</th><td>80</td><td>80</td></tr><tr><th scope="row">世界B・基礎点80</th><td>60</td><td>80</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>倫理判断の確認表</caption><thead><tr><th scope="col">観点</th><th scope="col">確認する事項</th></tr></thead><tbody><tr><th scope="row">目的</th><td>支援の必要性を評価できるか</td></tr><tr><th scope="row">属性</th><td>世界IDを使う必要性と根拠</td></tr><tr><th scope="row">公平性</th><td>利用機会や記録方法の違い</td></tr><tr><th scope="row">説明責任</th><td>判断者・規則・根拠・承認</td></tr><tr><th scope="row">監督</th><td>再評価や異議への対応、停止条件</td></tr></tbody></table></div><p>ルールAでは所属世界だけで20点の差が発生します。この演習では減点の妥当性を示す根拠がないため、自動適用を保留する案が適切です。ルールBではその差がなくなりますが、基礎点自体に偏りがないことは確認されていません。世界IDを除外しただけで公平性が保証されるとは限りません。</p>
+<p>まきは支援の目的と評価基準を業務担当者に確認し、記録の収集条件や利用機会の違いを調査する案を提出します。今回は二つの架空入力に対する算術的な比較であり、統計的な公平性評価や実在する個人のスコアリングを行ったものではありません。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>正確なデータを使っていても倫理上の問題が起こる理由は？</p><ol type="A"><li>正確性が高いと必ず漏えいするため</li><li>評価の目的や規則が不適切な場合があるため</li><li>正確な値は保存できないため</li><li>すべての分析が禁止されているため</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：必然的な関係ではない。</li><li>B：正解。品質と利用の妥当性は異なる。</li><li>C：保存とは無関係である。</li><li>D：適切な分析は可能である。</li></ul></details>
+<h3>問題2</h3><p>特定集団の利用記録が少ない場合、適切な判断は？</p><ol type="A"><li>支援の必要性が低いと断定する</li><li>記録の少ない集団を除外する</li><li>収集条件や利用機会の違いを調査する</li><li>自動的に全記録を同じ値にする</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：記録数だけでは判断できない。</li><li>B：偏りを悪化させる可能性がある。</li><li>C：正解。データ生成の背景を確認する。</li><li>D：事実を失う可能性がある。</li></ul></details>
+<h3>問題3</h3><p>倫理上の懸念がある評価規則への対応は？</p><ol type="A"><li>説明と影響評価を行い必要に応じて利用を保留する</li><li>承認経路を省略する</li><li>結果だけを隠す</li><li>属性を一つ除けば公平と断定する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。監督と再評価を行う。</li><li>B：説明責任を損なう。</li><li>C：問題の解決にならない。</li><li>D：他の偏りが残る可能性がある。</li></ul></details><h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>データが正しくても使い方が不適切なら、人に不利益を与える可能性があるんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。目的と影響、偏り、説明責任を確認し、必要なときは利用を見直そう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>各世界でデータの意味や記録方法が違うことも、判断に影響しそうです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回からはデータ統合編だ。異なるシステムのデータを意味を保ちながらつなぐ方法を学ぼう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>
