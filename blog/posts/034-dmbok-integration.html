@@ -1,0 +1,53 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 034
+Bloggerタイトル: 【DMBOK】データ統合・構文と意味の相互運用性｜現実世界と仮想世界の情報が合わない！【034】
+ファイル名: 034-dmbok-integration.html
+パーマリンク: 034-dmbok-integration
+検索向け説明文: 異なるシステムから同じ形式のデータを受け取っても、同じ意味として利用できるとは限りません。今回はデータ統合と相互運用性の違いを学び、状態コードの意味を保った連携を設計します。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データ統合, データ統合, 構文と意味の相互運用性
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: II01
+使用データ: data/residents_raw.csv, data/status_codes.csv
+アイキャッチ案: 稼働中の住民記録が一件足りないの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-034.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>異なるシステムから同じ形式のデータを受け取っても、同じ意味として利用できるとは限りません。今回はデータ統合と相互運用性の違いを学び、状態コードの意味を保った連携を設計します。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>稼働中の住民記録が一件足りない</h2><p>管理室の試験画面に、仮想都市と現実世界管理区域から届いた住民記録が並んだ。まきは稼働中の登録記録を数えるため、statusがACTIVEの行を集計した。画面には8件と表示された。しかし仮想都市Aの担当者から、R006も稼働中の状態を表しているはずだと連絡が届いた。</p>
+<p>R006の状態欄にはAとだけ書かれていた。ファイルの列はほかの住民記録と同じで、取り込み処理にも異常はなかった。まきはデータの形式がそろっているため、すべて同じ条件で集計できると思っていた。</p>
+<p>支援ナビゲーターは状態コードの対応表を表示した。SIM-AではAとACTIVEの両方が共通コードACTIVEに対応している。ところが別のシステムでAという値が使われた場合も同じ意味になるとは限らない。まきは元システムとコードと版を組み合わせて意味を確認し、共通利用のための値を作る必要があると気付いた。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>CSVの列は同じなのに、なぜ稼働中の件数が違うのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>形式が一致していることと、値の意味が一致していることは別だよ。R006のAはSIM-Aの対応表でACTIVEに対応する。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>Aを全部ACTIVEに変換すればいいですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>元システムと適用する版を確認しよう。別のシステムではAが異なる意味かもしれない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>変換後は9件になりますね。でも世界IDが不正な記録も含まれています。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。今回は状態コードだけをそろえた原データ10件の集計だ。参照整合性や人物数とは別の条件だよ。</p></div></div></div>
+<h2>データ統合（Data Integration）とは</h2><p>データ統合は、異なる情報源のデータを組み合わせ、目的に応じて一貫した方法で利用できるようにする活動です。データの取得、変換、照合、配信、品質の確認などが関係します。単にファイルを連結することではなく、統合後のデータが何を表すかを明確にする必要があります。</p>
+<p>例えば複数の事業部門から顧客記録を集める場合、氏名の形式、識別子の発行範囲、状態コードの意味、更新時点などが異なることがあります。共通の目的に合うように構造や意味を整理しなければ、集計結果や業務判断に誤りが生じる可能性があります。</p>
+<p>統合の方法には、データを別の保存領域へ移す方法だけでなく、複数の情報源を問い合わせ時に組み合わせる方法もあります。必要な鮮度、性能、アクセス条件、元システムへの負荷、障害時の扱いなどに応じて構成を選びます。統合するために必ず原データを一つのデータベースへ移す必要があるわけではありません。</p>
+<p>統合では、何を信頼する出所とするか、どのような変換を行うか、例外をどこへ報告するかを定義します。元の値と変換後の値の関係を記録しておくと、結果に疑問が生じた場合に調査しやすくなります。</p>
+<h2>相互運用性（Interoperability）</h2><p>相互運用性は、異なるシステムなどが情報を交換し、それを適切に利用できる能力を表します。接続できることだけでなく、受け取った情報を意図した目的に従って解釈できることが重要です。</p>
+<p>構文的相互運用性（Syntactic Interoperability）は、情報の形式や構造を理解して交換できることに着目します。例えばCSVの列順、文字コード、日付形式、JSONの属性名や型などについて共通の規則を定めます。受け取ったファイルを正しく読み取れることは連携の前提になります。</p>
+<p>意味的相互運用性（Semantic Interoperability）は、交換した情報の意味について共通の理解を持ち、意図に沿って利用できることに着目します。例えば状態コードAが何を表すか、数量の単位は何か、日付が発生時刻なのか受取時刻なのかを明確にすることが必要です。</p>
+<p>同じ属性名や同じ文字列を使っていても意味が異なる場合があります。反対に異なる文字列でも同じ意味を表す場合があります。構文と意味を区別し、業務用語や参照データの定義を連携設計へ反映します。組織間で交換する場合は責任や手続も合意する必要があります。</p>
+<h2>連携要件とデータの粒度</h2><p>連携要件には、対象となるデータ、送信元、受信先、利用目的、粒度、更新頻度、許容される遅延、品質条件、アクセス条件、障害や例外への対応などが含まれます。受け取る側の要件だけでなく、送信する側の制約や負担も考慮します。</p>
+<p>住民記録を統合する場合、ソースレコードの件数を数える処理と、一意な人物の人数を数える処理では必要なデータと判断が異なります。状態コードを共通化しただけでは、同一人物に対応する複数の記録を識別したことにはなりません。人物の対応は後の名寄せの学習で扱います。</p>
+<p>また、異なる時点のデータを組み合わせると、最新状態の比較が難しくなる場合があります。更新時刻と受取時刻、基準時点などを明確にし、どの時点の状態を表す集計か説明できるようにします。</p>
+<p>連携の品質を評価するには、件数だけでなく、識別子の対応、変換規則への適合、欠損、重複、遅延、例外の処理状況なども確認します。連携処理が正常終了したという記録だけで、利用目的に合うデータが得られたとは限りません。</p>
+<figure style="margin:1em 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 316" role="img" aria-labelledby="fig034" style="width:100%;height:auto;"><title id="fig034">データ統合・構文と意味の相互運用性</title><rect x="15" y="8" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="28" font-size="16" font-weight="bold" fill="#184d3e">SIM-A・SIM-B・REAL</text><text x="30" y="48" font-size="13" fill="#184d3e">元システムの状態コードを受け取る</text><path d="M320 64v20m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="15" y="84" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="104" font-size="16" font-weight="bold" fill="#184d3e">対応表 version 1</text><text x="30" y="124" font-size="13" fill="#184d3e">source_system と source_code の組で意味を確認</text><path d="M320 140v20m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="15" y="160" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="180" font-size="16" font-weight="bold" fill="#184d3e">共通利用の派生値</text><text x="30" y="200" font-size="13" fill="#184d3e">ACTIVE または INACTIVE に対応付ける</text><path d="M320 216v20m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="15" y="236" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="256" font-size="16" font-weight="bold" fill="#184d3e">分析用集計</text><text x="30" y="276" font-size="13" fill="#184d3e">原データ10件を対象に状態別記録数を数える</text></svg><figcaption>データ統合・構文と意味の相互運用性（教材独自の概念図）</figcaption></figure>
+<h2>実務例：稼働中の住民記録が一件足りない</h2><p>原データ10件のstatusを、そのまま集計した場合とstatus_codes.csvの版1を用いて変換した場合で比較します。世界IDによる除外や人物の名寄せは行いません。</p>
+<div style="overflow-x:auto;"><table><caption>状態コードの対応表（版1）</caption><thead><tr><th scope="col">元システム</th><th scope="col">元コード</th><th scope="col">共通コード</th></tr></thead><tbody><tr><th scope="row">SIM-A</th><td>A</td><td>ACTIVE</td></tr><tr><th scope="row">SIM-A</th><td>ACTIVE</td><td>ACTIVE</td></tr><tr><th scope="row">SIM-B</th><td>ACTIVE</td><td>ACTIVE</td></tr><tr><th scope="row">SIM-B</th><td>INACTIVE</td><td>INACTIVE</td></tr><tr><th scope="row">REAL</th><td>ACTIVE</td><td>ACTIVE</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>集計結果</caption><thead><tr><th scope="col">状態</th><th scope="col">原データ</th><th scope="col">変換後の派生値</th></tr></thead><tbody><tr><th scope="row">ACTIVE</th><td>8</td><td>9</td></tr><tr><th scope="row">A</th><td>1</td><td>0</td></tr><tr><th scope="row">INACTIVE</th><td>1</td><td>1</td></tr><tr><th scope="row">合計</th><td>10</td><td>10</td></tr></tbody></table></div><p>R006のAがACTIVEに対応するため、ACTIVEの記録数は8件から9件になります。これはコードの意味をそろえた結果であって、新たな住民が登録されたわけではありません。R007の未登録世界IDやR004の生年月日の欠損などはこの処理では解消されません。</p>
+<p>またこの集計は基準時点の原データに対応表を適用した演習です。後の更新メッセージによるR006の状態変化は含めません。変換後の値は別に管理し、元のAは証拠として保持します。実際の連携システムの稼働や業務承認を示すものではありません。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>CSVを読み取れるが状態コードの意味が異なる。解決すべき主な問題は？</p><ol type="A"><li>意味的相互運用性</li><li>保存容量</li><li>バックアップ保持期間</li><li>索引の数</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。コードの意味を共有する必要がある。</li><li>B：容量の不足は示されていない。</li><li>C：復旧用コピーの問題ではない。</li><li>D：意味の不一致は索引では解決しない。</li></ul></details>
+<h3>問題2</h3><p>原データ10件を版1で変換したACTIVEの記録数は？</p><ol type="A"><li>8</li><li>10</li><li>9</li><li>1</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：変換前の文字列一致件数。</li><li>B：INACTIVEの1件も含めている。</li><li>C：正解。R006を加え9件。</li><li>D：INACTIVEの件数である。</li></ul></details>
+<h3>問題3</h3><p>統合の設計で適切なのは？</p><ol type="A"><li>元の値をすべて削除する</li><li>元システム・意味・粒度・変換条件を明確にする</li><li>同じ列名なら意味も同じとする</li><li>記録数を人物数と呼ぶ</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：追跡可能性を失う。</li><li>B：正解。意味と利用条件の整合を確認する。</li><li>C：意味が異なる場合がある。</li><li>D：粒度が異なる。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>同じ形式で受け取れても、意味がそろっていないと正しく集計できないんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。元システムと対応表の版を確認し、変換後も出所を追えるようにしよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>変換する処理は、データを保存する前と後のどちらで行えばいいのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はETLとELT、例外の隔離と件数照合を学ぼう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>

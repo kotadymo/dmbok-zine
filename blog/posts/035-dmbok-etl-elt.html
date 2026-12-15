@@ -1,0 +1,56 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 035
+Bloggerタイトル: 【DMBOK】ETL・ELT・変換・隔離・件数照合｜データを別の世界へ運ぼう！【035】
+ファイル名: 035-dmbok-etl-elt.html
+パーマリンク: 035-dmbok-etl-elt
+検索向け説明文: データを取り込む処理では、異なる形式を変換し、利用条件を満たさない記録を適切に扱う必要があります。今回はETLとELTの違い、例外の隔離、入力と出力の照合を学びます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データ統合, ETL, ELT, 変換, 隔離, 件数照合
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: II02
+使用データ: data/residents_raw.csv, data/worlds.csv, data/status_codes.csv
+アイキャッチ案: 取り込みの途中で参照先のない世界が見つかるの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-035.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>データを取り込む処理では、異なる形式を変換し、利用条件を満たさない記録を適切に扱う必要があります。今回はETLとELTの違い、例外の隔離、入力と出力の照合を学びます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>取り込みの途中で参照先のない世界が見つかる</h2><p>まきは各世界の住民記録を分析基盤へ運ぶ試験計画を作った。元のファイルを読み取り、状態コードを共通化し、世界IDが参照一覧に存在するか調べる構成だった。ところがR007の世界IDはMATRIX-99であり、登録済みの世界の一覧には存在しなかった。</p>
+<p>技術担当者は参照制約のある表へそのまま登録できないと説明した。まきは一件の例外があるため、残りの九件も取り込めないのかと心配した。また別の担当者からは、先にすべてを作業領域へ保存してから変換する方法もあると聞いた。</p>
+<p>支援ナビゲーターは、原本を保全する領域と、利用条件を満たしたデータを提供する領域を分けるよう提案した。参照検査で例外となる記録を隔離し、担当者が調査できるようにする案だった。まきは入力件数と合格件数、例外件数を照合して、連携中に記録が失われていないことを確認することにした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>変換してから保存する方法と、保存してから変換する方法があるんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>ETLとELTの違いは、対象となる保存先へのロードと変換の順序にある。原本の保全や作業領域の利用は別に設計できる。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>R007は世界IDが未登録です。取り込み対象から消してもよいでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>消すのではなく元の値と理由を保持して例外として管理しよう。正しい値は証拠が得られるまで未確定だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>9件が合格して1件が例外なら、10件すべての扱いを説明できますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。ただし今回は世界IDの参照検査だけだ。生年月日などの品質が保証されたわけではない。</p></div></div></div>
+<h2>ETL（Extract, Transform, Load）</h2><p>ETLは、データを抽出し、必要な変換を行い、その結果を対象となる保存先へロードする処理の考え方です。Extract（抽出）では元システムやファイルから必要なデータを取得します。取得範囲や時点、権限、取得方法を明確にします。</p>
+<p>Transform（変換）では、データ型や形式の変換、コードの対応付け、検証、結合、集計などを行います。変換の内容は利用目的とデータの定義に基づいて決めます。単に形式を合わせるだけでなく、意味を維持することが重要です。</p>
+<p>Load（ロード）では、変換されたデータを対象となる保存先へ登録します。新規登録、更新、置換など、処理の意味に合う方法を選びます。登録時の制約、エラー処理、処理結果の確認も設計します。</p>
+<p>ETLでも抽出したデータを原本として別に保存することができます。ETLという名称は、最終的なロードより前に変換するという処理の関係を表すものであり、途中で一切保存してはいけないという意味ではありません。</p>
+<h2>ELT（Extract, Load, Transform）</h2><p>ELTは、抽出したデータを対象の基盤へロードし、その基盤上で変換する構成です。保存先の処理能力を利用して大規模な変換や分析用の構造を作る方法などが考えられます。</p>
+<p>ELTでは元のデータを保持した状態で異なる目的の変換を行いやすい場合があります。一方、機密情報や不正な形式の値が変換前の状態で保存されるため、その領域へのアクセス、保持期間、品質条件を適切に管理する必要があります。</p>
+<p>ETLとELTのどちらが優れているかは一律には決まりません。変換処理の負荷、基盤の能力、ネットワーク、セキュリティ、費用、必要な鮮度、利用者の要件などを考慮します。複数の方式を組み合わせる構成もあります。</p>
+<p>例えば外部から受け取った住民記録を保護されたraw領域へ保存し、その後に変換して分析用データを作る場合、どの保存先を基準として処理を説明するかを明確にする必要があります。名称を暗記するだけでなく、実際の処理の順序と責任を理解しましょう。</p>
+<h2>マッピング・検査・隔離</h2><p>変換処理では、元の属性と変換先の属性の対応を定義します。状態コードのような値の対応、日付の解釈、文字列の標準化、単位の換算などが例です。元の値が欠損している場合や、対応表に存在しない値が来た場合の処理も定めます。</p>
+<p>検査では、データが利用目的に必要な条件を満たすか確認します。世界IDの参照整合性、必須項目の存在、形式、値の範囲など、複数の検査を組み合わせる場合があります。一つの検査に合格したことは、ほかの検査にも合格したことを意味しません。</p>
+<p>隔離（Quarantine）は、通常の提供条件を満たさないデータを区別して保管し、調査や訂正につなげる方法です。隔離されたデータについて、元の識別子、検査ルール、例外理由、処理時点、対応状況を記録します。根拠がない値を補うことや、問題を隠すために記録を削除することは避けます。</p>
+<p>エラーの扱いは業務によって異なります。一件の例外を隔離して残りを処理する方法もあれば、全体の整合性を維持するため処理を中止する方法もあります。今回は行ごとの参照検査を行う独立した演習として、一件を隔離する案を採用します。</p>
+<h2>照合（Reconciliation）と再実行</h2><p>照合は、入力と出力の関係を確認して、処理中に必要な記録が失われたり、意図しない重複が生じたりしていないかを調べる活動です。入力件数、正常処理件数、例外件数、合計値、識別子などを処理の条件に応じて比較します。</p>
+<p>一対一の変換であれば、入力件数と正常処理件数、例外件数を比較できます。しかし集計や分割、結合を行う処理では行数が変化するため、単純に件数が一致することを期待してはいけません。変換の仕様に合った照合方法を設計します。</p>
+<p>処理に失敗した場合には、どの範囲から再実行するか、既にロードした記録をどう扱うかを考えます。同じ入力を再処理しても不要な重複が発生しないようにすることが重要です。処理の識別子や実行履歴、変換規則の版を記録し、再現性を確保します。</p>
+<figure style="margin:1em 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 316" role="img" aria-labelledby="fig035" style="width:100%;height:auto;"><title id="fig035">ETL・ELT・変換・隔離・件数照合</title><rect x="15" y="8" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="28" font-size="16" font-weight="bold" fill="#184d3e">Extract：入力10件</text><text x="30" y="48" font-size="13" fill="#184d3e">原本を保持し取得範囲を記録</text><path d="M320 64v20m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="15" y="84" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="104" font-size="16" font-weight="bold" fill="#184d3e">Transform：状態変換と参照検査</text><text x="30" y="124" font-size="13" fill="#184d3e">共通コードの対応・世界IDの照合</text><path d="M320 140v20m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="15" y="160" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="180" font-size="16" font-weight="bold" fill="#184d3e">Load：参照検査合格9件</text><text x="30" y="200" font-size="13" fill="#184d3e">例外1件は別領域へ保持</text><path d="M320 216v20m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="15" y="236" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="256" font-size="16" font-weight="bold" fill="#184d3e">Reconcile：9＋1＝10</text><text x="30" y="276" font-size="13" fill="#184d3e">識別子と例外理由も確認</text></svg><figcaption>ETL・ELT・変換・隔離・件数照合（教材独自の概念図）</figcaption></figure>
+<h2>実務例：取り込みの途中で参照先のない世界が見つかる</h2><p>原データ10件に対し、状態コードを版1で対応付け、世界IDがworlds.csvに存在するか検査します。今回は参照検査による合否だけをロード候補の条件とします。</p>
+<div style="overflow-x:auto;"><table><caption>件数照合</caption><thead><tr><th scope="col">処理区分</th><th scope="col">件数</th><th scope="col">意味</th></tr></thead><tbody><tr><th scope="row">入力</th><td>10</td><td>原本全件を保持</td></tr><tr><th scope="row">参照検査合格</th><td>9</td><td>ロード候補</td></tr><tr><th scope="row">隔離</th><td>1</td><td>R007：MATRIX-99</td></tr><tr><th scope="row">照合</th><td>10</td><td>9＋1＝10</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>状態別件数の比較</caption><thead><tr><th scope="col">対象</th><th scope="col">ACTIVE</th><th scope="col">INACTIVE</th></tr></thead><tbody><tr><th scope="row">変換後の全10件</th><td>9</td><td>1</td></tr><tr><th scope="row">参照検査合格9件</th><td>8</td><td>1</td></tr><tr><th scope="row">隔離1件</th><td>1</td><td>0</td></tr></tbody></table></div><p>R007は状態コードの対応自体には問題がありませんが、世界IDの参照検査に合格しません。そのため状態変換後の全10件ではACTIVEが9件、参照検査合格の9件だけではACTIVEが8件になります。集計の対象を明記しなければ、第034話の結果と矛盾して見えるかもしれません。</p>
+<p>Q03の原データに対する合格率は90%のままです。隔離によって原本が訂正されたわけではありません。またR004の欠損やR005の未来日は別のルールで扱います。今回の件数はCSVを使った独立検算の結果であり、実際のETL製品でロードを実行した結果ではありません。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>ELTの一般的な処理順序は？</p><ol type="A"><li>変換・抽出・ロード</li><li>抽出・変換・ロード</li><li>ロード・抽出・変換</li><li>抽出・ロード・変換</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：抽出より前に変換している。</li><li>B：ETLの順序である。</li><li>C：一般的なELTの順序ではない。</li><li>D：正解。対象基盤へロードしてから変換する。</li></ul></details>
+<h3>問題2</h3><p>参照検査に合格した9件のACTIVE件数は？</p><ol type="A"><li>8</li><li>9</li><li>10</li><li>1</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。ACTIVEのR007は隔離される。</li><li>B：全10件の変換後件数。</li><li>C：入力の全件数である。</li><li>D：INACTIVEの件数である。</li></ul></details>
+<h3>問題3</h3><p>隔離を行う際に適切なのは？</p><ol type="A"><li>例外を無断で削除する</li><li>例外の元の値・理由・識別子を保持し件数を照合する</li><li>合格率100%を原本の品質改善とする</li><li>正しい世界IDを推測する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：証拠を失う。</li><li>B：正解。追跡と調査につなげる。</li><li>C：分母が違う。</li><li>D：確認証拠が必要である。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>ETLとELTは変換とロードの順序が違い、どちらでも原本保全と例外管理が大切なんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。入力、合格、隔離の件数と意味を明確にして結果を照合しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>定期的なファイル連携ではなく、変更が起きるたびに同期したい場合はどうすればいいですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はAPI、CDC、ストリーミングと再送への対策を学ぼう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>
