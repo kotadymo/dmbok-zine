@@ -1,0 +1,67 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 066
+Bloggerタイトル: 【DMBOK】AI向けデータ管理・来歴・偏り・評価・監督（発展）｜AIが間違った世界を学んでしまった！【066】
+ファイル名: 066-dmbok-ai-data.html
+パーマリンク: 066-dmbok-ai-data
+検索向け説明文: AIに大量のデータを与えても、そのデータの意味や確認状態が誤っていれば、適切な結果が得られるとは限りません。今回はDMBOKの基礎をAIのデータ管理へ応用する発展編です。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, ビッグデータ, AI向けデータ管理, 来歴, 偏り, 評価, 監督（発展）
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: X01
+使用データ: identity_resolution.csv, verification_evidence.csv, events.csv
+アイキャッチ案: 暫定人物IDを確定済みとして扱う学習データの設計の馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-066.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article"><p>AIに大量のデータを与えても、そのデータの意味や確認状態が誤っていれば、適切な結果が得られるとは限りません。今回はDMBOKの基礎をAIのデータ管理へ応用する発展編です。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>暫定人物IDを確定済みとして扱う学習データの設計</h2><p>管理室では住民記録の照合を支援するAIを試作する案が出ていた。担当者は人物対応表を学習用の正解データとして使用しようとした。九つの人物IDが存在するので、九人全員が本人確認済みであると説明した。</p>
+<p>まきはその説明に違和感を覚えた。P002、P006、P008は暫定単独であり、独立した証拠によって本人確認されたわけではない。確認済みのIDは六種類である。また確認済みのIDについても、すべての属性が正しいという保証はない。</p>
+<p>さらにR001とR003は同一人物であることが確認され、R009とR010は別人であることが確認されていた。氏名と生年月日だけを使用して学習すれば、この二組を同じように扱ってしまう危険性がある。まきはどの記録が正解ラベルとして利用できるのか、何を評価したいのかを整理した。</p>
+<p>支援ナビゲーターは、学習用のデータと評価用のデータの関係も確認するよう助言した。同じ人物に対応する複数の記録が学習と評価の両方に含まれると、新しい人物への一般化を評価したつもりでも、すでに知っている対象を評価してしまう場合がある。</p>
+<p>まきはAIの利用目的、ラベルの根拠、未確認情報の扱い、評価の限界、人による確認の条件をまとめることにした。今回はAIを実際に学習させた物語ではなく、誤った学習データを使用しかけたという設計上の演習である。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>人物IDが九つあるので、全部を確認済みの正解ラベルとして使えますか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>三つは暫定単独だ。確認済みとは異なる状態を保持しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>ALEXの二件とRENの二件は、同じ氏名と生年月日でも判定結果が違いますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。学習ラベルには独立した証拠と判定条件が必要だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>この二組だけでAIを評価したら、十分な精度を確認できますか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>小さな演習から全体の性能は判断できない。代表性のある評価データと、人による監督の条件を設計しよう。</p></div></div></div>
+<h2>AIとデータマネジメントの関係</h2><p>AIや機械学習を用いる仕組みでは、学習、評価、実際の利用に使用するデータの品質や管理方法が結果に影響します。AIがデータの不備を必ず自動的に解消するわけではありません。利用目的に応じたデータの選択、定義、保護、品質管理が必要です。</p>
+<p>例えば住民記録の名寄せを支援するモデルでは、どの記録の組が同じ人物に対応するかというラベルを利用する場合があります。誤ったラベルが含まれると、その誤りを学習する可能性があります。また正しいラベルでも、対象の範囲が偏っていると、新しい対象に適切に対応できない場合があります。</p>
+<p>データガバナンスは利用目的や責任、許容条件の管理に関係します。データ品質は入力やラベルの検査に、メタデータ管理は来歴や版の追跡に、セキュリティと倫理は個人情報の利用や人への影響を管理するために関係します。AI向けのデータ管理は、これまで学んだ知識領域を横断する応用例です。</p>
+<p>本話は発展事項として扱います。特定のAI技術や規格の詳細をCDMP Fundamentalsの必須範囲であると断定するものではありません。</p>
+<h2>学習データの来歴・ラベル・版</h2><p>学習データを準備する際には、どの情報源から、いつ、どのような条件で取得したかを記録します。変換や除外、ラベル付けの規則、確認証拠、利用条件を関連付けることで、モデルの評価結果を後から調査しやすくなります。</p>
+<p>ラベルは学習や評価で対象の状態を表す値です。例えば二つの住民記録が同じ人物を表すかという二値のラベルを設けることがあります。しかし人物IDが異なることだけを根拠に、必ず別人であるというラベルを与えてよいとは限りません。暫定単独は未確認の状態であり、確定した別人を意味しないためです。</p>
+<p>本教材ではR001とR003の同一人物判定、R009とR010の別人判定に独立した確認証拠があります。この二組は照合に関する正解例として説明できます。一方、暫定単独の三件については確認されていない関係を正解として作らないようにします。</p>
+<p>データセットの版を管理することで、どの時点のデータでモデルを学習または評価したかを記録できます。元の記録、確認証拠、変換規則、分割方法などを維持し、後から証拠が追加された場合には新しい版として扱う方法を検討します。</p>
+<p>確認証拠が存在することと、そのデータをAIの学習に使用する権限があることは別です。利用目的、権利、機密性、保持条件などを確認してから利用を判断します。</p>
+<h2>偏り（Bias）と代表性</h2><p>データの偏りは、対象集団や観測方法、選択条件、ラベルの付け方などに起因することがあります。例えば確認済みの記録だけで学習すると、確認を受けやすい対象の特徴が過度に反映される可能性があります。一方で未確認の記録を確定ラベルとして追加しても、問題を解消できるとは限りません。</p>
+<p>代表性は利用目的との関係で考えます。どのような対象にモデルを適用するのか、その対象の特徴が学習や評価データに十分含まれているのかを調べます。共通ケースの十件だけから、仮想世界全体の住民を代表しているとは判断できません。</p>
+<p>誤結合は異なる人物の情報を混ぜる可能性があり、未結合は同じ人物を別々に扱う可能性があります。二つの誤りによる影響は利用目的によって異なります。モデルの評価では全体の正解率だけでなく、誤結合と未結合の件数や割合、対象ごとの差異などを必要に応じて確認します。</p>
+<p>偏りの調査には適切な評価データと指標が必要です。公平性を評価するための追加情報を収集する場合にも、利用目的やプライバシーに配慮します。必要性を確認せずに機密性の高い属性を集めることは避けます。</p>
+<h2>学習・評価の分離と人による監督</h2><p>モデルの評価では、学習、調整、最終評価に使うデータを適切に分離することが重要です。例えば同じ人物の記録が学習と評価へ混在すると、評価目的によっては情報漏洩になる可能性があります。新規の人物への一般化を評価したいなら、人物単位で分割する方法を検討します。</p>
+<p>時系列の予測では、将来の情報を学習データに含めないようにする必要があります。12月3日の確認証拠を使って12月1日当時の判断能力を評価するときは、当時利用できなかった情報を混ぜていないか確認します。</p>
+<p>AIの出力を利用する際には、何を自動化できるか、どの条件で人が確認するか、誤りが判明したらどう訂正するかを定義します。人物の照合が人の権利や重要な業務に影響する場合には、AIの推定だけで確定することのリスクを検討します。</p>
+<p>運用後には入力の分布や品質、出力の誤り、利用者からの報告などを監視します。新しいデータや条件の変化により性能が低下する可能性があります。再学習や利用停止、承認、切り戻しなどの責任と手順を管理します。</p>
+<p>今回の二組の確認済み候補は学習概念を説明するための少数例です。モデルを学習させたわけではなく、精度や公平性の実測値は存在しません。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="AI向けデータ管理・来歴・偏り・評価・監督（発展）" style="width:100%;height:auto;"><rect x="35" y="5" width="570" height="52" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="50" y="25" font-size="15" font-weight="bold" fill="#184d3e">情報源と証拠</text><text x="50" y="45" font-size="14" fill="#184d3e">原記録・確認時点・利用条件</text><path d="M320 57v21m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="35" y="78" width="570" height="52" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="50" y="98" font-size="15" font-weight="bold" fill="#184d3e">データ選択</text><text x="50" y="118" font-size="14" fill="#184d3e">確認済み6／暫定3を区別</text><path d="M320 130v21m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="35" y="151" width="570" height="52" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="50" y="171" font-size="15" font-weight="bold" fill="#184d3e">学習・評価の設計</text><text x="50" y="191" font-size="14" fill="#184d3e">版・分割・誤結合と未結合</text><path d="M320 203v21m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="35" y="224" width="570" height="52" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="50" y="244" font-size="15" font-weight="bold" fill="#184d3e">運用と監督</text><text x="50" y="264" font-size="14" fill="#184d3e">人の審査・監視・訂正</text></svg><figcaption>教材上の処理・管理設計案。実装や性能評価は未実施。</figcaption></figure>
+<h2>実務例：暫定人物IDを確定済みとして扱う学習データの設計</h2><p>人物対応表から確認済みの人物IDと暫定単独を区別し、二組の確認済み候補についてラベル案を作ります。確認済みという状態は本人の対応に関するものであり、全属性の確認やAIへの利用承認とは区別します。</p><div style="overflow-x:auto;"><table><caption>人物対応の分類</caption><thead><tr><th scope="col">区分</th><th scope="col">人物ID</th><th scope="col">件数</th></tr></thead><tbody><tr><th scope="row">確認済み対応</th><td>P001、P004、P005、P007、P009、P010</td><td>6種類</td></tr>
+<tr><th scope="row">暫定単独</th><td>P002、P006、P008</td><td>3種類</td></tr>
+<tr><th scope="row">合計</th><td>暫定を含む</td><td>9種類</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>照合ラベルの例</caption><thead><tr><th scope="col">記録の組</th><th scope="col">証拠</th><th scope="col">ラベル案</th></tr></thead><tbody><tr><th scope="row">R001／R003</th><td>E001・E003</td><td>同一人物</td></tr>
+<tr><th scope="row">R009／R010</th><td>E009・E010</td><td>別人</td></tr>
+<tr><th scope="row">未確認の組</th><td>根拠なし</td><td>確定ラベルを作らない</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>AIデータ管理の確認票</caption><thead><tr><th scope="col">観点</th><th scope="col">条件</th></tr></thead><tbody><tr><th scope="row">来歴</th><td>記録ID、証拠ID、確認時点、版</td></tr>
+<tr><th scope="row">選択</th><td>暫定を区別、利用許可を確認</td></tr>
+<tr><th scope="row">評価</th><td>人物単位や時点に応じた分離を検討</td></tr>
+<tr><th scope="row">監督</th><td>重要な判定は必要な人の審査へ</td></tr>
+<tr><th scope="row">実績</th><td>学習・評価・配備なし</td></tr></tbody></table></div><p>共通CSVから確認済み六種類、暫定三種類を検算しました。二組の候補については独立証拠があるため、同一人物と別人の例を説明できます。ただしこの二組を使って全体の照合精度や偏りを測定することはできません。</p>
+<p>AIの利用目的やデータ利用承認も確定していません。まきは今回の成果を学習データの設計案として提出し、正式なモデル開発や自動判定とは区別します。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>暫定単独の記録をAIの正解ラベルに使う際の適切な扱いは？</p><ol type="A"><li>必ず別人とする</li><li>未確認状態を保持し確定ラベルと区別する</li><li>確認済みと表示する</li><li>全属性を削除する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：別人の証拠ではない。</li><li>B：正解。ラベルの根拠を明確にする。</li><li>C：確認の事実を歪める。</li><li>D：必要な情報まで失う可能性がある。</li></ul></details>
+<h3>問題2</h3><p>新しい人物への一般化を評価する場合に考慮する方法は？</p><ol type="A"><li>同じ人物の記録を全ての集合に複製</li><li>評価結果を推測する</li><li>評価データを学習に使用する</li><li>人物単位で学習と評価の分離を検討する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：情報漏洩につながり得る。</li><li>B：実測が必要である。</li><li>C：独立した評価を損なう。</li><li>D：正解。評価目的に合わせて分割する。</li></ul></details>
+<h3>問題3</h3><p>二組の確認済み候補から分かることは？</p><ol type="A"><li>二組の確認結果であり全体性能の保証ではない</li><li>AIが100%正確である</li><li>公平性が保証された</li><li>配備が承認済みである</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。対象範囲と限界を区別する。</li><li>B：学習や評価は未実施。</li><li>C：評価データが不足している。</li><li>D：承認は別に必要である。</li></ul></details>
+<h2>参考資料</h2><ul><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li><li><a href="https://www.damadmbok.org/dmbok2-revisions">DAMA-DMBOK2改訂情報</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>AIに使うデータも、確認状態、出所、利用条件を管理する必要があるんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。学習と評価の分離、偏り、人による監督も検討しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>こうした仕組みを組織として継続できるか、どう評価すればいいですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は成熟度評価と組織、変革管理を学ぼう。</p></div></div></div></article>

@@ -1,0 +1,63 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 065
+Bloggerタイトル: 【DMBOK】ビッグデータ・5V・分散処理・データサイエンス｜世界中からデータが押し寄せる！【065】
+ファイル名: 065-dmbok-big-data.html
+パーマリンク: 065-dmbok-big-data
+検索向け説明文: 十件の住民記録を調べてきた馬木まきは、世界中の利用イベントを扱うための設計に挑戦します。今回はビッグデータの特徴、分散処理、データサイエンスの工程を学びます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, ビッグデータ, ビッグデータ, 5V, 分散処理, データサイエンス
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: BD01
+使用データ: events.csv
+アイキャッチ案: 五件の利用イベントを大規模な負荷演習に拡張するの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-065.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article"><p>十件の住民記録を調べてきた馬木まきは、世界中の利用イベントを扱うための設計に挑戦します。今回はビッグデータの特徴、分散処理、データサイエンスの工程を学びます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>五件の利用イベントを大規模な負荷演習に拡張する</h2><p>管理室の壁一面に緑色の数字が流れていた。今日は将来の利用拡大を想定した設計演習の日である。担当者は、これまで五件だった利用イベントが、一日に五百万件届く場合を想定してほしいとまきに依頼した。実際に五百万件の記録が届いたわけではない。負荷に備えるための仮の条件である。</p>
+<p>まきは、今までのCSVを百万回コピーすればよいのではないかと考えた。すると支援ナビゲーターは、同じイベントIDを持つコピーを本物の利用として数えれば、再送を重複計上してしまうと指摘した。単に処理量を増やしたい試験なのか、異なるイベントが増える業務を再現したい試験なのかを区別する必要がある。</p>
+<p>さらに担当者は、平均的には処理できる量でも、短時間に集中すると待ち時間が長くなる可能性があると説明した。容量だけを計算しても、到着速度、形式の違い、データの信頼性、得られる価値を考慮しなければ設計は完成しない。</p>
+<p>まきは原本の五件を変更せず、別の合成データを生成する試験計画を作ることにした。数量の合計やイベントIDの一意性が確認できる小さなデータで検査を行い、その考え方を大規模な処理へ広げる。今回の目標は高性能を宣言することではなく、何を測れば必要な性能と品質を判断できるか整理することである。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>一日に五百万件なら、今の五件を百万回コピーすれば試験できますか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>処理量だけを増やす試験なら使える場合もあるが、同じIDの再送と新規イベントは区別しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>データの量だけでなく、どのくらいの速度で到着するかも重要ですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。形式の多様さ、信頼性、利用する価値も検討しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>複数の処理装置に分けて集計すれば、必ず速くなるのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>分散には通信や調整の負担もある。実測によって性能と結果の正しさを確認する計画を立てよう。</p></div></div></div>
+<h2>ビッグデータと5V</h2><p>ビッグデータは、データの規模、到着速度、形式の多様性などによって、従来の方法だけでは取得、保存、処理、利用が難しくなるデータやその取り扱いに関係する概念です。一律の件数を超えればビッグデータになるという定義ではなく、必要な処理能力や業務要件との関係で考えます。</p>
+<p>Volume（量）は保存や処理の対象となるデータの規模です。Velocity（速度）はデータが生成、到着、処理される速さに関係します。Variety（多様性）は表形式、ログ、文章、画像などの形式や構造の違いに関係します。これら三つはビッグデータを説明する代表的な観点です。</p>
+<p>Veracity（信頼性）は情報に誤りや不確実性が存在する可能性に関係し、Value（価値）は情報を活用してどのような成果につなげられるかに関係します。これらを合わせた5Vは学習に便利な整理方法ですが、資料によって追加する観点が異なります。</p>
+<p>共通ケースでは利用イベントの数量を集計しています。規模が増えても、イベントIDが一意であるか、数量の単位が共通か、人物対応に暫定状態が含まれるかという問題は残ります。処理能力の拡大と品質管理を別々の課題として扱わず、同時に設計します。</p>
+<h2>分散保存と分散処理</h2><p>分散保存は複数の装置や領域へデータを配置する方法です。分散処理は処理を複数の実行単位へ分けて行う方法です。対象データを分割し、それぞれの部分を処理した後に結果を統合する構成が考えられます。</p>
+<p>例えば五件のイベントを二つのグループへ分け、各グループで数量の合計を計算し、最後に部分合計を足せば全体の数量を求められます。ただし同じイベントを二つのグループで処理してしまうと、正しい全体の合計にはなりません。分割方法と重複排除の条件が必要です。</p>
+<p>MapReduceは分散処理を説明する代表的な処理モデルです。入力を処理して中間のキーと値を生成するMap、同じキーの情報をまとめる過程、集約を行うReduceなどから構成されます。すべての分散処理がこのモデルを採用するわけではありません。</p>
+<p>データの偏り（スキュー）がある場合、一部の実行単位に負荷が集中する可能性があります。ネットワークを経由するデータの移動や、障害時の再実行にも負担があります。分散する台数を増やせば処理時間が必ず比例して短縮されるわけではありません。</p>
+<p>バッチ処理とストリーム処理も要件に応じて検討します。一定の範囲のデータをまとめて処理する方法と、継続的に到着するデータを処理する方法では、遅延、状態管理、再処理の条件が異なります。第036話で扱った再送や順序の問題も規模が増えてなお重要です。</p>
+<h2>データサイエンスと分析の工程</h2><p>データサイエンスはデータ、統計的な考え方、計算技術、業務知識などを利用して、課題を理解したり予測や意思決定を支援したりする活動です。単に大量のデータを保存することとは異なります。</p>
+<p>分析では、まず解決したい業務上の問いを定義します。利用できるデータと必要な権限を確認し、データを探索して品質を調べ、変換や特徴量の準備を行います。その後、目的に応じた分析やモデルを作り、適切な評価を行います。利用後の監視や再評価も重要です。</p>
+<p>例えば将来の利用数量を予測する場合、五件のイベントだけから信頼できる予測が作れるとは限りません。必要な期間、対象範囲、利用者の構成、季節性などを確認します。分析の目的と評価条件を定め、データが不足する場合は結果の限界を明示します。</p>
+<p>モデルを評価する場合には、学習に使用したデータと評価に使用するデータの関係を確認します。将来の情報が学習時に混ざるなどの情報漏洩があると、実際の利用時よりも良い評価結果が得られることがあります。次回はAI向けのデータ管理としてこの問題を詳しく扱います。</p>
+<h2>負荷試験と品質の評価</h2><p>負荷試験では、想定する処理件数、到着パターン、レコードサイズ、処理の種類、障害時の条件などを定義します。平均到着数だけでなく、短時間の集中、遅れて到着するデータ、再送なども必要に応じて試験します。</p>
+<p>性能の評価には処理件数毎秒、処理遅延、資源使用量、待ち行列の長さなどを用いることがあります。結果の件数や合計値の照合、重複処理の検出といった正しさの検証も行います。速く処理できても結果が誤っていれば目的に適合しません。</p>
+<p>今回は五百万件を一日で処理する仮定を置きます。平均到着数は五百万を86400秒で割った約57.9件毎秒です。ただし平均値はピーク時の処理能力を示しません。最大の到着速度や許容遅延は業務要件として別に確認します。</p>
+<p>大規模な試験用データには機密情報を不要に含めないようにします。合成データでも元の個人情報を再現していないか確認し、実際のデータと混同されないよう識別します。今回の試験計画は教材上の提案であり、設備の性能や費用の見積もりを実測したものではありません。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="ビッグデータ・5V・分散処理・データサイエンス" style="width:100%;height:auto;"><rect x="35" y="5" width="570" height="52" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="50" y="25" font-size="15" font-weight="bold" fill="#184d3e">原イベント</text><text x="50" y="45" font-size="14" fill="#184d3e">5件・58単位</text><path d="M320 57v21m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="35" y="78" width="570" height="52" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="50" y="98" font-size="15" font-weight="bold" fill="#184d3e">分割処理</text><text x="50" y="118" font-size="14" fill="#184d3e">A：30／B：28</text><path d="M320 130v21m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="35" y="151" width="570" height="52" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="50" y="171" font-size="15" font-weight="bold" fill="#184d3e">統合・照合</text><text x="50" y="191" font-size="14" fill="#184d3e">5件・58単位</text><path d="M320 203v21m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="35" y="224" width="570" height="52" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="50" y="244" font-size="15" font-weight="bold" fill="#184d3e">負荷試験設計</text><text x="50" y="264" font-size="14" fill="#184d3e">合成イベント・再送・遅延を検証</text></svg><figcaption>教材上の処理・管理設計案。実装や性能評価は未実施。</figcaption></figure>
+<h2>実務例：五件の利用イベントを大規模な負荷演習に拡張する</h2><p>共通イベントの先頭二件と残り三件を別の処理単位に割り当て、部分集計を行います。大規模試験では、この五件の数量パターンを百万組の合成イベントとして生成する仮定を置きます。各組に固有の試験IDを付け、実在の利用とは区別します。</p><div style="overflow-x:auto;"><table><caption>小規模の分割集計</caption><thead><tr><th scope="col">処理単位</th><th scope="col">対象イベント</th><th scope="col">数量</th></tr></thead><tbody><tr><th scope="row">A</th><td>EV001、EV002</td><td>30</td></tr>
+<tr><th scope="row">B</th><td>EV003、EV004、EV005</td><td>28</td></tr>
+<tr><th scope="row">統合</th><td>5件</td><td>58</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>仮の大規模試験条件</caption><thead><tr><th scope="col">項目</th><th scope="col">設計値・確認条件</th></tr></thead><tbody><tr><th scope="row">合成イベント数</th><td>5,000,000件</td></tr>
+<tr><th scope="row">期待数量</th><td>58,000,000単位（同じ数量パターンの場合）</td></tr>
+<tr><th scope="row">平均到着速度</th><td>約57.9件／秒（24時間均等と仮定）</td></tr>
+<tr><th scope="row">再送試験</th><td>同一IDを追加し二重計上されないか確認</td></tr>
+<tr><th scope="row">性能評価</th><td>遅延・処理件数・資源使用量を実測する計画</td></tr>
+<tr><th scope="row">実行状態</th><td>合成データ生成・負荷試験とも未実施</td></tr></tbody></table></div><p>五件の部分集計は30＋28＝58です。この小さな例は元のCSVから検算しました。五百万件と5800万単位は百万組を生成したと仮定した場合の期待値であり、実際の業務実績ではありません。</p>
+<p>大規模処理でもイベントの粒度を維持し、数量の単位、再送、例外、出所を管理します。データ量だけを増やした試験では、実際の入力の多様性や偏りを再現できないことにも注意します。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>Velocityが表す主な観点は？</p><ol type="A"><li>データの色</li><li>生成・到着・処理の速さ</li><li>人物の同一性</li><li>文書の著者</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：表示の属性である。</li><li>B：正解。時間当たりの到着や処理に関係する。</li><li>C：識別の問題である。</li><li>D：文書メタデータの例である。</li></ul></details>
+<h3>問題2</h3><p>分散集計で正しい数量を得るために重要なのは？</p><ol type="A"><li>同じイベントをすべての処理単位で数える</li><li>部分集計を捨てる</li><li>重複や欠落を防ぎ部分結果を正しく統合する</li><li>件数を推測する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：二重計上が生じる。</li><li>B：全体結果を作れない。</li><li>C：正解。粒度と分割条件を管理する。</li><li>D：検証できない。</li></ul></details>
+<h3>問題3</h3><p>今回の五百万件の設計値について正しいのは？</p><ol type="A"><li>仮の試験条件であり実測値ではない</li><li>実際の利用件数である</li><li>性能が保証された値である</li><li>本人確認済みの人数である</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。負荷試験の設計上の仮定である。</li><li>B：実際の共通データは五件。</li><li>C：性能測定は未実施。</li><li>D：イベント数と人物数は異なる。</li></ul></details>
+<h2>参考資料</h2><ul><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li><li><a href="https://www.damadmbok.org/dmbok2-revisions">DAMA-DMBOK2改訂情報</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>ビッグデータでは量だけでなく、速度や多様性、信頼性と価値も重要なんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。処理の規模が増えても、品質と業務目的を確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>大量のデータをAIに学習させる場合も、同じ品質管理が必要ですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はAI向けデータの来歴、偏り、評価と監督を学ぼう。</p></div></div></div></article>
