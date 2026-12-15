@@ -1,0 +1,60 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 049
+Bloggerタイトル: 【DMBOK】ファクト・粒度・加法性・結合による重複｜人間と時間と場所をどう結びつける？【049】
+ファイル名: 049-dmbok-facts-grain.html
+パーマリンク: 049-dmbok-facts-grain
+検索向け説明文: 同じ人物が三回サービスを利用した場合、三件のイベントを一件にまとめるべきでしょうか。今回は粒度と測定値の加法性を学び、正しい集計と結合によって生じる重複を区別します。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, DWH・BI, ファクト, 粒度, 加法性, 結合による重複
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: BI03
+使用データ: events.csv, identity_resolution.csv, address_history.csv
+アイキャッチ案: 同じ人物の三つのイベントを重複と判断するの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-049.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article"><p>同じ人物が三回サービスを利用した場合、三件のイベントを一件にまとめるべきでしょうか。今回は粒度と測定値の加法性を学び、正しい集計と結合によって生じる重複を区別します。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>同じ人物の三つのイベントを重複と判断する</h2><p>まきは前回設計した次元モデルを利用し、11月の利用状況を集計することにした。イベントには五つの異なるイベントIDがあり、12月3日の人物対応表を適用するとP001が三件、P002とP004がそれぞれ一件に対応した。</p>
+<p>同僚はP001が三回登場するため、二件を重複として削除する案を出した。まきも以前の名寄せでは複数の記録を同じ人物IDへ対応付けていたため、今回も一件にすべきか迷った。しかしイベントIDはすべて異なり、発生時刻や数量も異なっていた。</p>
+<p>さらに住所を分析軸に追加しようとしたところ、P001には二つの住所履歴が存在した。人物IDだけで住所履歴を結合する案では、P001の三件のイベントがそれぞれ二行に増える可能性がある。集計の結果、元の数量58単位が103単位に増えてしまう試算となった。</p>
+<p>支援ナビゲーターは、人物を数えることと、発生したイベントを数えることは別の目的だと説明した。まきはイベントを削除せず、分析の目的ごとに指標の定義と結合の条件を決めることにした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>P001が三件あります。前の名寄せと同じように重複を消すんですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>今回は一行が一件のイベントだ。人物が同じでも別々の利用が発生している。イベントIDを確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>ではイベント数は5件、人物IDは3種類ですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。ただしP002は暫定単独なので、確認済みの利用者が3人という表現は避けよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>住所を結合したら合計が103になりました。利用量が増えたのですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>元のイベントは変わっていない。住所履歴が複数あるために行が増えたんだ。結合する粒度と時点を確認しよう。</p></div></div></div>
+<h2>粒度（Grain）を最初に決める</h2><p>粒度は、一つのデータ行が業務上何を表すかという定義です。次元モデルではファクト表を設計する前に粒度を明確にすることが重要です。例えば一件の注文、一件の注文明細、一日ごとの在庫観測、一月ごとの利用集計は、それぞれ異なる粒度を持っています。</p>
+<p>今回のFactEventは一件の利用イベントを一行として扱います。一人の人物に複数のイベントが対応していても、そのこと自体は重複ではありません。逆に同じイベントIDが同一の取得範囲に複数回含まれる場合には、再送や処理の誤りなどを調査する必要があります。</p>
+<p>粒度が異なる測定値を同じ行に無条件に格納すると、集計時に値が繰り返されることがあります。例えば注文全体の金額を注文明細の各行に持たせ、その値を全行で合計すると注文金額を重複して計上するおそれがあります。どの粒度の値をどの方法で集計するかを定義します。</p>
+<p>粒度は表の主キーの指定だけでは十分に説明できません。キーが一意でも、行が何を意味するかについて業務担当者と分析担当者の認識が異なる場合があります。利用者が理解できる言葉で一行の意味を明示します。</p>
+<h2>加法性（Additivity）と測定値</h2><p>加法的な測定値は、意味が維持される条件のもとで複数の次元にわたって合計できる値です。今回のamount_unitsはすべて同じ単位で記録されたイベント数量であるという教材上の前提を置きます。イベントが重複なく含まれるなら、日別や人物別に分けて合計できます。</p>
+<p>半加法的な測定値は、一部の分析軸では合計できますが、別の軸ではそのまま合計することが適切でない値です。例えばある時点の在庫数量は、同じ時点で互いに重ならない倉庫について合計できる場合があります。しかし毎日の在庫数量を足しても、月末在庫の値にはなりません。時点の扱いが重要です。</p>
+<p>非加法的な測定値には、比率や平均など、そのまま足すことが適切でない値があります。例えば二つの部門の不良率を足して組織全体の不良率とすることはできません。不良件数と検査件数を別に合計してから比率を求める方法が考えられます。</p>
+<p>重複を除いた人物IDの件数も、集計したグループをまたいで単純に足せない場合があります。同じ人物が複数の日付に登場するなら、日別の異なる人物IDの件数を足すと、期間全体の異なる人物IDの件数より多くなる可能性があります。指標によって集計の方法を区別します。</p>
+<h2>ファクト表の種類と次元の役割</h2><p>取引ファクトは個別の取引やイベントを保持する構成です。周期的スナップショットは日次や月次などの時点における状態や一定期間の測定値を記録する構成です。累積スナップショットは、一つの業務プロセスについて開始から完了までの節目や進行状況を管理する構成として利用される場合があります。</p>
+<p>それぞれの構成は粒度や更新方法が異なります。今回のイベントは発生した事象を個別に保持する取引ファクトとして扱います。現在の住民台帳を定期的に取得する場合には、スナップショットの用途を検討できるでしょう。</p>
+<p>人物、日付、世界などの次元を利用すると、ファクトをさまざまな観点から集計できます。ただし一つの次元名に異なる意味を持たせないようにします。ソース記録の世界と、イベントが発生した場所と、当時の住所は同じ属性ではありません。</p>
+<p>分析目的によっては多対多の関係を扱う必要があります。その場合には中間表や配分規則などを検討することがあります。今回の住所分析では、一件のイベントに対してその発生日に有効な住所が一件対応する条件を設計します。</p>
+<h2>結合による行の多重化と照合</h2><p>結合先に同じキーを持つ複数の行があると、一件のファクトから複数の結果行が生成されることがあります。これは結合処理の仕様に沿った結果であっても、数量を集計する用途では誤りになる場合があります。</p>
+<p>P001には二つの住所履歴があります。そのため人物IDだけでイベントと住所履歴を結合すると、P001のイベント三件が六行に増えます。残り二件のイベントにはそれぞれ一件の住所履歴が対応するため、合計八行になります。</p>
+<p>元のP001の数量合計は45です。住所履歴の二行に同じ数量が対応すると90として計上されます。P002とP004の数量13を加えると103になります。これは実際の利用が増えたのではなく、結合条件が分析目的に合っていない結果です。</p>
+<p>単に集計後の数量の重複を除く方法では、同じ数量を持つ別々のイベントまで除外する可能性があります。集計前にファクトの識別子と対応件数を確認し、意図した粒度を維持する必要があります。</p>
+<h2>実務例：同じ人物の三つのイベントを重複と判断する</h2><p>共通イベント5件に12月3日の人物対応を適用し、件数と数量を集計します。さらに住所履歴との人物IDだけの結合を独立計算し、多重化の影響を比較します。</p><div style="overflow-x:auto;"><table><caption>人物別の集計</caption><thead><tr><th scope="col">人物ID</th><th scope="col">イベント件数</th><th scope="col">数量合計</th><th scope="col">確認状態</th></tr></thead><tbody><tr><th scope="row">P001</th><td>3</td><td>45</td><td>確認済み対応</td></tr>
+<tr><th scope="row">P002</th><td>1</td><td>5</td><td>暫定単独</td></tr>
+<tr><th scope="row">P004</th><td>1</td><td>8</td><td>確認済み対応</td></tr>
+<tr><th scope="row">合計</th><td>5</td><td>58</td><td>人物IDは3種類</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>結合の前後</caption><thead><tr><th scope="col">条件</th><th scope="col">行数</th><th scope="col">数量合計</th></tr></thead><tbody><tr><th scope="row">元のイベント</th><td>5</td><td>58</td></tr>
+<tr><th scope="row">人物IDだけで住所履歴を結合</th><td>8</td><td>103</td></tr>
+<tr><th scope="row">発生日に有効な住所で結合</th><td>5</td><td>58</td></tr></tbody></table></div><p>11月10日の異なる人物IDは1、11月20日は2、11月21日は1です。日別の件数を足すと4になりますが、期間全体では3種類です。P001が複数の日付に登場するためです。件数の定義が違えば値も違います。</p>
+<p>人物IDだけで住所履歴を結合した場合、数量合計は58から103になります。発生日が住所の有効期間に含まれるという条件を追加すると、本教材の五件はそれぞれ一件の住所履歴に対応し、元の合計58を維持できます。</p>
+<p>この演習ではCSVから対応件数を検算しました。実際のDBMSで結合を実行したわけではありません。次回は住所の履歴を分析モデルで管理する方法を詳しく学びます。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>イベントIDが異なるP001の三件について適切なのは？</p><ol type="A"><li>同じ人物なので二件削除</li><li>数量だけを一件に統一</li><li>別々のイベントとして保持</li><li>すべて別人とみなす</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：人物とイベントの粒度を混同している。</li><li>B：根拠のない変更である。</li><li>C：正解。一件のイベントを一行とする。</li><li>D：確認済みの人物対応に反する。</li></ul></details>
+<h3>問題2</h3><p>日別の異なる人物ID数を期間全体で単純に足せない理由は？</p><ol type="A"><li>日付が存在しないため</li><li>同じ人物が複数日に登場し得るため</li><li>数量がすべて負になるため</li><li>ファクト表が使用できないため</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：発生日は記録されている。</li><li>B：正解。グループ間で対象が重なる可能性がある。</li><li>C：そのような条件はない。</li><li>D：適切な集計方法を設計できる。</li></ul></details>
+<h3>問題3</h3><p>人物IDだけの住所履歴結合で103になった場合の対応は？</p><ol type="A"><li>結合条件とファクトごとの対応件数を確認する</li><li>利用量が増えたと報告する</li><li>数量が同じ行を全部消す</li><li>原本の住所を削除する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。粒度と時点の条件を確認する。</li><li>B：実際のイベントは増えていない。</li><li>C：異なるイベントを失うおそれがある。</li><li>D：履歴の保全に反する。</li></ul></details><h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>イベント数5件、数量58単位、人物ID3種類はそれぞれ別の指標なんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。加法性と結合の粒度も確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>昔のイベントに当時の住所を対応付けるには、住所の変更履歴が必要ですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はSCDと時点結合を学び、過去の状態を再現しよう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>

@@ -1,0 +1,67 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 050
+Bloggerタイトル: 【DMBOK】SCD Type 1・2・3・履歴と時点結合｜昔の住所も残しておきたい！【050】
+ファイル名: 050-dmbok-scd.html
+パーマリンク: 050-dmbok-scd
+検索向け説明文: 住所が変わった人物の過去の利用を分析するとき、現在の住所を使用すればよいのでしょうか。今回は緩やかに変化するディメンション（SCD）を学び、イベント発生時点に対応する住所を選びます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, DWH・BI, SCD Type 1, 2, 3, 履歴と時点結合
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: BI04
+使用データ: events.csv, identity_resolution.csv, address_history.csv
+アイキャッチ案: 現在の住所で過去のイベントまで集計するの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-050.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article"><p>住所が変わった人物の過去の利用を分析するとき、現在の住所を使用すればよいのでしょうか。今回は緩やかに変化するディメンション（SCD）を学び、イベント発生時点に対応する住所を選びます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>現在の住所で過去のイベントまで集計する</h2><p>まきは人物P001の利用状況を住所別に集計しようとした。現在の住所を参照する設計では、11月10日と11月20日のイベントがどちらもADDR-Bに対応する。しかし住所履歴を確認すると、P001は11月15日からADDR-Bに変わっていた。</p>
+<p>11月10日の時点ではADDR-Aが有効であり、11月20日にはADDR-Bが有効だった。現在の住所で過去のイベントを分類することは、現在の居住者の過去の利用を分析する目的なら意味があるかもしれない。しかし発生当時の住所別の利用状況を知りたいという今回の目的には適さなかった。</p>
+<p>同僚は、現在の住所と直前の住所を二つの列に持てばよいと提案した。まきはさらに住所が変更された場合や、数年前のイベントを分析する場合はどうするのか疑問に思った。</p>
+<p>支援ナビゲーターは、属性の変更を上書きする方法、行を追加して履歴を保持する方法、限定された過去の値を別の列に保持する方法を比較した。まきは今回の目的では時点に応じて住所履歴を特定できる構成が必要だと判断した。なお住所は人物の住所であり、イベントが実際に発生した場所を示す証拠ではない。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>今の住所がADDR-Bなので、P001のイベントは全部ADDR-Bに集計してよいですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>現在の住所で分類したいならその方法もあり得る。でも今回知りたいのはイベント発生当時の住所だね。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>11月10日の時点はADDR-A、11月20日はADDR-Bです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。有効開始日と終了日を使えば、どの履歴が当時有効だったか確認できる。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>住所が変わるたびに人物IDまで変更するんですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>人物IDは対象の識別に使い、履歴行を識別する代理キーとは区別しよう。同じ人物の複数版を管理できる。</p></div></div></div>
+<h2>SCD（Slowly Changing Dimension）とは</h2><p>SCDは緩やかに変化するディメンションと呼ばれ、分析軸となる対象の属性が時間とともに変わる場合に、その変更をどう保持するかという設計上の考え方です。顧客の住所、製品の分類、組織の所属などが例になります。</p>
+<p>緩やかという名称は、すべての対象が特定の周期で変更されるという意味ではありません。ファクトとして記録される日々の取引に対して、その説明に利用する属性が変化することをどのように扱うかが重要です。</p>
+<p>例えば住所が変更された場合、現在の住所で過去の利用を再分類する分析と、利用時点の住所で分類する分析では異なる結果が得られます。どちらが正しいかは分析目的によります。履歴の必要性と保持方法を事前に決める必要があります。</p>
+<p>SCDには複数の方式があり、今回は代表的なType 1、Type 2、Type 3を比較します。組織や設計によって属性ごとに異なる方式を使用する場合もあります。</p>
+<h2>Type 1：現在値への上書き</h2><p>Type 1は、対象の属性を新しい値で上書きする方法です。例えばP001の住所をADDR-AからADDR-Bに更新すると、次元表には現在のADDR-Bが保持されます。通常の参照によって現在値を利用しやすいという特徴があります。</p>
+<p>一方で、その次元表だけから過去のADDR-Aを復元することはできません。別の監査記録や履歴が存在する場合は確認できることもありますが、Type 1の次元表そのものは過去の版を保持しない設計です。</p>
+<p>単純な表記の訂正や、過去の値を分析する必要がない属性には適する場合があります。ただし訂正と実際の属性変化を区別し、必要な監査証跡を失わないことが重要です。</p>
+<p>今回の住所をType 1で管理し、現在値でイベントを分類した場合、P001の三件の数量45がすべてADDR-Bに集計されます。これは現在の住所による分類としては説明できますが、当時の住所別集計とは異なります。</p>
+<h2>Type 2：行を追加して履歴を保持する</h2><p>Type 2は、対象の属性が変更されたときに新しい次元行を追加し、以前の状態も保持する方法です。次元行に有効開始日、有効終了日、現在行を示すフラグなどを持たせる設計が一般的です。</p>
+<p>同じ人物に複数の次元行が存在するため、人物IDだけでは次元行を一意に識別できません。分析基盤で各行を区別する代理キー（Surrogate Key）を設けることが考えられます。例えば同じP001について旧住所の行をK101、新住所の行をK102という別々のキーで識別する案です。これらは説明用の仮キーです。</p>
+<p>取引ファクトに当時の次元行のキーを保持する構成では、ファクトをロードする際に適切な履歴行を特定します。後から有効期間の訂正が必要になった場合には、影響するファクトの再対応付けが必要になることもあります。</p>
+<p>有効期間が重なる場合や、期間に空白がある場合には、対応する行を一意に特定できない可能性があります。有効期間の重複や欠落を検査し、不明な場合の扱いを設計します。Type 2を採用しただけで、すべての時点の状態が正しく管理されるわけではありません。</p>
+<h2>Type 3：限定された過去の値を列で保持する</h2><p>Type 3は、現在値と以前の値など、限られた履歴を別の属性として保持する方法です。例えば現在住所と前回住所という二つの列を設ける構成が考えられます。</p>
+<p>現在と直前の状態を比較する用途では、行を追加せずに必要な情報を提供できる場合があります。一方、変更が繰り返されると、さらに古い状態は失われる可能性があります。有効期間が必要な場合にはそれも別に管理する必要があります。</p>
+<p>Type 3を使用しているからといって任意の過去時点の状態が分かるとは限りません。何回分の変更を残すか、どのような比較を行うかという要件を明確にします。</p>
+<p>今回の教材では任意のイベント発生日に対応する住所を求めるため、期間を持つ履歴を利用するType 2相当の設計を比較の中心とします。</p>
+<h2>時点結合と境界日の管理</h2><p>時点結合では、イベントの時点が履歴の有効期間に含まれるかを条件にして、対応する履歴行を特定します。今回のaddress_history.csvでは開始日を含み、終了日を含まない半開区間として扱います。終了日が空欄の場合は終了日がまだ設定されていないという条件です。</p>
+<p>したがって有効開始日がイベントの日付以前であり、終了日が空欄かイベントの日付が終了日より前である行を選びます。P001の旧住所の終了日は11月15日、新住所の開始日も11月15日なので、境界日には新住所だけが有効になります。</p>
+<p>イベントはUTCの発生時刻を持ちます。今回はそのUTCの日付と住所の有効日を比較するという教材上の条件を置きます。実務では業務上のタイムゾーンや日時の精度が異なる場合があるため、比較条件を定義する必要があります。</p>
+<p>また12月3日に確認した人物対応を過去のイベントへ適用することは、後から得た情報を用いた再分析です。当時の担当者がその人物対応を知っていたという意味ではありません。履歴の有効時点と確認時点を区別します。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" role="img" aria-label="11月15日にADDR-AからADDR-Bへ変更" style="width:100%;height:auto;"><rect x="25" y="48" width="295" height="42" rx="5" fill="#3176aa"/><rect x="320" y="48" width="295" height="42" rx="5" fill="#458a73"/><g fill="white" text-anchor="middle" font-size="18"><text x="170" y="75">ADDR-A / K101</text><text x="470" y="75">ADDR-B / K102</text></g><path d="M320 25V110" stroke="currentColor" stroke-dasharray="4 4"/><g fill="currentColor" font-size="14" text-anchor="middle"><text x="320" y="20">11月15日：新住所が有効</text><text x="150" y="118">11月10日：10単位</text><text x="490" y="118">11月20日：35単位</text><text x="320" y="157">開始日を含む／終了日を含まない</text></g></svg><figcaption>P001の住所履歴の模式図（時間の長さは縮尺なし）</figcaption></figure>
+<h2>実務例：現在の住所で過去のイベントまで集計する</h2><p>住所履歴の開始日を含み終了日を含まない条件を使って、5件のイベントに対応する住所を抽出します。人物対応は12月3日の結果、イベント日付はUTCとします。</p><div style="overflow-x:auto;"><table><caption>P001の住所履歴と仮の代理キー</caption><thead><tr><th scope="col">履歴キー（仮）</th><th scope="col">人物ID</th><th scope="col">住所</th><th scope="col">開始日</th><th scope="col">終了日</th></tr></thead><tbody><tr><th scope="row">K101</th><td>P001</td><td>ADDR-A</td><td>2026-01-01</td><td>2026-11-15</td></tr>
+<tr><th scope="row">K102</th><td>P001</td><td>ADDR-B</td><td>2026-11-15</td><td>未設定</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>発生日に対応する住所</caption><thead><tr><th scope="col">イベント</th><th scope="col">人物ID</th><th scope="col">日付</th><th scope="col">住所</th><th scope="col">数量</th></tr></thead><tbody><tr><th scope="row">EV001</th><td>P001</td><td>2026-11-10</td><td>ADDR-A</td><td>10</td></tr>
+<tr><th scope="row">EV002</th><td>P001</td><td>2026-11-20</td><td>ADDR-B</td><td>20</td></tr>
+<tr><th scope="row">EV003</th><td>P001</td><td>2026-11-20</td><td>ADDR-B</td><td>15</td></tr>
+<tr><th scope="row">EV004</th><td>P002</td><td>2026-11-20</td><td>ADDR-C</td><td>5</td></tr>
+<tr><th scope="row">EV005</th><td>P004</td><td>2026-11-21</td><td>ADDR-D</td><td>8</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>SCD方式の比較</caption><thead><tr><th scope="col">方式</th><th scope="col">保持方法</th><th scope="col">P001の過去住所</th></tr></thead><tbody><tr><th scope="row">Type 1</th><td>上書き</td><td>次元表からは取得不可</td></tr>
+<tr><th scope="row">Type 2</th><td>履歴行追加</td><td>有効期間によって特定可能</td></tr>
+<tr><th scope="row">Type 3</th><td>過去値の列</td><td>保持した範囲で比較可能</td></tr></tbody></table></div><p>P001の11月10日の数量10はADDR-Aに、11月20日の二件の数量35はADDR-Bに対応します。他の二件はADDR-Cに5、ADDR-Dに8となり、全体は58です。11月15日は旧住所ではなく新住所に対応する条件です。</p>
+<p>この分析は発生当時の人物の住所に基づくものであり、イベントの発生場所別の集計ではありません。またP002の人物対応は暫定であるため、確認状態を利用者に明示します。</p>
+<p>共通CSVには代理キーが含まれていません。今回のK101、K102はType 2設計を説明するための仮の値であり、原本の変更やDWHへの登録は行っていません。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>過去の住所を有効期間付きの行として保持する代表的な方式は？</p><ol type="A"><li>Type 1</li><li>Type 3のみ</li><li>CDCのみ</li><li>Type 2</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：通常は属性を上書きする。</li><li>B：限定された過去値を列として保持する。</li><li>C：変更を取得する考え方であり履歴構造そのものではない。</li><li>D：正解。履歴行を追加する。</li></ul></details>
+<h3>問題2</h3><p>P001の11月10日のイベントに対応する住所は？</p><ol type="A"><li>ADDR-A</li><li>ADDR-B</li><li>ADDR-C</li><li>不明</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。11月15日より前の有効期間に含まれる。</li><li>B：11月15日から有効である。</li><li>C：P002の住所である。</li><li>D：履歴に対応する行がある。</li></ul></details>
+<h3>問題3</h3><p>半開区間の条件で11月15日に有効な住所は？</p><ol type="A"><li>旧住所と新住所の両方</li><li>ADDR-Bだけ</li><li>ADDR-Aだけ</li><li>どちらも無効</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：終了日は旧住所に含まれない。</li><li>B：正解。新住所の開始日を含む。</li><li>C：旧住所の終了日は排他的である。</li><li>D：新住所が有効になる。</li></ul></details><h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>住所の履歴を残す方法は分析目的で選ぶんですね。今回はType 2に相当する構成が適しています。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。時点結合で一件ずつ対応を確認し、発生場所と住所を混同しないようにしよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>ここまでの集計結果を管理者が分かりやすく確認できる画面を作りたいです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はBI、KPI、指標の定義と可視化を学ぼう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>
