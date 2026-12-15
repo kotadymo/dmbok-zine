@@ -1,0 +1,76 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 060
+Bloggerタイトル: 【DMBOK】データプロファイリング・分布・欠損・重複候補・SQL｜間違ったデータは何件ある？【060】
+ファイル名: 060-dmbok-profiling.html
+パーマリンク: 060-dmbok-profiling
+検索向け説明文: データの品質を改善するには、まず実際にどのような値が存在しているか把握する必要があります。今回はデータプロファイリングを学び、共通原データの分布、欠損、参照先のない値、重複候補を調べます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データ品質, データプロファイリング, 分布, 欠損, 重複候補, SQL
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: DQ02
+使用データ: residents_raw.csv, worlds.csv, expected_results.json
+アイキャッチ案: 十件の原データから品質問題の候補を探すの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-060.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article"><p>データの品質を改善するには、まず実際にどのような値が存在しているか把握する必要があります。今回はデータプロファイリングを学び、共通原データの分布、欠損、参照先のない値、重複候補を調べます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>十件の原データから品質問題の候補を探す</h2><p>まきは品質報告を作るため、十件の住民原データを開いた。全行を目で読んでいけば不備を見つけられるように思えたが、担当者は将来、何百万件もの記録を同じ方法で調べるのは難しいと指摘した。</p>
+<p>支援ナビゲーターは、まず項目ごとの値の分布や欠損、異なる値の数、最大値や最小値などを確認する方法を提案した。まきは生年月日の空欄を一件見つけ、世界IDの分布にMATRIX-99が一件あることも確認した。状態コードにはACTIVE、INACTIVE、Aの三種類が存在した。</p>
+<p>さらに氏名と生年月日の組を調べると、ALEXとRENの二組が見つかった。第043話の確認証拠ではALEXは同一人物、RENは別人と判定されていた。しかし原データだけを調べるプロファイリングの結果は、あくまで一致する組が二つあるという事実である。</p>
+<p>まきは観測した事実と、業務上の誤りであるという判断を別の欄に記録した。担当者が調査結果を再現できるように、SQLの考え方も整理することにした。今回は元のCSVから結果を検算し、SQLはデータベースへ取り込んだ場合の参考例として示す。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>十件なら目で確認できますが、大量のデータでは難しいですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>列の分布、欠損、異なる値の数などを集計して特徴を把握しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>同じ氏名と生年月日が二組あります。これが重複二組という結果でしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>一致候補二組という結果だ。本人の同一性については独立した証拠を確認する必要がある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>世界IDのMATRIX-99は一覧にないので、参照検査では不合格と判断できますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。ただし正しい世界IDを決めるには証拠が必要だ。観測、検査、訂正を分けて扱おう。</p></div></div></div>
+<h2>データプロファイリング（Data Profiling）</h2><p>データプロファイリングは、データの内容、構造、分布、関係などを調べ、特徴や品質上の問題の候補を把握する活動です。新しい情報源を分析用に取り込むとき、品質ルールを設計するとき、既存データの状態を確認するときなどに利用できます。</p>
+<p>列単位の調査では、件数、欠損件数、異なる値の数、頻度、最小値、最大値、文字列の長さなどを確認することが考えられます。日付や数値については型として解釈できるかも重要です。複数の列については組み合わせの一意性や関連を調べる方法があります。</p>
+<p>表の間の関係を調べるプロファイリングもあります。例えば住民記録のworld_idを世界参照一覧と比較すると、参照先が存在しない値を見つけることができます。参照先が存在することは、所属情報の事実が正しいこととは別です。</p>
+<p>プロファイリングは、品質上の問題を発見するための重要な入口です。ただし観測した分布だけで、業務上の許容値や正しい値を確定することはできません。業務ルール、責任者、確認証拠との照合が必要です。</p>
+<h2>欠損・頻度分布・異常値</h2><p>欠損は必要な値が記録されていない状態を調べる観点です。SQLのNULL、空文字、空白だけの文字列、未確認を示す特定コードなど、欠損として扱う表現はシステムによって異なります。何を欠損とするかを定義してから集計します。</p>
+<p>共通原データのR004には生年月日の空欄があります。CSVの空欄をSQLのNULLとして取り込む場合と空文字として取り込む場合では、検査式を調整する必要があります。今回は空欄を欠損として数えます。</p>
+<p>頻度分布は値がどの程度出現するかを把握する方法です。世界IDには四種類の値があり、そのうちMATRIX-99は参照一覧に存在しません。状態コードAは一件だけですが、少数であることだけでは誤りと断定できません。SIM-Aの元コードとして意味があり、共通化する際にはACTIVEに対応します。</p>
+<p>異常値の調査では値域や業務上の期待を確認します。R005の2099年1月1日は基準日より未来であり、Q02の条件には合格しません。最小値や最大値などの統計は調査の助けになりますが、全ての異常を検出できるわけではありません。</p>
+<h2>一意性・候補キー・組み合わせの調査</h2><p>候補キーは、関係の各行を一意に識別できる最小の属性集合という設計上の概念です。プロファイリングである属性の値が全行で異なることを確認すると、キー候補を調べる手掛かりになります。ただし現在の小規模データで重複がないことだけでは、将来も一意であるという業務上の保証にはなりません。</p>
+<p>今回のrecord_idは十件すべて異なります。氏名と生年月日の組み合わせではALEXとRENの二組が一致します。これは人物を識別するための候補条件に使える場合がありますが、一意な人物キーとして無条件に使用できないことを示しています。</p>
+<p>プロファイリングで一致候補を抽出する際に、比較用に前後の空白を除くなどの標準化を行うことがあります。ただし比較用の変換で原本を変更する必要はありません。また変換によって異なる値が同じ表現になる場合には、変換前の情報を保持します。</p>
+<p>重複候補を扱う際には、同じ値を持つグループ数と、そのグループに含まれる記録数を区別します。本教材では二組の候補に四件の記録が含まれます。候補が二組あることと、二件を削除すべきであることは異なります。</p>
+<h2>SQLによる調査と結果の解釈</h2><p>関係データベースなどに取り込んだデータでは、SQLで件数や分布、欠損、組み合わせを調査できます。COUNT(*)は条件に該当する行数を数えます。COUNT(列名)は通常NULLを除いて数えるため、欠損をどのように取り込んだかによって結果が異なることがあります。</p>
+<p>GROUP BYを使うと値ごとにグループ化でき、HAVINGを使うと集計結果に条件を指定できます。氏名と生年月日でグループ化し、件数が一より大きいグループを抽出する方法は、同じ組み合わせを持つ候補を調べる例です。</p>
+<p>参照関係については、外部結合やNOT EXISTSなどを使用して参照先のない値を調べることができます。NULLの扱いやデータ型、照合順序、文字列比較の規則などは採用するDBMSや取り込み方法によって異なるため、実際のデータで動作を確認します。</p>
+<p>調査結果を記録するときは、対象データ、取得時点、使用した条件、件数、例外の識別子などを残します。データを修正した後に再度調査する場合も、同じ条件で比較できるようにします。今回のSQLは説明用であり、DBMSで実行した結果ではありません。</p>
+<h2>実務例：十件の原データから品質問題の候補を探す</h2><p>基準時点のresidents_raw.csvを対象に、世界IDと状態コードの頻度、欠損、一致候補を調べます。原本を変更せず、後日取得した確認証拠とは区別します。</p><div style="overflow-x:auto;"><table><caption>世界IDの頻度</caption><thead><tr><th scope="col">world_id</th><th scope="col">件数</th><th scope="col">参照一覧</th></tr></thead><tbody><tr><th scope="row">MATRIX-01</th><td>5</td><td>登録あり</td></tr><tr><th scope="row">REAL-01</th><td>1</td><td>登録あり</td></tr><tr><th scope="row">MATRIX-02</th><td>3</td><td>登録あり</td></tr><tr><th scope="row">MATRIX-99</th><td>1</td><td>未登録</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>状態コードの頻度</caption><thead><tr><th scope="col">元のstatus</th><th scope="col">件数</th></tr></thead><tbody><tr><th scope="row">ACTIVE</th><td>8</td></tr><tr><th scope="row">A</th><td>1</td></tr><tr><th scope="row">INACTIVE</th><td>1</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>一致候補</caption><thead><tr><th scope="col">比較用氏名・生年月日</th><th scope="col">該当記録</th><th scope="col">件数</th></tr></thead><tbody><tr><th scope="row">ALEX|1990-04-12</th><td>R001、R003</td><td>2</td></tr><tr><th scope="row">REN|1993-02-03</th><td>R009、R010</td><td>2</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>プロファイリングの概要</caption><thead><tr><th scope="col">観点</th><th scope="col">結果</th></tr></thead><tbody><tr><th scope="row">行数</th><td>10</td></tr><tr><th scope="row">異なるrecord_id</th><td>10</td></tr><tr><th scope="row">生年月日の欠損</th><td>1：R004</td></tr><tr><th scope="row">未来日</th><td>1：R005</td></tr><tr><th scope="row">前後空白</th><td>1：R006</td></tr><tr><th scope="row">一致候補</th><td>2組（4記録）</td></tr></tbody></table></div><h3>参考SQL（CSVを表へ取り込んだ場合）</h3><pre><code>SELECT world_id, COUNT(*) AS n
+FROM residents_raw
+GROUP BY world_id;
+
+SELECT COUNT(*) AS missing_birth_date
+FROM residents_raw
+WHERE birth_date IS NULL OR TRIM(birth_date) = '';
+
+SELECT TRIM(name) AS normalized_name, birth_date, COUNT(*) AS n
+FROM residents_raw
+WHERE birth_date IS NOT NULL AND TRIM(birth_date) &lt;&gt; ''
+GROUP BY TRIM(name), birth_date
+HAVING COUNT(*) &gt; 1;
+
+SELECT r.record_id, r.world_id
+FROM residents_raw r
+WHERE NOT EXISTS (
+  SELECT 1 FROM worlds w WHERE w.world_id = r.world_id
+);</code></pre><p>birth_dateを文字列として取り込む前提の例です。日付型で取り込む場合はNULLや型に応じて条件を調整します。</p><p>共通CSVを用いた独立計算では、欠損一件、未来日一件、氏名前後の空白一件、氏名と生年月日の一致候補二組を確認しました。世界IDの頻度はMATRIX-01が五件、MATRIX-02が三件、REAL-01が一件、MATRIX-99が一件です。</p>
+<p>候補二組の同一性については、第043話で用いた独立証拠による判定を参照できます。ただし原データのプロファイリング結果だけを本人確認済みの結論に置き換えてはいけません。</p>
+<p>今回の集計は十件という教材用の小規模データの結果です。実際の大規模基盤の処理性能や、すべての品質問題の発見を保証するものではありません。次回は観測した特徴をもとに、どのような条件で合否を判定するかを考えます。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>プロファイリングの主な目的は？</p><ol type="A"><li>原本を必ず削除する</li><li>すべての値を推測で補う</li><li>データの特徴や問題候補を把握する</li><li>全属性を本人確認済みにする</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：原本保全が必要である。</li><li>B：根拠が必要である。</li><li>C：正解。分布や欠損などを調査する。</li><li>D：別の証拠が必要である。</li></ul></details>
+<h3>問題2</h3><p>氏名と生年月日の一致候補は何組か？</p><ol type="A"><li>1組</li><li>4組</li><li>10組</li><li>2組</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：二組存在する。</li><li>B：候補に含まれる記録数である。</li><li>C：原記録数である。</li><li>D：正解。ALEXとRENの二組である。</li></ul></details>
+<h3>問題3</h3><p>小規模データである列の値がすべて異なる場合は？</p><ol type="A"><li>キー候補の手掛かりとし業務上の一意性を確認する</li><li>将来の一意性も必ず保証される</li><li>本人確認が完了したとみなす</li><li>すべての制約を不要とする</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。観測した事実と設計上の保証は別である。</li><li>B：将来のデータに対する保証ではない。</li><li>C：本人確認とは異なる。</li><li>D：制約の検討は必要である。</li></ul></details>
+<h2>参考資料</h2><ul><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li><li><a href="https://www.damadmbok.org/dmbok2-revisions">DAMA-DMBOK2改訂情報</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>プロファイリングでデータの分布や欠損、一致候補を調べられるんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。調査で分かった事実と、業務上の判定や訂正の根拠を分けよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>次はどの値なら合格なのか、担当者によって判断が変わらないようにしたいです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は品質ルールの対象、分母、閾値、例外を定義しよう。</p></div></div></div></article>
