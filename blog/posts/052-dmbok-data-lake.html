@@ -1,0 +1,61 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 052
+Bloggerタイトル: 【DMBOK】DWH設計方式・データマート・レイク・レイクハウス｜データレイクに全部入れればいい？【052】
+ファイル名: 052-dmbok-data-lake.html
+パーマリンク: 052-dmbok-data-lake
+検索向け説明文: さまざまなデータを柔軟に保存できる基盤は便利ですが、保存しただけで分析に使えるようになるわけではありません。今回はDWHの設計方式、データマート、データレイクとレイクハウスの役割を比較します。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, DWH・BI, DWH設計方式, データマート, レイク, レイクハウス
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: BI06
+使用データ: residents_raw.csv, events.csv, documents.csv, identity_resolution.csv
+アイキャッチ案: あらゆるデータを未整理のまま一つの場所へ保存する案の馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-052.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article"><p>さまざまなデータを柔軟に保存できる基盤は便利ですが、保存しただけで分析に使えるようになるわけではありません。今回はDWHの設計方式、データマート、データレイクとレイクハウスの役割を比較します。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>あらゆるデータを未整理のまま一つの場所へ保存する案</h2><p>まきは分析用のイベント、住民記録、文書台帳などを管理する仕組みを見直していた。担当者の一人は、今後画像や文章も利用する可能性があるため、すべてのファイルを一つの保存領域に入れる案を出した。保存時にデータの構造を細かく決めなければ、新しい情報源を追加しやすいという考えだった。</p>
+<p>しかしまきは、以前の文書管理編で、分類や版が分からなければ必要な資料を見つけられなかったことを思い出した。原データの状態コードや世界IDにも未確認の値が存在していた。保存先を統一するだけでは、どの情報を利用してよいか、どの値が信頼できるかという問題は解決しない。</p>
+<p>支援ナビゲーターは、原本を保存する領域と、変換・検証したデータを提供する領域を区別するよう助言した。さらに業務ごとに必要な分析用データを提供する構造も考えられる。まきはデータレイクを利用する可能性を検討しつつ、DWHやデータマートが担う役割も整理した。</p>
+<p>今回は特定製品を導入するのではなく、共通CSVと既存の管理情報をどのような論理的な領域へ配置するかという設計案を作成する。元の記録を保全し、暫定の人物情報や未解決の品質問題を隠さず、必要なデータだけを適切な条件で分析へ提供することを目指した。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>データレイクに全部入れれば、後から自由に分析できると聞きました。DWHはもういらないのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>柔軟に保存できることと、業務で信頼して分析できることは別だ。DWHやデータマートには意味や構造を整理して提供する役割がある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>原データをそのまま保存して、後から変換する構成なら再分析しやすそうです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。ただし原本のアクセス権限、保持条件、メタデータ、品質管理も必要になる。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>分析部門ごとにデータマートを作ると、また指標がばらばらになりませんか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>共通の定義や次元を利用する設計が大切だ。保存の構成と業務上の意味を別々に考えよう。</p></div></div></div>
+<h2>企業DWHの設計方式</h2><p>DWHを組織全体へ展開するときには、どの範囲からデータを統合し、どのように分析用の構造を提供するかという設計上の選択があります。代表的な考え方として、企業全体の統合モデルを中心とする方法と、業務プロセスごとの次元モデルを段階的に整備する方法が知られています。</p>
+<p>前者はインモン型のアプローチとして紹介されることがあり、企業全体の統合されたDWHを整備し、そのデータから利用目的に応じたデータマートを提供する構成が代表例です。統合された業務定義や全体モデルを重視します。一方、広い範囲の調整や設計が必要になる場合があります。</p>
+<p>後者はキンボール型のアプローチとして紹介されることがあり、業務プロセスごとのファクトとディメンションを整備し、適合ディメンション（Conformed Dimensions）などの共通定義によって複数の分析領域を関連付ける構成が代表例です。段階的に分析価値を提供しやすい場合がありますが、各領域の共通性を維持する管理が必要です。</p>
+<p>これらは代表的な設計思想の比較であり、実際のシステムが必ずどちらか一方に分類されるわけではありません。複数の考え方を組み合わせることもできます。必要な統合範囲、既存システム、組織の責任分担、利用者の要件などを確認して選択します。</p>
+<h2>データマート（Data Mart）</h2><p>データマートは、特定の業務領域や利用者の目的に合わせて提供する分析用データのまとまりです。例えばサービス利用の分析、データ品質の監視、人物確認の作業状況など、異なる目的に応じた構成を考えることができます。</p>
+<p>企業DWHから必要な範囲を取り出す従属型のデータマートや、元システムなどから個別に取得する独立型のデータマートなどの構成が考えられます。独立して作ることで特定の要求へ早く対応できる場合もありますが、他の分析領域とデータの意味や更新条件が異なる可能性があります。</p>
+<p>例えばサービス利用マートがイベント件数を数え、人物確認マートが人物ID数を数えること自体は問題ではありません。しかし両方が同じ名称の人数指標を異なる条件で提供すると、利用者が混乱する可能性があります。第051話で学んだ指標定義やセマンティック層を活用して共通の意味を管理します。</p>
+<p>データマートは必ず別の物理的なデータベースとして構築しなければならないわけではありません。共通基盤上の表やビューなどで目的別のデータを提供する構成もあります。重要なのは、利用目的と責任、提供するデータの範囲を明確にすることです。</p>
+<h2>データレイク（Data Lake）</h2><p>データレイクは、さまざまな形式や構造を持つデータを柔軟に保持し、後から必要な処理や分析に利用できるようにする基盤の考え方です。表形式のデータだけでなく、ログ、文書、画像などを保持する用途が考えられます。</p>
+<p>保存したデータを読み取る際に必要な構造を適用する考え方は、Schema-on-readと呼ばれることがあります。一方、格納前に構造を定義し検査する考え方はSchema-on-writeと呼ばれることがあります。実際のレイクやDWHはこれらの方法を組み合わせることがあり、どちらか一方だけを使用するとは限りません。</p>
+<p>レイクであっても、取得元、取得時点、形式、機密性、保持条件、品質状態などを管理する必要があります。元のファイルを保存しておくことは再処理の助けになりますが、意味や所在が分からなければ利用が難しくなります。管理されていないデータの集積は、データスワンプという言葉で説明されることがあります。</p>
+<p>例えば本教材の住民原データには欠損や未登録世界IDがあります。原本として保存することは必要ですが、未検証の値をそのまま正式な人物マスターとして提供してはいけません。原本の保全と分析用の品質条件を区別します。</p>
+<h2>レイクハウス（Lakehouse）と論理的な領域分離</h2><p>レイクハウスは、データレイクの柔軟な保存の考え方と、DWHで重視される表管理、整合性、分析性能などの能力を組み合わせようとする、比較的新しいデータ基盤のアプローチです。ここではDMBOKの基礎概念を現代の実務へ接続する発展事項として扱います。</p>
+<p>具体的に提供される機能や保証は採用する製品や構成によって異なります。レイクハウスという名称だけで、すべての更新が特定の整合性条件を満たすことや、あらゆる分析が高速になることを保証するわけではありません。必要な処理の特性、運用、権限、復旧、費用などを確認します。</p>
+<p>共通基盤の設計では、原本を保存するraw領域、変換や検査を行う領域、利用目的に応じた分析用領域などを論理的に分離することが考えられます。名称や領域の数は組織によって異なります。ある検査を通過しただけのデータを、すべての品質条件に合格したものと表示しないことが重要です。</p>
+<p>今回のケースでは、原本と後日確認された人物対応や訂正候補を区別し、イベントファクトや次元、指標を分析目的に合わせて提供する構成を考えます。文書台帳に本文は含まれていないため、保存されている文書本文や画像の実体が存在すると仮定しません。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="原本から検証統合、分析提供への論理構成" style="width:100%;height:auto;"><g fill="#e7f4ed" stroke="#458a73"><rect x="20" y="25" width="600" height="60" rx="8"/><rect x="20" y="105" width="600" height="60" rx="8"/><rect x="20" y="185" width="600" height="60" rx="8"/></g><g fill="#184d3e" text-anchor="middle"><text x="320" y="48" font-size="17">原本（raw）</text><text x="320" y="70" font-size="14">元の値・取得時点・アクセス条件</text><text x="320" y="128" font-size="17">検証・統合</text><text x="320" y="150" font-size="14">品質検査・証拠・例外管理・変換履歴</text><text x="320" y="208" font-size="17">分析用の提供</text><text x="320" y="230" font-size="14">DWH・マート相当の構造・共通指標</text></g><path d="M320 85V105m-5-5 5 5 5-5M320 165V185m-5-5 5 5 5-5" fill="none" stroke="#458a73" stroke-width="2"/></svg><figcaption>論理的な領域分離の例。物理構成や製品は未選定。</figcaption></figure>
+<h2>実務例：あらゆるデータを未整理のまま一つの場所へ保存する案</h2><p>共通ケースの既存データを用い、原本、検証・統合結果、分析用の提供という三つの論理的な領域に役割を割り当てます。物理的な基盤は選定せず、実際のファイル移動やデータベース構築は行いません。</p><div style="overflow-x:auto;"><table><caption>分析基盤の役割比較</caption><thead><tr><th scope="col">構成</th><th scope="col">主な目的</th><th scope="col">注意点</th></tr></thead><tbody><tr><th scope="row">DWH</th><td>統合された分析用データの管理</td><td>履歴・定義・品質</td></tr>
+<tr><th scope="row">データマート</th><td>目的別の分析用提供</td><td>共通指標との整合</td></tr>
+<tr><th scope="row">データレイク</th><td>多様な形式の柔軟な保持</td><td>所在・分類・権限・品質</td></tr>
+<tr><th scope="row">レイクハウス</th><td>柔軟な保存と分析管理能力の組み合わせ</td><td>具体的な機能と保証の確認</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>共通ケースの論理配置案</caption><thead><tr><th scope="col">領域</th><th scope="col">対象</th><th scope="col">管理条件</th></tr></thead><tbody><tr><th scope="row">raw</th><td>住民原記録10件・イベント5件・文書台帳</td><td>元の値と取得時点を保持</td></tr>
+<tr><th scope="row">検証・統合</th><td>人物ID9種類・証拠に基づく訂正候補</td><td>確認済み6・暫定3を区別</td></tr>
+<tr><th scope="row">分析用</th><td>イベントファクト5件・次元・指標</td><td>数量58、粒度・時点を照合</td></tr>
+<tr><th scope="row">例外管理</th><td>未解決値や変換例外</td><td>理由・責任・審査状態を記録</td></tr></tbody></table></div><p>この構成では原データを保存することと、正式な分析値として提供することを別の活動として扱います。例えばR007の未登録世界IDは原本に保持し、確認証拠を用いた訂正候補は出所と確認時点を伴う別の情報として管理します。</p>
+<p>分析用のイベントは五件で、数量合計58を維持する条件です。人物対応が変更された場合でも、元のイベントを失わずに、使用した対応表の版や確認時点を記録して再分析できる構成を考えます。</p>
+<p>まきは小規模な教材データを用いて論理的な構成案を作りました。実際のデータ量、費用、性能、可用性、製品機能を比較した結果ではないため、特定の基盤が最適であるとは断定しません。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>データマートの役割として適切なのは？</p><ol type="A"><li>特定の目的に合わせた分析用データを提供する</li><li>すべての情報源を無条件に廃棄する</li><li>本人確認の証拠を省略する</li><li>すべての分析を禁止する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。業務領域や利用目的に応じた提供を行う。</li><li>B：出所の保全が必要である。</li><li>C：確認は別途必要である。</li><li>D：分析を支援する構成である。</li></ul></details>
+<h3>問題2</h3><p>データレイクに原データを保存する際に必要なのは？</p><ol type="A"><li>保存するだけで品質を保証する</li><li>全員に閲覧を許可する</li><li>出所・分類・権限・品質状態などを管理する</li><li>必ず元の値を訂正して上書きする</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：保存と品質は別である。</li><li>B：適切な権限が必要である。</li><li>C：正解。利用可能な状態を継続して管理する。</li><li>D：原本を保持する。</li></ul></details>
+<h3>問題3</h3><p>レイクハウスについて適切な説明は？</p><ol type="A"><li>名称だけであらゆる性能を保証する</li><li>柔軟な保存と分析管理の能力を組み合わせる考え方</li><li>データマートを必ず禁止する仕組み</li><li>すべてのメタデータを不要にする方式</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：実装や要件によって異なる。</li><li>B：正解。具体的な機能と保証は構成ごとに確認する。</li><li>C：目的別提供は可能である。</li><li>D：メタデータ管理は重要である。</li></ul></details><h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>保存基盤を一つにしても、原本と検証結果、分析用データを区別する必要があるんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。DWH、マート、レイクなどは目的に応じて組み合わせよう。レイクハウスは発展的な選択肢だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>データが増えると、どこに何があり、どんな意味なのか調べる仕組みが必要ですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回からはメタデータ管理編だ。データを説明する情報の種類と役割を学ぼう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>
