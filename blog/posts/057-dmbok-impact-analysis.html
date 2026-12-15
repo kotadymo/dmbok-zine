@@ -1,0 +1,56 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 057
+Bloggerタイトル: 【DMBOK】影響分析・依存グラフ・変更管理｜この項目を消したら何が壊れる？【057】
+ファイル名: 057-dmbok-impact-analysis.html
+パーマリンク: 057-dmbok-impact-analysis
+検索向け説明文: データの一項目を削除するだけでも、その項目を参照する処理やレポートに影響する場合があります。今回はデータリネージを下流へたどり、変更の影響を調べる方法を学びます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, メタデータ管理, 影響分析, 依存グラフ, 変更管理
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: ME05
+使用データ: lineage.csv
+アイキャッチ案: 生年月日の列を削除する提案が届くの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-057.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article"><p>データの一項目を削除するだけでも、その項目を参照する処理やレポートに影響する場合があります。今回はデータリネージを下流へたどり、変更の影響を調べる方法を学びます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>生年月日の列を削除する提案が届く</h2><p>管理室では個人情報を必要以上に保持しないため、住民原データの項目を見直すことになった。担当者の一人は、分析担当者に生年月日の詳細を見せる必要がないなら、birth_dateという列を原データから削除すればよいと提案した。</p>
+<p>まきは第030話で学んだデータ最小化を思い出した。しかし分析担当者へ詳細を提供しないことと、元の情報を保全する領域から項目を削除することは異なる。以前の演習では、欠損した生年月日の訂正や未来日の修正に確認証拠が利用されていた。また年齢帯の分析にも生年月日が関係している。</p>
+<p>支援ナビゲーターは、変更の目的と変更対象を先に明確にするよう助言した。今回は原データのbirth_dateを将来のスキーマから取り除く仮の提案について調査することにした。共通演習データの原本は変更しない。</p>
+<p>まきはlineage.csvを開き、元の列から下流への経路をたどった。作業領域の生年月日、マスターの生年月日、BIの年齢帯という三つの項目が見つかった。直接参照する項目だけではなく、さらにその先の処理にも影響する可能性があった。まきは削除をすぐに実行せず、業務目的、保持条件、代替手段、関係者への通知を整理した。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>分析担当者に生年月日を見せないために、元の列を削除する案が出ました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>提供項目を制限することと原本の列を削除することは別だ。変更の目的と対象を確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>直接つながっているのはstaging.birth_dateだけですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そこからmaster.birth_date、さらにbi.age_bandへつながる。間接的な依存も調べる必要がある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>三つの項目が見つかったので、これらは必ず壊れるのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>依存があることは影響の可能性を示す。実際の障害や影響の程度は代替処理や実装を確認して判断しよう。</p></div></div></div>
+<h2>影響分析（Impact Analysis）とは</h2><p>影響分析は、予定されている変更などによって影響を受ける可能性があるデータ、処理、システム、業務、利用者などを調べる活動です。列の追加や削除、型の変更、コードの意味の変更、変換規則の改訂などが分析の対象になります。</p>
+<p>例えば表の列を削除すると、その列を直接参照するSQLが動作しなくなる可能性があります。さらにそのSQLによって作られた集計表やレポートも影響を受けるかもしれません。変更する項目だけを見るのではなく、利用している対象との関係を確認することが重要です。</p>
+<p>影響には技術的な障害だけでなく、業務上の意味の変化もあります。状態コードの定義を変更してもファイル形式や列の型が変わらない場合があります。しかし稼働中記録数の計算結果が変われば、利用者の意思決定に影響する可能性があります。</p>
+<p>影響分析は変更を禁止するための活動ではありません。必要な変更を安全に進めるため、関係者が影響を理解し、代替手段や試験、移行の方法を検討できるようにすることが目的です。</p>
+<h2>直接依存と間接依存</h2><p>データリネージを有向グラフとして扱う場合、頂点はデータ項目などを表し、辺は元の項目から利用先の項目への依存を表します。ある項目から直接つながる項目だけでなく、その先に到達できる項目も調べることができます。</p>
+<p>直接依存は、変更対象を直接利用している関係です。今回のresidents_raw.birth_dateの直接の下流はstaging.birth_dateです。間接依存は、別の項目や処理を経由して変更対象に関係するものです。master.birth_dateとbi.age_bandはこの例では間接的な下流項目になります。</p>
+<p>下流への探索では、同じ項目へ複数の経路から到達する場合があります。同じ項目を複数回数えないように、探索済みの頂点を管理する方法が考えられます。循環がある場合も、無限に探索を続けないために同様の管理が必要です。</p>
+<p>今回の依存関係は五行のCSVで定義されています。その範囲では生年月日の経路と状態コードの経路は別々です。ただし表に記録されていない依存関係が存在しないと保証するものではありません。実際の変更前にはSQLや処理定義、利用者への確認などによって調査範囲を補います。</p>
+<h2>依存関係と実際の影響を区別する</h2><p>依存する項目が見つかったことは、変更によって確認すべき対象が見つかったことを意味します。必ず障害が発生することや、すべての値が変化することを意味しません。</p>
+<p>例えば元のbirth_dateを削除しても、適切な別の情報源から必要な値を取得する処理に変更できる場合があります。一方、代替手段が存在しない場合には、日付の解釈や確認済み値の選択、年齢帯の計算が行えなくなる可能性があります。実際の処理の構成と必要な要件を確認します。</p>
+<p>影響の程度は、処理の重要性、利用者、代替手段、許容される停止時間、法的または契約上の要件などにも左右されます。依存グラフだけから障害時間や損失額を計算することはできません。</p>
+<p>データを削除する目的が機密情報の提供範囲を制限することであれば、権限のある領域に原本を保持し、分析用の提供データでは年齢帯などの必要な属性だけを使用する方法も検討できます。ただし保持自体が適切かどうか、再識別の可能性などは別途確認します。</p>
+<h2>変更管理と関係者への通知</h2><p>変更を実施する前には、変更の理由、対象、依存関係、業務上の影響、代替方法、移行手順、試験項目などを整理します。影響するデータの責任者や利用者、技術担当者と協議し、定められた承認を取得します。</p>
+<p>スキーマ変更では、新旧の処理が一定期間共存する必要がある場合があります。利用者へ変更を通知し、新しい仕様に対応したことを確認してから旧項目の利用を終了する方法などが考えられます。どの方法が適切かは変更内容によります。</p>
+<p>変更後には、処理が実行できるかだけでなく、結果の件数や計算条件、品質、権限などが要件に適合するかを確認します。関連する用語集、データ辞書、カタログ、リネージも更新する必要があります。</p>
+<p>問題が起きた場合の切り戻しや復旧の方法も事前に検討します。ただし実際に削除した情報を復元することには、保持やプライバシーに関する条件が適用される場合があります。復旧可能だから自由に削除できるという判断は避けます。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="影響分析・依存グラフ・変更管理" style="width:100%;height:auto;"><rect x="35" y="5" width="570" height="52" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="50" y="25" font-size="15" font-weight="bold" fill="#184d3e">変更対象</text><text x="50" y="45" font-size="14" fill="#184d3e">residents_raw.birth_date</text><path d="M320 57v21m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="35" y="78" width="570" height="52" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="50" y="98" font-size="15" font-weight="bold" fill="#184d3e">直接依存</text><text x="50" y="118" font-size="14" fill="#184d3e">staging.birth_date</text><path d="M320 130v21m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="35" y="151" width="570" height="52" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="50" y="171" font-size="15" font-weight="bold" fill="#184d3e">間接依存</text><text x="50" y="191" font-size="14" fill="#184d3e">master.birth_date</text><path d="M320 203v21m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="35" y="224" width="570" height="52" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="50" y="244" font-size="15" font-weight="bold" fill="#184d3e">間接依存</text><text x="50" y="264" font-size="14" fill="#184d3e">bi.age_band</text></svg><figcaption>記録済み依存の下流探索。実際の障害を意味しない。</figcaption></figure>
+<h2>実務例：生年月日の列を削除する提案が届く</h2><p>lineage.csvの五つの有向依存関係を対象に、residents_raw.birth_dateから到達できる下流項目を重複なしで抽出します。削除は仮定であり、実際には共通原本の変更を行いません。</p><div style="overflow-x:auto;"><table><caption>下流の探索結果</caption><thead><tr><th scope="col">距離</th><th scope="col">項目</th><th scope="col">変更前に確認する内容</th></tr></thead><tbody><tr><th scope="row">1：直接</th><td>staging.birth_date</td><td>日付解析の入力と欠損処理</td></tr><tr><th scope="row">2：間接</th><td>master.birth_date</td><td>確認証拠に基づく値の選択条件</td></tr><tr><th scope="row">3：間接</th><td>bi.age_band</td><td>基準日と年齢帯の計算条件</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>変更審査の確認票</caption><thead><tr><th scope="col">観点</th><th scope="col">対応案</th></tr></thead><tbody><tr><th scope="row">目的</th><td>詳細な生年月日の提供制限と原本削除を区別</td></tr><tr><th scope="row">影響</th><td>記録済み下流3項目と追加の依存を調査</td></tr><tr><th scope="row">代替</th><td>必要最小限の派生値提供を検討</td></tr><tr><th scope="row">承認</th><td>データ責任者・利用部門・保護担当者へ確認</td></tr><tr><th scope="row">検証</th><td>新旧仕様、変換結果、権限、品質を試験</td></tr><tr><th scope="row">実行</th><td>未承認・未実施</td></tr></tbody></table></div><p>直接依存は一項目、間接依存は二項目であり、既存のリネージ内で確認できる下流は合計三項目です。状態コードの経路にあるbi.active_recordsは今回の生年月日の経路から到達しません。ただし実際のシステムでは別の依存が存在する可能性があります。</p>
+<p>まきは三項目の影響調査を行う案を提出し、原本の列を削除することは保留します。今回の独立検算では依存グラフの到達可能性を確認しただけであり、実際の処理停止や障害の発生を確認したわけではありません。</p>
+<p>変更を実施するときには、変更後のリネージや用語の定義も維持しなければなりません。次回はその仕組みを学びます。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>residents_raw.birth_dateの直接の下流は？</p><ol type="A"><li>bi.age_band</li><li>staging.birth_date</li><li>bi.active_records</li><li>residents_raw.status</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：間接的な下流である。</li><li>B：正解。parse_dateの出力である。</li><li>C：別の経路である。</li><li>D：原データの別項目である。</li></ul></details>
+<h3>問題2</h3><p>記録された下流三項目が見つかった場合、適切なのは？</p><ol type="A"><li>すべての処理が必ず停止すると断定する</li><li>他の依存は存在しないと断定する</li><li>原本を即時削除する</li><li>実装・利用者・代替手段を確認して影響を評価する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：依存は影響の可能性を示す。</li><li>B：記録範囲には限界がある。</li><li>C：必要な承認と検証がない。</li><li>D：正解。調査結果に基づき変更を判断する。</li></ul></details>
+<h3>問題3</h3><p>影響分析で上流ではなく下流へたどる主な目的は？</p><ol type="A"><li>変更によって影響する利用先を探す</li><li>本人確認の証拠を発行する</li><li>保持期間を無条件に延長する</li><li>すべての権限を付与する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。直接・間接の利用先を確認する。</li><li>B：別の活動である。</li><li>C：保持要件は別に判断する。</li><li>D：権限管理の目的ではない。</li></ul></details>
+<h2>参考資料</h2><ul><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li><li><a href="https://www.damadmbok.org/dmbok2-revisions">DAMA-DMBOK2改訂情報</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>直接利用している項目だけではなく、その先の依存も調べる必要があるんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。影響の可能性と実際の障害を区別して、関係者と変更を判断しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>変更のたびに用語集やリネージを更新するのは大変そうです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はメタデータを収集し、維持する仕組みと責任を学ぼう。</p></div></div></div></article>
