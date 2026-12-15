@@ -1,0 +1,49 @@
+episode,filename,rubric,category_order,category,max_points,previous_v3_score,current_score,delta,evidence
+069,069-dmbok-mock-exam.html,article,1,tech,20,19,19,0,設問100問と14領域の技術説明は概ね整合。CDMP公式情報/DMBOK正規本文は今回外部再照合せず（受験方法・参考資料）。
+069,069-dmbok-mock-exam.html,article,2,coverage,10,10,10,0,出題配分表の14領域が100問。キー解説の領域表示も配分表と一致。
+069,069-dmbok-mock-exam.html,article,3,clarity,10,9,9,0,英語の全設問に日本語でA〜Dの説明がある。選択式の英語負荷は模試形式に含まれる。
+069,069-dmbok-mock-exam.html,article,4,story,10,9,10,1,「Question 014…役割に下線」「暫定の選択と…理由」を追加し、曖昧だった迷いを既存問題に結び付けた。
+069,069-dmbok-mock-exam.html,article,5,timeline,10,10,9,-1,068後・070前の模試として整合し、得点や合否を創作しない。一方「中盤のQuestion 014」は100問中14問目なので位置表現が不正確。
+069,069-dmbok-mock-exam.html,article,6,character,5,4,4,0,まき自身が設問の役割を読み、仮の選択と理由を記録する。成長は一場面で限定的。
+069,069-dmbok-mock-exam.html,article,7,dialogue,10,9,9,0,「何を手掛かりに…」「A〜D…比べ」と模試で使う対話。ただし導入/末尾とも固定交互の指導型。
+069,069-dmbok-mock-exam.html,article,8,integration,5,5,5,0,導入の具体場面をQ014の監査ログ/認可の区別と結び付け、解説での振返りに接続。
+069,069-dmbok-mock-exam.html,article,9,data,5,4,4,0,100問/90分=平均54秒、分野計100は算術整合。公式試験情報の現行性は未確認。
+069,069-dmbok-mock-exam.html,article,10,questions,5,4,4,0,Q001–100、各キーとA–D解説を読み、基準版と問題/解答HTMLを比較。Q077-Bの文型が他肢と異なり正答の手掛かりになり得る。
+069,069-dmbok-mock-exam.html,article,11,japanese,5,5,5,0,日本語の全肢解説は概ね簡明。「中盤のQuestion 014」は位置の言い方だけ要修正。
+069,069-dmbok-mock-exam.html,article,12,html,5,4,5,1,親によるChromium 375/1280px表示で横溢れなし。alt、表のcaption/headerなど静的構造も確認。Blogger公開表示は未確認。
+069,069-dmbok-mock-exam.html,article,0,TOTAL,100,92,93,1,カテゴリ別採点の合計。採点は編集上の判断で読者テストではない。
+069,069-dmbok-mock-exam.html,narrative,1,hook,10,7,8,1,冒頭で模擬試験と答案用紙を置き、試験日の場面を即提示。
+069,069-dmbok-mock-exam.html,narrative,2,problem_interest,10,8,9,1,Q014の監査ログ目的と認可の選択肢が具体的な迷いになる。
+069,069-dmbok-mock-exam.html,narrative,3,development_resolution,10,7,8,1,問いに下線、仮選択と理由を記録し、解説を保留。答え合わせ後に実際に再訪する場面まではない。
+069,069-dmbok-mock-exam.html,narrative,4,scene_timeline,10,9,8,-1,068→模試→070の流れは自然。ただしQ014/100を「中盤」と呼ぶのは位置的に早い。
+069,069-dmbok-mock-exam.html,narrative,5,knowledge_state,10,9,9,0,Q014の正答を話中に明かさず、解説を閉じている。学習済みの概念を問う場として一貫。
+069,069-dmbok-mock-exam.html,narrative,6,maki_agency_growth,10,8,9,1,選ぶ前に設問の役割を見て、理由を残す手順をまき自身が実行。
+069,069-dmbok-mock-exam.html,narrative,7,dialogue_naturalness,10,8,8,0,模試の解き方として自然だが、会話はAIの質問とまきの応答が説明的に続く。
+069,069-dmbok-mock-exam.html,narrative,8,dialogue_structure_variety,10,5,5,0,導入と末尾で計12発話、両方6ターンの交互形式。場面の具体化は進むが型は同じ。
+069,069-dmbok-mock-exam.html,narrative,9,story_explanation_integration,10,8,9,1,Q014での区別を記録し、末尾で全選択肢と理由を照合する学習法へ接続。
+069,069-dmbok-mock-exam.html,narrative,10,next_episode_ending,10,8,8,0,次話で知識を実務へ移す問いを残す。予告先は070のテーマと合う。
+069,069-dmbok-mock-exam.html,narrative,0,TOTAL,100,77,81,4,カテゴリ別採点の合計。069は試験教材用の短い物語として評価。
+070,070-dmbok-summary.html,article,1,tech,20,17,17,0,11領域、CDMP要件、品質評価を扱う。共通ケースは照合済みだが、DMBOK正規本文と資格の現行公開条件は今回外部再照合せず。
+070,070-dmbok-summary.html,article,2,coverage,10,9,9,0,11知識領域、学習ロードマップ、30日実践例、実務への接続を網羅。
+070,070-dmbok-summary.html,article,3,clarity,10,9,9,0,10記録/9 ID/6確認・3暫定、目的・責任・証拠を表や例で具体化。終盤は情報量が多い。
+070,070-dmbok-summary.html,article,4,story,10,8,9,1,新部門の「今日中に直せるか」に確認票と調査案で応じる。最終回のまとめ説明が大半で、ドラマの展開は小さい。
+070,070-dmbok-summary.html,article,5,timeline,10,8,10,2,冒頭の初日と現在を区別。10/9、確認6/暫定3、event5/58、R006のsequence=2をケース基準と照合。承認・本番・効果測定は未実施。
+070,070-dmbok-summary.html,article,6,character,5,4,5,1,「初日は…画面の定義・記録の出所・判断する人」を回想し、その後の証拠・承認条件・測定計画へ成長をつなぐ。
+070,070-dmbok-summary.html,article,7,dialogue,10,9,9,0,調査に必要な問いを対話で確認。会話は自然だが、AIが問い、まきが答える説明型も残る。
+070,070-dmbok-summary.html,article,8,integration,5,5,5,0,ケース上の未解決状態を、11領域/30日案/効果測定へつなぐ。
+070,070-dmbok-summary.html,article,9,data,5,5,5,0,10件、9 ID、6確認/3暫定、イベント5・合計58、R006 A→ACTIVE/seq2→INACTIVE、Q01–Q07数値が期待値と一致。
+070,070-dmbok-summary.html,article,10,questions,5,5,5,0,3問すべてのキーとA〜D説明を基準版と比較。定義・資格要件・候補検算後の承認判断を問う。
+070,070-dmbok-summary.html,article,11,japanese,5,4,5,1,以前の「何を確かめるか分からなかった」という過度な単純化を除き、001話の学びと成長を自然に表現。解説は長いが大きな不自然さなし。
+070,070-dmbok-summary.html,article,12,html,5,4,5,1,親のChromium 375/1280px表示で横溢れなし。alt、SVG aria-label、表caption/header、overflow構造を静的確認。Blogger公開表示は未確認。
+070,070-dmbok-summary.html,article,0,TOTAL,100,87,93,6,カテゴリ別採点の合計。採点は編集上の判断で読者テストではない。
+070,070-dmbok-summary.html,narrative,1,hook,10,8,8,0,初日の数字の食い違いと、終盤の新部門相談を並べる。最終回の要約が前に出る。
+070,070-dmbok-summary.html,narrative,2,problem_interest,10,9,9,0,「今日中に直せるか」という要請に、定義・粒度・時点・出所を尋ねる課題を置く。
+070,070-dmbok-summary.html,narrative,3,development_resolution,10,8,8,0,修正せず確認票を作り、調査・証拠・承認・基準値・再測定の案を示す。未承認のため解決済みにしない。
+070,070-dmbok-summary.html,narrative,4,scene_timeline,10,8,9,1,赴任初日から現在へ進み、初回記憶と数値/承認状態に矛盾なし。
+070,070-dmbok-summary.html,narrative,5,knowledge_state,10,7,10,3,初日に止まって確認項目を学んだことを認め、今は「証拠や担当、承認条件、結果の測り方」まで計画化したとする。6確認/3暫定も維持。
+070,070-dmbok-summary.html,narrative,6,maki_agency_growth,10,9,9,0,相談に対し、即修正せず相手と確認票を埋める提案を自ら出し、決定/承認権限を越えない。
+070,070-dmbok-summary.html,narrative,7,dialogue_naturalness,10,8,8,0,利用目的や責任者を問う対話は筋が通る。台詞には専門説明が一部集中。
+070,070-dmbok-summary.html,narrative,8,dialogue_structure_variety,10,7,7,0,導入8発話・締め6発話で長短は違うが、両方ともまき開始・AI交互の固定配置。
+070,070-dmbok-summary.html,narrative,9,story_explanation_integration,10,9,9,0,初日の数字、人物ID、R006、承認状態を知識領域と改善計画へ結び付ける。
+070,070-dmbok-summary.html,narrative,10,next_episode_ending,10,9,9,0,全70話の完結を明記しつつ、次担当への引継ぎと新部門相談でデータ管理継続を示す。
+070,070-dmbok-summary.html,narrative,0,TOTAL,100,82,86,4,カテゴリ別採点の合計。069は試験教材用の短い物語として評価。

@@ -11,6 +11,9 @@
 .dmbok-series-article .dialogue-line--ai {
   flex-direction: row-reverse;
 }
+.dmbok-series-article .dialogue-line--guest {
+  flex-direction: row-reverse;
+}
 .dmbok-series-article .dialogue-avatar {
   display: block;
   width: 66px;
@@ -34,6 +37,10 @@
   background: #edf8ff;
   border-color: #69a6cc;
 }
+.dmbok-series-article .dialogue-line--guest .dialogue-bubble {
+  background: #f2f4f6;
+  border-color: #8794a2;
+}
 .dmbok-series-article .dialogue-bubble::before {
   content: "";
   position: absolute;
@@ -49,6 +56,10 @@
 .dmbok-series-article .dialogue-line--ai .dialogue-bubble::before {
   right: -16px;
   border-left-color: #69a6cc;
+}
+.dmbok-series-article .dialogue-line--guest .dialogue-bubble::before {
+  right: -16px;
+  border-left-color: #8794a2;
 }
 .dmbok-series-article .dialogue-bubble .dialogue-message {
   margin: 0;
@@ -69,6 +80,7 @@
   }
   .dmbok-series-article .dialogue-line--maki .dialogue-bubble::before { left: -12px; }
   .dmbok-series-article .dialogue-line--ai .dialogue-bubble::before { right: -12px; }
+  .dmbok-series-article .dialogue-line--guest .dialogue-bubble::before { right: -12px; }
 }
 
 /* 記事内の比較表をスマートフォンで横スクロールできるようにする */

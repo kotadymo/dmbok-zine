@@ -21,43 +21,42 @@ Bloggerタイトル: 【DMBOK】DMBOKとは？データマネジメントとCDMP
 <h3>映画『マトリックス』から考えるデータの世界</h3>
 <p>映画では、人々が当たり前だと思っていた世界の見え方が、実は別の仕組みによって作られていることが重要な題材になります。目の前に表示される情報が、現実をそのまま表しているとは限りません。この発想は、日常の仕事で使うデータにも通じます。画面上に数字が表示されていても、その数字がどこから来て、何を意味しているかを知らなければ、正しく判断できないからです。</p>
 <h3>ここからは馬木まきのオリジナルストーリー</h3>
-<p>黒いジャケットを着たまきは、頭に載せたサングラスを整え、緑色の光が流れる仮想都市の管理室に入った。新しい仕事は、都市の情報を集め、信頼できる状態に保つことだ。壁いっぱいの管理画面には、各世界の住民情報や施設の稼働状況が表示されていた。</p>
-<p>担当者から住民台帳を渡されたまきは、最初の確認作業を始めた。台帳には10件の記録がある。しかし別の管理画面に表示される住民数とは一致しない。集計時点や対象範囲を説明する資料も見当たらなかった。「どちらかのシステムが壊れているのかな？」と、まきは考えた。</p>
-<p>さらに台帳には、生年月日が未入力の記録や、同じ氏名の記録が並んでいる。見た目にはきれいな管理画面と、手元にある不揃いなデータの間に、大きな隔たりがあった。まきが修正ボタンに手を伸ばしたとき、銀色の機械装甲に黒いサングラスをかけた支援ナビゲーターが現れた。</p>
-<p>「修正する前に、その数字が何を表すかを確かめよう。」まきは手を止めた。記録が間違っているのか、画面の定義が異なるのか、それとも両方なのか。配属初日の仕事は、原因を決めつけずに問題を整理するところから始まった。</p>
+<p>黒いジャケットのまきは、緑色の光が流れる仮想都市の管理室に着任した。壁面には住民台帳と管理画面が並び、同じ「住民」に関する数字が一致していない。</p>
+<p>台帳には10件の記録がある。まきは画面の数字を見て、最初はどちらかのシステムが壊れていると思った。ところが、集計対象や時点を示す説明は見当たらない。</p>
+<p>生年月日の空欄や同じ氏名の行も目に入り、まきの手が修正ボタンへ伸びた。彼女は指を止め、メモに「確認できたこと」と「まだ分からないこと」の二つの欄を作った。</p>
 <h2>馬木まきと支援ナビゲーターの会話</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-  <div class="dialogue-line dialogue-line--maki">
+<div class="dialogue-line dialogue-line--maki">
     <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" />
-    <div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>住民台帳には10件の記録があります。でも管理画面の住民数と一致しません。データベースを直せば解決するんでしょうか？</p></div>
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>台帳は10行。画面は別の数です。最初はどちらかが壊れていると思いましたが、対象や時点が違う可能性もあります。まず仮説を分けます。</p></div>
   </div>
-  <div class="dialogue-line dialogue-line--ai">
+<div class="dialogue-line dialogue-line--ai">
     <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" />
-    <div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まず二つの数字は同じものを数えているのかな。台帳の10件は記録の行数だが、画面は人物の数かもしれない。集計対象や時点も確認しよう。</p></div>
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>手元の資料から、確認できた事実と、まだ確かめられないことを分けてみよう。</p></div>
   </div>
-  <div class="dialogue-line dialogue-line--maki">
+<div class="dialogue-line dialogue-line--maki">
     <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" />
-    <div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>一人が複数の世界に登録されていたら、記録は二つでも人物は一人ということですね。でも同じ名前なら消してしまっていいんですか？</p></div>
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>記録が10件あることは確かです。画面が何を数え、いつの値を出したかは分かりません。</p></div>
   </div>
-  <div class="dialogue-line dialogue-line--ai">
+<div class="dialogue-line dialogue-line--ai">
     <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" />
-    <div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>名前だけで同一人物とは判断できない。異なる人物が同じ名前を持つ場合もある。出所と確認証拠を調べる必要があるね。</p></div>
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>R001とR003はどう扱えそうかな。</p></div>
   </div>
-  <div class="dialogue-line dialogue-line--maki">
+<div class="dialogue-line dialogue-line--maki">
     <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" />
-    <div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>そうか。データの中身を直すだけじゃなくて、何を正しいとするかも決めないといけないんですね。誰が修正を認めるかも気になります。</p></div>
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>氏名と生年月日は一致しています。でも、その一致だけでは同じ人物とは言えません。</p></div>
   </div>
-  <div class="dialogue-line dialogue-line--ai">
+<div class="dialogue-line dialogue-line--ai">
     <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" />
-    <div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。保存や加工といった技術的な作業に加え、責任、ルール、品質、利用目的まで考えるのがデータマネジメントだ。DMBOKはそれらを体系的に理解する手掛かりになる。</p></div>
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>今ここで修正すると、どんな確認ができなくなるだろう。</p></div>
   </div>
-  <div class="dialogue-line dialogue-line--maki">
+<div class="dialogue-line dialogue-line--maki">
     <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" />
-    <div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>プログラミングやSQLだけを勉強すればよいと思っていました。まずは原データを残して、画面の定義と記録の出所を調べます。</p></div>
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>原本を残し、画面の定義、記録の出所、判断する人を確かめます。</p></div>
   </div>
-  <div class="dialogue-line dialogue-line--ai">
+<div class="dialogue-line dialogue-line--ai">
     <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" />
-    <div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よい出発点だ。原因と対策を区別して記録しよう。データ管理には複数の専門領域が関係するから、全体像を知っておくと何を誰に相談するべきか見えてくる。</p></div>
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その順で調べよう。まず「10」が何を数えた値かを確かめるんだ。</p></div>
   </div>
 </div>
 <h2>DMBOKとは何か</h2>
@@ -98,21 +97,21 @@ Bloggerタイトル: 【DMBOK】DMBOKとは？データマネジメントとCDMP
 <h3>問題3</h3><p>原データに10行あり、レコードIDはすべて異なる。この時点で確実に言えることは？</p><ol type="A"><li>10件の異なるレコードがある。人物数は追加確認が必要である。</li><li>必ず10人の住民が存在する。</li><li>氏名が一致するレコードはすべて同じ人物である。</li><li>異なる世界IDなら必ず別人である。</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。レコードIDの一意性と実在する人物の一意性は異なる。</li><li>B：一人が複数の記録を持つ可能性がある。</li><li>C：同姓同名の別人が存在し得る。</li><li>D：世界の違いだけで人物の同一性を判断できない。</li></ul></details>
 <h2>まとめ・次回予告</h2>
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
-  <div class="dialogue-line dialogue-line--maki">
+<div class="dialogue-line dialogue-line--maki">
     <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" />
-    <div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>DMBOKはデータを保存する技術だけでなく、組織全体で信頼できるデータを管理するための知識体系なんですね。CDMPはその知識を学ぶ資格認定の仕組みなんだと分かりました。</p></div>
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>画面が誤りだとはまだ言えません。確認できたのは原データが10行あること、画面の定義と時点は不明なことです。</p></div>
   </div>
-  <div class="dialogue-line dialogue-line--ai">
+<div class="dialogue-line dialogue-line--ai">
     <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" />
-    <div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだね。11の知識領域を地図として使い、目的や責任、データの意味を確認することが重要だ。10行を10人と決めつけないようにしよう。</p></div>
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その切り分けが、今日の調査の出発点だね。</p></div>
   </div>
-  <div class="dialogue-line dialogue-line--maki">
+<div class="dialogue-line dialogue-line--maki">
     <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" />
-    <div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>ところで、10という数字だけでは何を数えたか分かりませんね。データと情報って、どう違うのでしょうか？</p></div>
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>次はこの10を使って調査先を決めるそうです。何を数えた値か、使う人に聞いてみます。</p></div>
   </div>
-  <div class="dialogue-line dialogue-line--ai">
+<div class="dialogue-line dialogue-line--ai">
     <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" />
-    <div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次の話ではその違いを考えよう。数値に意味や文脈を与えることが、データを役立つ資産にする第一歩になる。</p></div>
+    <div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>利用目的に合う文脈を付けられるかが、次の問いだ。</p></div>
   </div>
 </div>
 <h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
