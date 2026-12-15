@@ -1,0 +1,57 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 054
+Bloggerタイトル: 【DMBOK】ビジネス用語集・データ辞書・定義の承認｜世界の共通用語集を作ろう！【054】
+ファイル名: 054-dmbok-glossary.html
+パーマリンク: 054-dmbok-glossary
+検索向け説明文: 同じ言葉を使っているのに、部署によって集計結果が異なることがあります。今回はビジネス用語集とデータ辞書を区別し、業務上の意味と技術的な項目を関連付ける方法を学びます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, メタデータ管理, ビジネス用語集, データ辞書, 定義の承認
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: ME02
+使用データ: residents_raw.csv, identity_resolution.csv, events.csv
+アイキャッチ案: 住民数の定義をめぐる会議の馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-054.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article"><p>同じ言葉を使っているのに、部署によって集計結果が異なることがあります。今回はビジネス用語集とデータ辞書を区別し、業務上の意味と技術的な項目を関連付ける方法を学びます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>住民数の定義をめぐる会議</h2><p>まきはダッシュボードの利用者から、住民数を統一してほしいという依頼を受けた。運用担当者は十件の原記録を管理しているので、住民数は十だと説明した。人物管理担当者は九つの人物IDがあるので九だと答えた。監査担当者はそのうち三つが暫定単独であることを指摘した。</p>
+<p>三人とも自分の業務で必要な数を答えている。しかし同じ住民数という言葉を使用していたため、会議ではどの値が正しいのか分からなくなった。まきは一つの数字に統一すればよいと考えたが、原記録を管理する目的と人物の対応を管理する目的は異なっている。</p>
+<p>支援ナビゲーターは、まず用語の定義を区別し、どの場面でどの用語を使用するのかを明確にするよう助言した。また技術担当者が集計できるように、用語とCSVの列、計算条件を対応付ける必要がある。</p>
+<p>まきは「ソース住民記録数」と「人物ID数」という二つの用語を定義する案を作った。確認済み人物ID数と暫定単独ID数も補助指標として整理することにした。これらを正式な用語として採用するには、利用する業務部門と定義の責任者による確認が必要だった。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>住民数は10と9のどちらに統一すればよいでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>用途が異なる数字を一つにする必要はない。ソース記録数と人物ID数として別々に定義しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>用語集には計算式も書くのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>業務の意味や計算条件を記録できる。具体的な列や型、キーの説明はデータ辞書とも関連付けよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>用語集とデータ辞書は同じものではないんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。業務の言葉と技術的な構造は異なる観点だ。ただし一つの管理基盤で両方を扱うこともできる。</p></div></div></div>
+<h2>ビジネス用語集（Business Glossary）</h2><p>ビジネス用語集は、組織で利用する業務用語の意味を整理し、関係者が共通の理解を持てるようにするための情報です。用語の名称、定義、利用する業務の文脈、同義語、責任者、承認状態などを管理することが考えられます。</p>
+<p>例えば顧客という用語について、契約を締結した人だけを対象にするのか、問い合わせを行った人も含むのかによって、顧客数の集計は変わります。業務用語の意味を定義しないままシステムの列名を統一しても、この違いは解消されません。</p>
+<p>用語集を作る目的は、すべての言葉を一つの意味に固定することではありません。異なる業務で意味が異なる場合は、その文脈を記録します。共通化できる意味を合意し、違いが必要な場合には用語名や定義によって区別します。</p>
+<p>用語の定義には、含める対象と含めない対象、判断に必要な条件、例などを記録すると理解しやすくなります。指標に関する用語では計算の条件や単位も重要です。第051話で扱ったセマンティック層の指標定義と関連付けることで、用語と実際の集計を一貫させることができます。</p>
+<h2>データ辞書（Data Dictionary）</h2><p>データ辞書は、データ要素やデータ構造の詳細を説明するための情報です。表やファイル、列の名称、型、長さ、必須条件、キー、許容値、関連などを管理する場合があります。設計者や開発者がデータを正しく取り扱うための情報になります。</p>
+<p>例えばresidents_raw.csvのrecord_idはソース記録を識別する項目であり、一意であるという教材上の条件があります。一方identity_resolution.csvのperson_idは複数のソース記録から参照されることがあります。二つの識別子の意味と一意性の範囲を明確にしなければなりません。</p>
+<p>CSVのヘッダーを取得しただけでは、列の型や必須条件、値の意味がすべて分かるわけではありません。データ辞書では確認済みの制約と設計案を区別し、必要に応じて実際のシステムの定義と照合します。</p>
+<p>データ辞書に業務上の説明が含まれる場合もあり、用語集と機能が重なる場合があります。重要なのは、利用者が業務用語から関連する物理項目を見つけられることと、技術担当者が物理項目の業務上の意味を確認できることです。</p>
+<h2>用語とデータ要素の対応</h2><p>一つの業務用語が一つの列に対応するとは限りません。例えば人物ID数はperson_idの異なる値の数を集計して得る指標です。確認済み人物ID数を求める場合は、decisionという判定状態も必要になります。</p>
+<p>逆に一つのデータ要素が複数の業務用語や指標に関係することもあります。event_idはイベント件数の計算に利用され、イベント単位の品質検査や他の属性の関連付けにも利用されます。</p>
+<p>用語と物理項目を関連付ける場合は、計算条件、対象範囲、時点、変換規則などを明確にします。単に列へのリンクを登録するだけでは、集計の方法を再現できない場合があります。</p>
+<p>今回の人物ID数は確認済みの六種類と暫定単独の三種類を含みます。この定義を変更して確認済みだけを数える場合は、別の指標として扱うか、変更した定義の版と適用条件を明示する必要があります。過去のレポートと新しいレポートを比較する際にも重要です。</p>
+<h2>定義の責任・承認・変更管理</h2><p>用語集やデータ辞書を継続的に利用するためには、定義を作成し、レビューし、承認し、維持する責任を明確にします。業務オーナーは業務上の意味や利用条件について判断し、データスチュワードは定義案の整理や関係者との調整を行う構成が考えられます。技術担当者は実際の構造や実装との整合性を確認します。</p>
+<p>用語の新規登録や変更には、変更理由、影響する指標や業務、適用時期などを確認する手順を設けることができます。複数の部門が利用する用語では、関係する部門の合意が必要になる場合があります。</p>
+<p>定義を公開するときは、草稿、審査中、承認済み、廃止などの状態を区別します。版番号が大きいという理由だけで現在有効な定義とみなさないことは、第038話の文書管理と同じ考え方です。</p>
+<p>また用語の定義と実際の計算処理が一致しているか検査する必要があります。定義に異なる人物ID数と書いてあるのに、実装が対応表の行数を数えていれば結果は違います。定義を作成するだけでなく、実装と利用の状況を確認します。</p>
+<h2>実務例：住民数の定義をめぐる会議</h2><p>共通データのrecord_idとperson_idの粒度を比較し、用語集とデータ辞書の案を作成します。人物対応表は12月3日の確認結果を利用し、原記録は12月1日基準です。</p><div style="overflow-x:auto;"><table><caption>ビジネス用語集案</caption><thead><tr><th scope="col">用語</th><th scope="col">業務上の定義</th><th scope="col">教材結果</th></tr></thead><tbody><tr><th scope="row">ソース住民記録数</th><td>基準原データの異なる記録ID数</td><td>10件</td></tr><tr><th scope="row">人物ID数</th><td>対応表の異なる人物ID数、暫定単独含む</td><td>9種類</td></tr><tr><th scope="row">確認済み人物ID数</th><td>確認済み対応の異なる人物ID数</td><td>6種類</td></tr><tr><th scope="row">暫定単独ID数</th><td>PROVISIONAL_SINGLEの異なる人物ID数</td><td>3種類</td></tr><tr><th scope="row">イベント件数</th><td>対象イベントの異なるイベントID数</td><td>5件</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>データ辞書案</caption><thead><tr><th scope="col">項目</th><th scope="col">意味・型の解釈</th><th scope="col">キーの条件</th></tr></thead><tbody><tr><th scope="row">residents_raw.record_id</th><td>ソース記録ID・文字列</td><td>原データ内で一意</td></tr><tr><th scope="row">identity_resolution.record_id</th><td>対応元の記録ID・文字列</td><td>対応表内で一意</td></tr><tr><th scope="row">identity_resolution.person_id</th><td>対応する人物ID・文字列</td><td>複数行に同じ値が存在可能</td></tr><tr><th scope="row">identity_resolution.decision</th><td>人物対応の判定状態・文字列</td><td>状態の定義を参照</td></tr><tr><th scope="row">events.event_id</th><td>イベントID・文字列</td><td>イベント内で一意</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>用語集と辞書の比較</caption><thead><tr><th scope="col">観点</th><th scope="col">用語集</th><th scope="col">データ辞書</th></tr></thead><tbody><tr><th scope="row">中心</th><td>業務上の意味</td><td>技術的な構造</td></tr><tr><th scope="row">例</th><td>人物ID数の定義</td><td>person_idの型と識別範囲</td></tr><tr><th scope="row">関連</th><td>指標・ルール・業務責任</td><td>列・キー・制約・変換</td></tr></tbody></table></div><p>人物対応表は十行ですが、person_idを重複なしで数えると九種類です。P001が二つのソース記録に対応するためです。十行をそのまま人物数と呼ぶと粒度を誤ります。</p>
+<p>今回の用語集では人物ID数に暫定単独を含むことを明示しています。正式な業務承認や適用開始日はまだ得られていないため、全て定義案です。実際のDBMSに型や制約を登録したわけでもありません。</p>
+<p>次に、こうした定義を利用者が検索して必要なデータセットへたどり着けるようにする仕組みを考えます。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>ビジネス用語集の中心的な目的は？</p><ol type="A"><li>ファイルを無条件に削除する</li><li>業務用語の意味を共有する</li><li>DBMSの容量を増やす</li><li>暗号鍵を公開する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：情報を失う。</li><li>B：正解。文脈と定義を管理する。</li><li>C：容量管理とは異なる。</li><li>D：鍵の公開は目的ではない。</li></ul></details>
+<h3>問題2</h3><p>person_idの型や参照関係を確認する主な資料は？</p><ol type="A"><li>保持期限一覧だけ</li><li>ダッシュボードの色設定</li><li>データ辞書</li><li>障害報告の件名だけ</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：構造を説明しない。</li><li>B：表示設定である。</li><li>C：正解。技術的なデータ要素を説明する。</li><li>D：型や関係は確認できない。</li></ul></details>
+<h3>問題3</h3><p>人物ID数の定義変更で適切なのは？</p><ol type="A"><li>旧定義を無断で置き換える</li><li>実装を確認しない</li><li>数値だけを統一する</li><li>影響範囲と承認、適用版を確認する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：過去の結果を説明できなくなる。</li><li>B：定義と実装の不一致が起こり得る。</li><li>C：粒度の違いを隠す。</li><li>D：正解。変更を管理する。</li></ul></details>
+<h2>参考資料</h2><ul><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li><li><a href="https://www.damadmbok.org/dmbok2-revisions">DAMA-DMBOK2改訂情報</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>用語集は業務の言葉、データ辞書は構造を説明する情報なんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。用語と物理項目を関連付け、定義の責任と版を管理しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>用語が分かっても、必要なデータがどこにあるか知らない人はどうすればいいですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はデータカタログを学び、発見と利用権限を区別しよう。</p></div></div></div></article>

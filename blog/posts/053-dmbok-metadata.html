@@ -1,0 +1,55 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 053
+Bloggerタイトル: 【DMBOK】業務・技術・運用メタデータ｜この数字は何を意味しているの？【053】
+ファイル名: 053-dmbok-metadata.html
+パーマリンク: 053-dmbok-metadata
+検索向け説明文: データの値が見えていても、その意味や取得時点、利用条件が分からなければ、正しく使えるとは限りません。今回はデータを説明するメタデータの三つの観点を学びます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, メタデータ管理, 業務, 技術, 運用メタデータ
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: ME01
+使用データ: residents_raw.csv, status_codes.csv, lineage.csv
+アイキャッチ案: 状態コードの意味を知らない新任担当者の馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-053.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article"><p>データの値が見えていても、その意味や取得時点、利用条件が分からなければ、正しく使えるとは限りません。今回はデータを説明するメタデータの三つの観点を学びます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>状態コードの意味を知らない新任担当者</h2><p>管理室に新しい分析担当者が配属された。まきは住民原データを説明しようとしたが、担当者はstatusという列を指して「これは本人確認が完了したかどうかを表すのですか」と尋ねた。以前からこの列を見ていたまきにとっては稼働状態を示す値だったが、その意味を知らない人にとっては文字列の名前だけでは判断できなかった。</p>
+<p>さらにR006にはAという値が記録されている。対応表の版1を確認するとSIM-AのAはACTIVEに対応する。しかしこの対応を知らなければ、ACTIVEの記録を数えるときに一件を取りこぼす。実際、第034話では変換前の文字列一致件数は八件、変換後は九件だった。</p>
+<p>担当者はupdated_atという列も見つけた。最新のダッシュボードが更新された時刻だと思ったが、この列は原記録側の更新時刻である。受取時刻や分析処理の実行時刻とは異なる。まきはデータの意味と技術的な構造、処理の時点をまとめて説明できる資料が必要だと気付いた。</p>
+<p>支援ナビゲーターは、値そのものと、その値を理解するための情報を区別するよう助言した。まきは状態コードを例に、何を表すか、どのように保存されるか、どのような処理で利用されるかを整理することにした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>statusは見慣れた列ですが、新しい担当者は本人確認の状態だと思ったようです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>名前だけで意味が決まるわけではない。何の状態を表すのかを業務上の定義として説明しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>AはACTIVEに対応しますが、元システムと対応表の版が必要ですよね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。値の型や参照関係、変換規則なども管理しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>updated_atはダッシュボードの更新時刻ではないんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。ソースの更新、受取、処理実行は別の時点だ。記録されている情報と、まだ記録されていない情報を分けよう。</p></div></div></div>
+<h2>メタデータ（Metadata）とは</h2><p>メタデータは、データの意味、構造、出所、管理状態などを説明する情報です。例えば住民記録のstatusにACTIVEという値があるとき、その値がどのような状態を表し、どの情報源から得られたかを説明する情報がメタデータになります。</p>
+<p>メタデータはデータの利用を支援します。新しい利用者が必要なデータを探す、開発者が列の型や関連を調べる、監査担当者が処理の経緯を確認する、といった場面で使われます。情報が同じ場所に保存されている必要はありませんが、対象となるデータと説明の対応を明確にする必要があります。</p>
+<p>メタデータと通常のデータの区別は用途にも依存します。例えば更新時刻は住民記録の一つの属性ですが、その記録の鮮度を判断するための説明情報としても利用できます。何を説明するための情報かという観点で整理すると理解しやすくなります。</p>
+<p>メタデータを登録すれば元のデータが正確になるわけではありません。誤った定義や古い説明が登録されていると、利用者が誤った判断をする可能性があります。メタデータ自体にも品質管理と変更管理が必要です。</p>
+<h2>業務メタデータ（Business Metadata）</h2><p>業務メタデータは、データが業務上何を意味するか、何のために利用するかを説明する情報です。業務用語、定義、指標の計算条件、業務ルール、管理責任などが例になります。</p>
+<p>例えば「稼働中記録数」という指標を使う場合、人物数なのか記録数なのか、状態コードを共通化した後の値を数えるのか、世界IDの参照検査を通過したものだけを数えるのかを定義する必要があります。第034話の九件と第035話の八件は対象範囲が異なっているため、同じ名称だけで比較すると誤解を生じます。</p>
+<p>業務メタデータは利用者が理解できる言葉で記述します。技術者だけで決めるのではなく、業務の責任者やデータスチュワードなどと協議して定義を管理します。未承認の定義案を正式な定義として公開しないよう、状態と適用時点を記録することも考えられます。</p>
+<p>同じ用語が複数の業務で異なる意味を持つ場合には、文脈を区別する必要があります。一つの定義に統一することが適切な場合もあれば、用途別の定義を保持して違いを明示する方が適切な場合もあります。</p>
+<h2>技術メタデータ（Technical Metadata）</h2><p>技術メタデータは、データの構造や技術的な取り扱いを説明します。表名、列名、データ型、キー、制約、ファイル形式、データの関連、変換処理などが例です。システムを設計したり、データを取得したりする担当者にとって重要な情報になります。</p>
+<p>本教材の住民原データはUTF-8のCSVであり、ヘッダーがあります。CSVそのものはDBMSの型制約を持たないため、statusを文字列として扱うという解釈と、実際にデータベースで文字列型の制約を設定したことは区別します。</p>
+<p>状態コードの変換では、元システムと元コードと版を使用して対応表を参照します。変換先の項目との依存関係も技術メタデータとして管理できます。実際のSQLや処理コード、変換規則の版が必要な場合は、それらへの参照を記録する設計が考えられます。</p>
+<p>技術メタデータはシステムから自動取得できる場合があります。しかし取得した列名や型だけから正確な業務上の意味を決められるとは限りません。業務メタデータとの関連付けが重要です。</p>
+<h2>運用メタデータ（Operational Metadata）</h2><p>運用メタデータは、データがどのように取得、処理、更新、利用されたかという運用上の状態を説明する情報です。処理の開始・終了時刻、実行結果、処理件数、例外件数、更新時刻、取得時刻などが例になります。</p>
+<p>例えば住民原データのupdated_atとingested_atを比較することで、更新から受取までの遅延を評価できます。ただし分析用の変換処理がいつ実行されたかを示す実行ログは別の情報です。元のCSVにない実行時刻を推測で埋めてはいけません。</p>
+<p>運用メタデータは、処理に失敗した場合の調査や、鮮度の確認、品質の監視に利用できます。処理結果が正常であることだけでは業務上の正しさは保証されないため、処理件数や変換規則、例外の内容なども必要に応じて確認します。</p>
+<p>三種類の分類は理解を助ける代表的な観点です。情報によって複数の観点に関係する場合があります。例えば変換規則は技術的な処理を説明しますが、業務上の意味や実際の適用版とも関連します。分類名を暗記するだけでなく、誰が何のために利用する情報なのかを考えます。</p>
+<h2>実務例：状態コードの意味を知らない新任担当者</h2><p>R006のstatusを例に、現在の共通データで確認できる事項と追加管理する項目を区別します。原データの時刻はUTCです。</p><div style="overflow-x:auto;"><table><caption>statusを説明するメタデータ案</caption><thead><tr><th scope="col">観点</th><th scope="col">項目</th><th scope="col">内容</th></tr></thead><tbody><tr><th scope="row">業務</th><td>意味</td><td>ソース住民記録の状態。本人確認状態ではない</td></tr><tr><th scope="row">技術</th><td>物理項目</td><td>residents_raw.csv の status</td></tr><tr><th scope="row">技術</th><td>型の解釈</td><td>文字列（CSVにDB型制約なし）</td></tr><tr><th scope="row">技術</th><td>変換</td><td>SIM-AのAを版1でACTIVEへ対応付け</td></tr><tr><th scope="row">運用</th><td>ソース更新時刻</td><td>2026-12-01T09:00:00Z</td></tr><tr><th scope="row">運用</th><td>受取時刻</td><td>2026-12-01T09:06:00Z</td></tr><tr><th scope="row">運用</th><td>変換実行時刻</td><td>未記録</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>利用者と必要な情報</caption><thead><tr><th scope="col">利用者</th><th scope="col">確認する情報</th></tr></thead><tbody><tr><th scope="row">業務担当者</th><td>状態の意味・指標定義</td></tr><tr><th scope="row">開発者</th><td>列・型・対応表・依存関係</td></tr><tr><th scope="row">運用担当者</th><td>取得時刻・実行結果・例外</td></tr><tr><th scope="row">監査担当者</th><td>出所・規則・確認記録</td></tr></tbody></table></div><p>R006の元コードAは版1の対応表によってACTIVEに変換できます。ただし原本のstatusはAのままです。元の値と共通化した値を区別できるように説明します。</p>
+<p>今回のメタデータ表は既存CSVとこれまでの演習条件をもとに作成した案です。正式な業務定義の承認や、実際のデータベースの型設定、変換実行ログの収集は行っていません。次の回では、こうした説明を用語集とデータ辞書として整理する方法を学びます。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>稼働中記録数の対象範囲や意味は主にどの観点か？</p><ol type="A"><li>業務メタデータ</li><li>暗号鍵</li><li>復旧媒体</li><li>取引数量</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。業務上の意味や計算条件である。</li><li>B：情報保護に用いる。</li><li>C：復旧用の保存対象である。</li><li>D：事象の測定値である。</li></ul></details>
+<h3>問題2</h3><p>列の型や参照関係は主にどの観点か？</p><ol type="A"><li>業務目標のみ</li><li>技術メタデータ</li><li>本人確認証拠のみ</li><li>KPI達成率のみ</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：構造の説明が必要である。</li><li>B：正解。技術的な構造を説明する。</li><li>C：本人確認とは異なる。</li><li>D：成果の測定である。</li></ul></details>
+<h3>問題3</h3><p>変換実行時刻が記録されていないとき適切なのは？</p><ol type="A"><li>ソース更新時刻を転記する</li><li>現在時刻を記録したことにする</li><li>受取時刻と同一と断定する</li><li>未記録として扱い必要なら実行ログを収集する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：異なる時点である。</li><li>B：根拠がない。</li><li>C：一致する証拠がない。</li><li>D：正解。実際の情報を取得する。</li></ul></details>
+<h2>参考資料</h2><ul><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li><li><a href="https://www.damadmbok.org/dmbok2-revisions">DAMA-DMBOK2改訂情報</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>データの意味、構造、処理の状態を説明する情報が必要なんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。業務・技術・運用の観点を関連付け、説明自体も正しく管理しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>住民数という言葉も、使う人によって意味が違っていましたね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はビジネス用語集とデータ辞書を作る考え方を学ぼう。</p></div></div></div></article>
