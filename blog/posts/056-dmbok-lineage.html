@@ -1,0 +1,57 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 056
+Bloggerタイトル: 【DMBOK】データリネージ・来歴・出所・変換の記録｜この情報はどこで生まれたの？【056】
+ファイル名: 056-dmbok-lineage.html
+パーマリンク: 056-dmbok-lineage
+検索向け説明文: 分析結果に疑問が生じたとき、その値がどこから取得され、どのような変換を経たかを説明できるでしょうか。今回はデータリネージと来歴を学び、年齢帯の依存経路を上流へたどります。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, メタデータ管理, データリネージ, 来歴, 出所, 変換の記録
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: ME04
+使用データ: lineage.csv, verification_evidence.csv
+アイキャッチ案: 年齢帯の計算元が分からないの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-056.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article"><p>分析結果に疑問が生じたとき、その値がどこから取得され、どのような変換を経たかを説明できるでしょうか。今回はデータリネージと来歴を学び、年齢帯の依存経路を上流へたどります。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>年齢帯の計算元が分からない</h2><p>まきは分析担当者から年齢帯の集計について問い合わせを受けた。画面に表示される年齢帯が、どの生年月日を使って計算されたのか分からないという。原データには未来の生年月日や欠損が存在していたため、単に元の値を利用すれば正しく分類できない場合がある。</p>
+<p>まきは第044話で確認証拠を使った訂正候補を作成していた。しかしその候補が実際の分析処理に適用されたことを示す実行記録はまだなかった。年齢帯という名前だけでは、どの値が採用されたかを判断できない。</p>
+<p>支援ナビゲーターはlineage.csvを示した。そこには原データのbirth_dateから作業領域、人物マスター、BIのage_bandへ至る依存関係が記録されていた。各区間にはparse_date、verified_selection、derive_age_bandという変換名が付いていた。</p>
+<p>まきはBIの項目から上流へたどることにした。ただし変換名は処理の概要を示すだけで、具体的な計算式や証拠の適用記録は含まれていない。まきは依存関係から分かることと、追加で確認しなければならないことを整理した。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>age_bandは元の生年月日から計算していると思いますが、どの経路を通るのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>lineage.csvを下流から上流へたどろう。master.birth_date、staging.birth_date、residents_raw.birth_dateへつながる。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>verified_selectionという変換名があります。E005の値が実際に採用された証拠になりますか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その名称は確認済み値の選択を示す設計上の説明だ。個別の証拠を実際に適用した記録とは異なる。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>年齢帯を再現するには、基準日や区分の規則も必要ですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。経路の情報に、具体的な規則の版、実行時点、採用した値の出所などを関連付けよう。</p></div></div></div>
+<h2>データリネージ（Data Lineage）</h2><p>データリネージは、データが情報源から利用先へ至るまでに、どのような経路を通り、どのような処理を受けるかを把握するための情報です。表から別の表への転送や、列から別の列への変換、集計結果への依存関係などを記述することができます。</p>
+<p>例えばBIの年齢帯が生年月日から導出される場合、その間に形式の変換や確認済み値の選択があるかもしれません。結果から元のデータへたどれるようにすると、値に疑問が生じた際に調査しやすくなります。</p>
+<p>リネージの粒度は目的に応じて異なります。システム単位で大まかな流れを示す場合もあれば、表、列、個別の処理などの詳細を記述する場合もあります。どの粒度まで記録されているかを確認しなければ、必要な依存関係をすべて把握できるとは限りません。</p>
+<p>リネージは設計上の依存を示す場合と、実際の処理を観測した結果を示す場合があります。設計図に記載された処理が実際に実行されたとは限りません。どの情報に基づくリネージなのかを区別して管理することが重要です。</p>
+<h2>来歴（Provenance）と変換の根拠</h2><p>来歴はデータがどこから生まれ、誰がどのような処理を行い、どのような経緯で現在の情報になったかという説明に関係します。リネージと来歴は重なる概念であり、資料や製品によって用語の範囲が異なる場合があります。本教材では、経路や依存をリネージ、出所や判断の根拠を含む経緯を来歴という観点で説明します。</p>
+<p>例えばR005の原データには2099年1月1日が記録されています。12月3日に得られた確認証拠E005には1999年1月1日が記録されています。この二つの値を比較し、確認証拠に基づく採用候補を作ることはできます。</p>
+<p>しかしリネージにverified_selectionと記録されているだけでは、実際にE005を使用したか、いつどの規則を実行したかは分かりません。特定の分析結果を再現するためには、入力データ、確認証拠、変換規則、処理時点、承認状態などを関連付ける必要があります。</p>
+<p>来歴を管理することで、誤った値が判明した場合に、元の入力、変換処理、提供先のどこに問題があるか調査しやすくなります。ただし来歴に記録された内容が正しいこと自体も検証する必要があります。</p>
+<h2>上流と下流の探索</h2><p>依存関係は、元となる項目から利用する項目へ向かう有向グラフとして表現できます。上流（Upstream）は対象のデータを作るために利用される情報や処理であり、下流（Downstream）はそのデータを利用して生成される情報や処理です。</p>
+<p>分析結果に疑問がある場合には、その結果から上流へたどって情報源や変換を確認します。反対に元の列を変更する場合には、下流へたどって影響を受ける可能性がある対象を確認します。この二つは探索する方向が異なります。</p>
+<p>今回のリネージ表では一行が一つの有向依存関係を表します。birth_dateの経路は三つの辺で構成されます。statusの経路も別に記録されています。表に記載されていない依存関係が存在しないと断定することはできません。</p>
+<p>複数の経路が同じ項目に合流する場合、すべての関連する上流を確認する必要があります。また循環する依存関係がある場合には、同じ項目を無限にたどらないように探索済みの項目を管理するなどの設計が必要になります。</p>
+<h2>手動収集と自動収集</h2><p>リネージの記録には、設計書や担当者の知識をもとに手動で登録する方法と、SQL、処理定義、実行ログなどを解析して自動的に収集する方法があります。手動の方法は業務上の意味や判断の背景を記録しやすい場合がありますが、変更時に更新を忘れる可能性があります。</p>
+<p>自動収集は多数の技術的な関係を収集するために役立つことがあります。ただし動的に生成される処理、外部ツール、手作業によるデータの移動などをすべて把握できるとは限りません。収集の対象範囲と限界を確認します。</p>
+<p>設計上のリネージと観測された実行情報を比較することも有用です。想定されている処理経路と実際の処理が異なる場合には、その理由を調査します。自動取得された情報についても、定義や粒度が適切か確認します。</p>
+<p>共通ケースのlineage.csvは教材用の依存関係の定義です。実際の処理基盤を観測して自動生成したものではありません。この違いを明示して、次の影響分析にも利用します。</p><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="birth_dateからage_bandへの三つの依存関係" style="width:100%;height:auto;"><rect x="60" y="10" width="520" height="44" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="320" y="37" font-size="18" text-anchor="middle" fill="#184d3e">residents_raw.birth_date</text><path d="M320 54v44m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><text x="335" y="80" font-size="14" fill="currentColor">parse_date</text><rect x="60" y="98" width="520" height="44" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="320" y="125" font-size="18" text-anchor="middle" fill="#184d3e">staging.birth_date</text><path d="M320 142v44m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><text x="335" y="168" font-size="14" fill="currentColor">verified_selection</text><rect x="60" y="186" width="520" height="44" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="320" y="213" font-size="18" text-anchor="middle" fill="#184d3e">master.birth_date</text><path d="M320 230v44m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><text x="335" y="256" font-size="14" fill="currentColor">derive_age_band</text><rect x="60" y="274" width="520" height="44" rx="6" fill="#e7f4ed" stroke="#458a73"/><text x="320" y="301" font-size="18" text-anchor="middle" fill="#184d3e">bi.age_band</text></svg><figcaption>共通リネージの依存経路。実行結果ではなく定義された関係。</figcaption></figure>
+<h2>実務例：年齢帯の計算元が分からない</h2><p>bi.age_bandから依存関係を逆向きにたどります。元のCSVに記録された変換名を保持し、実行済みの処理と断定しません。</p><div style="overflow-x:auto;"><table><caption>年齢帯の依存経路</caption><thead><tr><th scope="col">上流</th><th scope="col">下流</th><th scope="col">変換名</th></tr></thead><tbody><tr><th scope="row">residents_raw.birth_date</th><td>staging.birth_date</td><td>parse_date</td></tr><tr><th scope="row">staging.birth_date</th><td>master.birth_date</td><td>verified_selection</td></tr><tr><th scope="row">master.birth_date</th><td>bi.age_band</td><td>derive_age_band</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>変換の意味と追加確認</caption><thead><tr><th scope="col">変換</th><th scope="col">意味の説明</th><th scope="col">追加確認事項</th></tr></thead><tbody><tr><th scope="row">parse_date</th><td>日付として解釈する処理の候補</td><td>形式・欠損・未来日の扱い</td></tr><tr><th scope="row">verified_selection</th><td>確認証拠に基づく値選択の候補</td><td>証拠ID・採用規則・確認時点</td></tr><tr><th scope="row">derive_age_band</th><td>年齢帯の導出処理の候補</td><td>基準日・区分・不明値の扱い</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>リネージで確認できること</caption><thead><tr><th scope="col">事項</th><th scope="col">結果</th></tr></thead><tbody><tr><th scope="row">bi.age_bandの上流項目</th><td>3項目</td></tr><tr><th scope="row">元となる列</th><td>residents_raw.birth_date</td></tr><tr><th scope="row">具体的な年齢計算式</th><td>記載なし</td></tr><tr><th scope="row">実際の実行時刻・結果</th><td>記載なし</td></tr></tbody></table></div><p>上流への探索によって、bi.age_bandはmaster.birth_date、staging.birth_date、residents_raw.birth_dateに依存することが分かります。この結果は共通CSVの五つの依存関係を使った独立検算で確認しました。</p>
+<p>年齢帯の値を再計算するには、元の値だけでなく、確認証拠の利用条件と計算基準日、年齢区分などが必要です。今回のリネージにはそれらの詳細がないため、実際の年齢帯や変換結果は生成しません。</p>
+<p>まきは必要な追加情報を管理する案を作成します。次に、元のbirth_dateを変更した場合にどの範囲に影響する可能性があるかを調べます。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>BIの結果から元の入力へたどる方向は？</p><ol type="A"><li>上流</li><li>下流のみ</li><li>保持期限順</li><li>権限順</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。情報源や変換を確認する方向である。</li><li>B：利用先への方向である。</li><li>C：処分の条件である。</li><li>D：アクセスの条件である。</li></ul></details>
+<h3>問題2</h3><p>bi.age_bandの直接の上流項目は？</p><ol type="A"><li>residents_raw.status</li><li>master.birth_date</li><li>bi.active_records</li><li>worlds.world_id</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：別の経路である。</li><li>B：正解。derive_age_bandの入力である。</li><li>C：状態の集計結果である。</li><li>D：この経路に記載されていない。</li></ul></details>
+<h3>問題3</h3><p>verified_selectionという変換名だけでE005の適用を証明できるか？</p><ol type="A"><li>必ず証明できる</li><li>実行時刻も分かる</li><li>全属性の確認も完了する</li><li>個別の適用記録など追加証拠が必要</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：設計上の関係である。</li><li>B：時刻は記載されていない。</li><li>C：属性別の証拠が必要である。</li><li>D：正解。実行の事実と設計を区別する。</li></ul></details>
+<h2>参考資料</h2><ul><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li><li><a href="https://www.damadmbok.org/dmbok2-revisions">DAMA-DMBOK2改訂情報</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>リネージで結果から元データまでたどれるんですね。ただし実際にどの証拠を適用したかは別に確認します。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。経路、変換規則、実行記録を関連付けよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>では元の生年月日の列を削除すると、どの項目が影響を受けるのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は下流への探索を使った影響分析を学ぼう。</p></div></div></div></article>

@@ -1,0 +1,57 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 055
+Bloggerタイトル: 【DMBOK】データカタログ・データ発見・検索とアクセス｜欲しいデータが見つかりません！【055】
+ファイル名: 055-dmbok-catalog.html
+パーマリンク: 055-dmbok-catalog
+検索向け説明文: 必要なデータがどこにあるのか、誰に相談すれば利用できるのかが分からないと、分析は始まりません。今回はデータカタログの役割と、発見、品質の確認、取得、アクセス制御の関係を学びます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, メタデータ管理, データカタログ, データ発見, 検索とアクセス
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: ME03
+使用データ: data/README.md, access_matrix.csv
+アイキャッチ案: 分析に必要なイベント記録を探すの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-055.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article"><p>必要なデータがどこにあるのか、誰に相談すれば利用できるのかが分からないと、分析は始まりません。今回はデータカタログの役割と、発見、品質の確認、取得、アクセス制御の関係を学びます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>分析に必要なイベント記録を探す</h2><p>仮想都市の新任分析担当者は、11月のサービス利用状況を調べることになった。共有領域には住民記録、イベント、世界一覧、人物対応表などが保存されていたが、どのファイルを使えばよいか分からない。担当者は住民原データを見つけると、これをすべて取得して分析しようとした。</p>
+<p>まきは利用状況を数えるならイベントの記録が必要だと説明した。また人物別に集計する場合には、人物対応表も必要になる。ただし対応表には暫定単独が含まれるため、利用者がその状態を理解している必要がある。</p>
+<p>支援ナビゲーターは、データセットの名前だけでなく、説明、粒度、管理責任、品質状態、利用条件などを探せるようにすることを提案した。まきは以前作ったビジネス用語集から関連するデータセットを探せる仕組みも考えた。</p>
+<p>しかし担当者は、カタログにファイルが掲載されているなら閲覧が許可されていると思っていた。まきはアクセス権限表を確認した。分析担当者にはマスキング済み住民データの読取権限があるが、原データの読取権限はない。イベントや人物対応表については個別権限が記載されていない。まきは発見した情報をそのまま取得させるのではなく、必要な利用目的と正式な権限を確認する案を作った。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>利用イベントを探しているのに、住民原データしか見つからないようです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>何を分析するかを定義して、データセットの用途や粒度を検索できるようにしよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>カタログにはファイル名だけでなく、品質や責任者の情報も登録するんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。利用者が自分の目的に適したデータか判断できることが重要だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>カタログに表示されていればファイルを取得してよいですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>発見と取得は別の段階だ。掲載されていても本文へのアクセス権限があるとは限らない。</p></div></div></div>
+<h2>データカタログ（Data Catalog）とは</h2><p>データカタログは、組織が保有または利用するデータ資産について、関連するメタデータを整理し、利用者が必要なデータを発見して理解できるようにする仕組みです。データベースの表、ファイル、分析用のデータセット、レポートなどが登録対象になり得ます。</p>
+<p>図書館の目録では、書名や著者、分類から必要な本を探せます。データカタログでも、名前だけでなく業務用語、分類、データの説明、管理責任者などを手掛かりに探せるようにします。ただし目録を見つけることと本を借りることが別であるように、カタログの閲覧とデータの取得は別の条件です。</p>
+<p>データカタログはデータを保存する基盤そのものとは限りません。実体が複数のシステムに分散していても、所在と説明を管理して検索できる構成が考えられます。製品によってはデータの取得や権限申請を支援する機能も提供しますが、必要な認可の仕組みは別途確認します。</p>
+<p>カタログがあるだけでデータの正確性や完全性が保証されるわけではありません。登録対象の範囲、説明の更新、検索結果の適切さ、アクセス制御を継続的に管理することが必要です。</p>
+<h2>検索・発見と業務用語の関連付け</h2><p>利用者は必ずしも物理的な表名や列名を知っているわけではありません。例えばサービス利用という言葉からevents.csvを探せるようにするには、そのデータセットが何を表すのかという説明が必要です。</p>
+<p>ビジネス用語集とカタログを関連付ければ、業務上の用語から関連するデータセットや項目を見つけられるようにできます。逆にデータセットから業務定義を参照し、どのような意味で使用すべきか確認することもできます。</p>
+<p>検索にはキーワード、分類、所有部門、対象期間、形式などの条件が利用される場合があります。タグを付ける方法も考えられますが、担当者ごとに異なる意味でタグを使うと検索漏れが生じる可能性があります。分類体系や統制語彙を用いることが役立ちます。</p>
+<p>検索結果に複数の候補がある場合、利用者は粒度、対象範囲、鮮度、品質状態を比較します。似た名前の表でも、原本、検証途中のデータ、承認済みの提供データは用途が異なる可能性があります。</p>
+<h2>カタログに登録する情報と品質</h2><p>登録項目には、データセットの識別子、名称、説明、所在、粒度、形式、管理責任、業務用語との関係、更新時点、機密性、品質情報などが考えられます。必要な情報は利用者の目的や管理上の要件によって異なります。</p>
+<p>品質情報には、実施した検査の結果、対象時点、適用した規則、例外の件数などを関連付ける方法があります。例えば住民原データには未登録の世界IDや生年月日の不備があります。データセットに品質情報を表示するときは、どの検査をいつ実施したかを明確にします。</p>
+<p>確認済みの品質結果と、担当者の評価や未検証の説明を区別することも重要です。人物対応表には暫定単独が含まれているため、確認済みの人物だけを必要とする分析では追加の条件が必要になります。カタログの登録状態を品質保証の状態と混同してはいけません。</p>
+<p>管理責任者が分からない場合は未確認として表示し、責任を明確にする作業につなげます。実際の担当者が承認していないのに正式な所有者として登録したことにするのは避けます。</p>
+<h2>発見・申請・認可・取得</h2><p>データを利用するまでには、候補を発見し、利用目的に適合するかを確認し、必要な申請と認可を経て取得するという段階が考えられます。組織によっては既に付与された権限を使用して取得できる場合もあります。</p>
+<p>データカタログに掲載された説明そのものが機密情報を含むことがあります。利用者が閲覧できないデータについても名称や列の説明を自由に表示するべきかは、情報の分類と組織の方針に基づいて判断します。必要に応じて検索結果を制御します。</p>
+<p>また、所有者や管理責任者を知ることと、その人がすべてのアクセスを自由に承認できることは異なります。データの提供条件と承認経路を定め、実際のデータを取得する処理でも認可を確認します。</p>
+<p>カタログを利用することで申請先を探しやすくなる場合がありますが、アクセス権限の代替にはなりません。権限の情報が存在しない場合は、利用可能と推測せず、必要な確認を行います。</p>
+<h2>実務例：分析に必要なイベント記録を探す</h2><p>共通データの説明を利用してカタログの登録案を作ります。分類と管理責任は教材上の候補であり、実際の承認済み情報ではありません。アクセス権限表で確認できる内容だけを区別します。</p><div style="overflow-x:auto;"><table><caption>データカタログ案</caption><thead><tr><th scope="col">資産</th><th scope="col">粒度・用途</th><th scope="col">管理責任候補／分類候補</th></tr></thead><tbody><tr><th scope="row">residents_raw.csv</th><td>ソース記録1件／住民原本</td><td>住民業務オーナー／機密</td></tr><tr><th scope="row">events.csv</th><td>イベント1件／利用分析</td><td>サービス業務オーナー／内部限定</td></tr><tr><th scope="row">identity_resolution.csv</th><td>ソース記録との人物対応1件</td><td>人物マスター責任者／機密</td></tr><tr><th scope="row">worlds.csv</th><td>世界1件／参照一覧</td><td>参照データ責任者／内部限定</td></tr><tr><th scope="row">lineage.csv</th><td>依存関係1件／来歴調査</td><td>データ基盤責任者／内部限定</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>分析担当者の取得条件</caption><thead><tr><th scope="col">対象</th><th scope="col">共通権限表からの確認結果</th></tr></thead><tbody><tr><th scope="row">resident_raw</th><td>READ=0：読取不可</td></tr><tr><th scope="row">resident_masked</th><td>READ=1：読取可能（権限表上）</td></tr><tr><th scope="row">events.csv</th><td>個別権限の記載なし：確認が必要</td></tr><tr><th scope="row">identity_resolution.csv</th><td>個別権限の記載なし：確認が必要</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>検索例</caption><thead><tr><th scope="col">検索目的</th><th scope="col">候補</th></tr></thead><tbody><tr><th scope="row">利用数量を分析</th><td>events.csv</td></tr><tr><th scope="row">人物ID別に分析</th><td>events.csvとidentity_resolution.csv</td></tr><tr><th scope="row">世界IDの意味を確認</th><td>worlds.csv</td></tr></tbody></table></div><p>サービス利用の分析に必要な候補はevents.csvです。人物別に集計する場合はidentity_resolution.csvとの関連を確認します。原データの全属性を取得する必要があるとは限りません。</p>
+<p>今回は登録案を作っただけで、所有者や機密分類は正式に承認されていません。分析担当者に対するイベントや人物対応表の読取権限も共通権限表では確認できません。カタログに候補があることを理由にアクセスを付与することは行いません。</p>
+<p>実際のカタログ製品を構築したり検索索引を作成したりしていないため、検索性能や権限の実装結果は未検証です。次回はデータがどの情報源からどの処理を経て作られたかを確認します。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>データカタログの主な目的は？</p><ol type="A"><li>全員に管理者権限を付与する</li><li>必要なデータを発見し理解できるようにする</li><li>元データを必ず一箇所へ移す</li><li>品質検査を廃止する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：権限付与は別の管理である。</li><li>B：正解。メタデータを利用して発見を支援する。</li><li>C：実体は分散していてもよい。</li><li>D：品質管理は必要である。</li></ul></details>
+<h3>問題2</h3><p>人物ID別の利用分析に必要な候補は？</p><ol type="A"><li>documents.csvだけ</li><li>worlds.csvだけ</li><li>events.csvとidentity_resolution.csv</li><li>監査ログだけ</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：文書台帳である。</li><li>B：世界の参照一覧である。</li><li>C：正解。イベントと人物対応を利用する。</li><li>D：アクセスの記録である。</li></ul></details>
+<h3>問題3</h3><p>カタログで発見したデータの権限が不明な場合は？</p><ol type="A"><li>利用目的と正式な権限を確認する</li><li>自由に取得する</li><li>所有者を推測して承認済みとする</li><li>原データを公開する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。発見と認可は異なる。</li><li>B：権限を確認できていない。</li><li>C：正式な責任を確認する必要がある。</li><li>D：機密性や目的の確認が必要である。</li></ul></details>
+<h2>参考資料</h2><ul><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li><li><a href="https://www.damadmbok.org/dmbok2-revisions">DAMA-DMBOK2改訂情報</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>データカタログがあれば、名前だけでなく用途や粒度から必要なデータを探せるんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。品質状態と利用権限も確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>見つけた年齢帯の値が、どの元データから計算されたか知りたいです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はデータリネージを使って出所と変換経路を調べよう。</p></div></div></div></article>
