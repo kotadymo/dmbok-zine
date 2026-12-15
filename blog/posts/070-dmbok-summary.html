@@ -1,0 +1,89 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 070
+Bloggerタイトル: 【DMBOK】総復習・CDMP資格ロードマップ・実務への応用｜馬木まき、世界のデータを守り抜く！【070】
+ファイル名: 070-dmbok-summary.html
+パーマリンク: 070-dmbok-summary
+検索向け説明文: DMBOKの11知識領域を総復習し、CDMPの資格取得と職場でのデータマネジメント実践への道筋を整理します。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, 総復習, 資格対策, データガバナンス
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: 全編総復習
+使用データ: residents_raw.csv, identity_resolution.csv, events.csv, change_events.csv, documents.csv, lineage.csv, quality_rules.csv, expected_results.json
+アイキャッチ案: 仮想都市の夜明けを見守る馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-070.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>データの意味を知らずに判断していた馬木まきが、世界のデータを管理するための知識を学んできました。最終回では全70話を振り返り、CDMPの資格取得と実務での活用につなげます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<h2>物語：世界のデータを守り抜くために</h2>
+<p>仮想都市の夜が明けようとしていた。管理室の窓には、規則正しく明滅する街の光が映っている。赴任したばかりの頃、馬木まきは端末に表示された数字を疑うことなく信じていた。同じ住民が別々の人物として記録されているかもしれないことも、画面の数字がいつの時点の情報なのかも、意識したことはなかった。</p>
+<p>いま、端末には三つの数字が並んでいる。住民のソース記録十件、人物ID九種類、利用イベント五件。以前なら同じ世界を表す数字が一致しないことに慌てていただろう。しかし、まきはそれぞれの数え方と利用目的を確認する。人物IDのうち三種類は暫定単独であり、九種類すべての本人確認が済んだわけではない。利用イベントの数量合計58も、五件を正しい粒度で集計した結果である。</p>
+<p>改善案の一覧には、まだ解決していない課題が残されていた。データの到着遅延と情報の古さは追加調査が必要だ。まきは、残存する問題を非表示にして報告書を完成させることもできた。しかし、それでは次にこの情報を使う人が誤った判断をしてしまう。彼女は未解決の課題、調査の担当候補、確認すべき証拠を記載した。</p>
+<p>支援ナビゲーターが画面を確認した。記録を訂正する権限と、訂正候補を調べる権限は違う。改善案が合理的であっても、承認を経ていないものは実施済みとして扱えない。まきは、報告書の表題を「世界の修復完了」から「世界のデータ管理改善計画」に書き換えた。</p>
+<p>そのとき、新しい部門から相談が届いた。まだ管理の仕組みが整っていないデータがあるという。終わったはずの任務が、別の形で始まろうとしていた。まきは以前より落ち着いた表情で、相談を受け付けた。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>最初は壊れたデータを全部直すことが仕事だと思っていました。でも今は、何を正しいとするか決めるところから始める必要があると分かります。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通りだ。品質の要求は利用目的に依存する。定義、責任、証拠を明確にしてから、修正や提供の方法を選ぶ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>住民記録が十件あるからといって、住民が十人いるとは限りませんでしたね。人物ID九種類のうち暫定の三種類も別に扱う必要があります。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>データの粒度と確認状態を区別できている。数値だけでなく、数値が成立する条件まで伝えることが重要だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>R006の状態も、原本を標準化したときはACTIVE、後続の変更を反映するとINACTIVEでした。どちらかを無理に消さなくても説明できます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。時点と変換条件が異なる。出所を保存し、履歴と来歴を追えるようにすれば、利用者は違いを調査できる。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>でも、まだ品質ルールをすべて満たしていません。これではデータ管理に失敗したことになりますか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>未解決の課題を把握し、優先順位を決め、継続して改善することも成果だ。ただし候補の検算と本番での改善は区別しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>模擬試験で正解した問題も、職場では具体的な条件が違いそうです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>知識体系は共通の考え方を与えるが、個別の実装を自動的に決めてはくれない。業務の目的、リスク、費用、関係者の合意を考慮して選ぶ必要がある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>まずは身近なデータを一つ選んで、意味と管理責任を調べてみます。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よい出発点だ。小さな範囲で効果を測り、その経験を次の領域へ広げよう。</p></div></div></div>
+<h2>DMBOKの11知識領域を総復習する</h2>
+<p>DMBOKはデータマネジメントの活動を整理した知識体系です。領域ごとに独立した仕事をするための一覧ではなく、組織がデータを資産として管理し、価値を得るための共通言語として活用できます。ここでは、全編の学習内容を実務上の問いと結び付けて振り返ります。</p>
+<div style="overflow-x:auto;"><table><caption>11知識領域と実務で確認する問い</caption><thead><tr><th scope="col">知識領域</th><th scope="col">実務で確認する問い</th><th scope="col">学習回</th></tr></thead><tbody>
+<tr><th scope="row">Data Governance（データガバナンス）</th><td>誰が決定し、誰が責任を持つか。例外はどこで承認するか。</td><td>006〜012</td></tr>
+<tr><th scope="row">Data Architecture（データアーキテクチャ）</th><td>データをどこで生成し、どこへ提供するか。将来像と移行段階は何か。</td><td>013〜016</td></tr>
+<tr><th scope="row">Data Modeling and Design（データモデリングとデザイン）</th><td>何を一つの実体とし、どのような属性と関係で表すか。</td><td>017〜023</td></tr>
+<tr><th scope="row">Data Storage and Operations（データストレージとオペレーション）</th><td>どのように保存・運用し、障害から復旧するか。</td><td>024〜027</td></tr>
+<tr><th scope="row">Data Security（データセキュリティ）</th><td>誰にどのデータのどの操作を許可するか。</td><td>028〜032</td></tr>
+<tr><th scope="row">Data Integration and Interoperability（データ統合と相互運用性）</th><td>異なるシステムの構造・意味・更新をどのように連携させるか。</td><td>034〜037</td></tr>
+<tr><th scope="row">Document and Content Management（ドキュメントとコンテンツ管理）</th><td>記録の版、検索、保存期間、保留、廃棄をどう管理するか。</td><td>038〜040</td></tr>
+<tr><th scope="row">Master and Reference Data Management（マスター・参照データ管理）</th><td>主要な実体とコード体系をどのように識別・共有するか。</td><td>041〜046</td></tr>
+<tr><th scope="row">Data Warehousing and Business Intelligence（データウェアハウジング・BI）</th><td>どの粒度・時点・定義で分析し、判断に役立てるか。</td><td>047〜052</td></tr>
+<tr><th scope="row">Metadata Management（メタデータ管理）</th><td>データの意味・構造・出所・依存関係をどう把握するか。</td><td>053〜058</td></tr>
+<tr><th scope="row">Data Quality（データ品質）</th><td>利用目的に必要な品質をどう測定し、原因を改善するか。</td><td>059〜064</td></tr>
+</tbody></table></div>
+<p>基礎編001〜005ではデータ資産と管理戦略を学びました。033では倫理、065ではビッグデータを扱いました。066のAI向けデータ管理は発展学習であり、Fundamentalsの独立した公式出題分野という意味ではありません。067〜068では成熟度と総合演習を扱い、知識領域を一つの改善活動に統合しました。</p>
+<p>例えば、顧客の住所が誤っている場合を考えます。データ品質の活動で不備を検出しても、正しい住所を決める根拠や承認者がいなければ訂正できません。ガバナンスで判断責任を定め、メタデータ管理で意味と出所を確認し、マスターデータ管理で採用値を決めます。統合処理を変更するならモデリングやアーキテクチャにも関係し、権限と監査、復旧方法も考慮することになります。分析利用者には、変更によって過去の集計結果が変わるかどうかを説明する必要があります。</p>
+<h2>CDMP資格取得へのロードマップ</h2>
+<p>CDMP（Certified Data Management Professional）はDAMAのデータマネジメントに関する認定資格です。本シリーズはDAMA-DMBOK2 Revised Edition（2024）を基準として、主にAssociateの基礎学習を想定しています。公式認定教材そのものではありません。</p>
+<p>2026年12月15日に確認した公式公開情報では、Fundamentalsは100問の選択式で、標準90分、英語が主言語でない受験者向けのESL版は110分です。参照資料の条件や試験購入後の期限などは、申し込み前に公式の最新規定を確認してください。</p>
+<div style="overflow-x:auto;"><table><caption>認定レベルと公式要件の概要</caption><thead><tr><th scope="col">レベル</th><th scope="col">試験要件</th><th scope="col">経験の目安・条件</th></tr></thead><tbody><tr><th scope="row">Associate</th><td>Fundamentals 60%以上</td><td>経験の目安は6か月〜5年</td></tr><tr><th scope="row">Practitioner</th><td>Fundamentalsと専門2科目で各70%以上</td><td>経験の目安は2〜10年</td></tr><tr><th scope="row">Master</th><td>Fundamentalsと専門2科目で各80%以上</td><td>最低10年の経験と審査</td></tr></tbody></table></div>
+<p>AssociateとPractitionerの経験年数は公式FAQでは目安とされ、Masterでは経験が審査されます。三科目の平均点で基準を満たすという意味ではありません。最初から上位レベルを目指す必要はなく、業務に必要な知識を学ぶ目的でAssociateにとどまることもできます。</p>
+<p>学習初期には001〜012を読み、データ管理の目的と責任を整理します。次に013〜058で設計・保存・保護・統合・分析・メタデータのつながりを理解し、059〜068で品質改善と総合判断を練習します。069の独自模試は知識の確認に使い、誤答した分野を正規の書籍で確認しましょう。英語用語は日本語訳だけでなく、短い英語の説明を読んで意味を判断できるようにすると有用です。</p>
+<h2>実務例：最初の30日で小さな改善を試す</h2>
+<p>ここからは教材独自の実践案です。DMBOKやCDMPが30日間の作業を義務付けているわけではありません。まきが新しい管理対象を任されたときに、どのように小さく始めるかを考えます。対象は利用部門から問い合わせが多い一つのデータセットとし、閲覧・調査に必要な許可を得てから着手します。</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" role="img" aria-label="30日間の改善案：目的と責任、現状調査、改善設計、効果測定" style="width:100%;height:auto;"><g fill="#e7f4ed" stroke="#458a73"><rect x="30" y="8" width="580" height="58" rx="6"/><rect x="30" y="86" width="580" height="58" rx="6"/><rect x="30" y="164" width="580" height="58" rx="6"/><rect x="30" y="242" width="580" height="58" rx="6"/></g><g fill="#184d3e" font-size="16"><text x="48" y="30" font-weight="bold">第1週：目的・責任</text><text x="48" y="52">対象範囲、利用目的、担当候補、承認条件</text><text x="48" y="108" font-weight="bold">第2週：現状調査</text><text x="48" y="130">定義、粒度、出所、品質の基準値</text><text x="48" y="186" font-weight="bold">第3週：改善設計</text><text x="48" y="208">原因、改善候補、検証、保護、承認</text><text x="48" y="264" font-weight="bold">第4週：試行・評価</text><text x="48" y="286">許可された範囲の試行、効果測定、残存課題</text></g><g fill="none" stroke="#458a73" stroke-width="2"><path d="M320 66v20m-5-5 5 5 5-5"/><path d="M320 144v20m-5-5 5 5 5-5"/><path d="M320 222v20m-5-5 5 5 5-5"/></g></svg><figcaption>小規模な実務改善の例。承認や調査に必要な時間によって日程を調整します。</figcaption></figure>
+<div style="overflow-x:auto;"><table><caption>30日間の成果物と判断条件</caption><thead><tr><th scope="col">時期</th><th scope="col">活動</th><th scope="col">成果物・判断条件</th></tr></thead><tbody>
+<tr><th scope="row">1〜7日</th><td>利用者と目的を確認し、責任・権限・対象範囲を整理する。</td><td>対象一覧、目的、関係者、調査の許可</td></tr>
+<tr><th scope="row">8〜14日</th><td>用語・データ辞書・出所・品質ルールを確認し基準値を測る。</td><td>簡易カタログ、フロー図、適用件数と合格件数</td></tr>
+<tr><th scope="row">15〜21日</th><td>不備の原因と影響を調べ、改善候補を作り検証する。</td><td>原因仮説、証拠、変更案、試験結果、承認記録</td></tr>
+<tr><th scope="row">22〜30日</th><td>承認済みの変更を許可された範囲で試行し、再測定する。</td><td>基準値との比較、残存課題、次の改善計画</td></tr>
+</tbody></table></div>
+<p>共通ケースでは、原本のQ01は9/10、Q02は8/9、Q03〜Q07は各9/10でした。後日の確認証拠による補正と標準化を適用した改善候補では、七つのルールのうち五つが全件合格になります。しかしQ05とQ06は各9/10のままです。これは全件の本番修正を完了したという報告ではありません。また、異なるルールで分母や適用条件が異なる場合は、単純に平均して組織全体の品質を表すことにも注意が必要です。</p>
+<p>効果測定では、同じルールと適用条件で変更前後を比較します。基準時点の原本を用いた再計算と、新規データでの改善効果の測定は分けて記録します。業務上の成果としては、問い合わせ対応時間や誤集計に伴う手戻りなども候補になりますが、実際に測定していなければ改善したと断定してはいけません。</p>
+<h2>知識体系を使い続けるということ</h2>
+<p>ITILではサービスとしての価値や運用を、PMBOKではプロジェクトの成果を、BABOKではニーズと変革を中心に考えることができます。QCの考え方は品質の測定や改善に活用できます。DMBOKはそれらと対立するものではなく、データの意味・責任・構造・品質・保護・利用という観点を補います。複数の知識体系を組み合わせる際にも、用語の定義や適用範囲の違いを確認しましょう。</p>
+<p>ツールを導入しただけでデータ管理が成熟するわけではありません。カタログがあっても説明が古ければ信用できず、品質ルールがあっても不備への対応がなければ改善につながりません。ルールを増やす前に目的を確かめ、責任者と利用者が継続できる仕組みを設計することが重要です。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p>
+<h3>問題1</h3><p>部門ごとに異なる顧客数が報告された。最初に確認すべきことは？</p><ol type="A"><li>最も多い値を全社の正解にする</li><li>各指標の定義・粒度・対象時点・出所を比較する</li><li>数値の異なる部門のデータを削除する</li><li>すべてのシステムを即座に一つにする</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：値の大小は正確性を示さない。</li><li>B：正解。差が意味の違いか、処理や品質の不備かを調べる出発点になる。</li><li>C：調査の証拠を失うおそれがある。</li><li>D：統合の必要性を判断する前に原因を確認すべきである。</li></ul></details>
+<h3>問題2</h3><p>CDMP Practitionerの試験要件として適切な説明は？</p><ol type="A"><li>Fundamentalsだけで60%以上を得る</li><li>三科目の平均が70%ならよい</li><li>専門科目一つだけで80%以上を得る</li><li>Fundamentalsと専門2科目でそれぞれ70%以上を得る</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：Associateの試験基準である。</li><li>B：各科目の基準を満たす必要がある。</li><li>C：必要な科目数が不足する。</li><li>D：正解。公式認定要件の最新版も確認する。</li></ul></details>
+<h3>問題3</h3><p>改善候補の検算が成功した段階で最も適切な行動は？</p><ol type="A"><li>承認と試行の条件を確認し、実施後の効果測定を計画する</li><li>全組織のデータ管理が成熟したと宣言する</li><li>元の記録をすべて破棄する</li><li>残存課題を記録から外す</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。候補の妥当性と本番での効果は別に評価する。</li><li>B：限定された検算から組織全体の成熟度は判断できない。</li><li>C：保持条件と証拠の保全が必要である。</li><li>D：継続改善に必要な情報を失う。</li></ul></details>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA：DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式：認定レベル・出題分野</a></li><li><a href="https://cdmp.info/exams/">CDMP公式：試験情報</a></li><li><a href="https://cdmp.info/faqs/">CDMP公式：FAQ</a></li></ul>
+<p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
+<h2>まとめ：馬木まきの次の一歩</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>データを守るというのは、数字をきれいに並べることではなかったんですね。必要な人が、意味と根拠を理解して使えるようにすることなんだと思います。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よく整理できている。保護や品質だけでなく、価値、責任、履歴、利用条件も考え続けることが重要だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>新しい相談が届きました。まず利用目的を聞いて、どのデータを使っているのか調べます。今度は一人で勝手に修正しません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>それが知識を実務につなげる第一歩だ。読者のみなさんも、身近な一つのデータから始めてほしい。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>世界のデータには、まだ分からないことがたくさんあります。でも、どうやって調べ、誰と相談すればよいかは分かるようになりました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>学習はここで完結しても、データマネジメントの活動は続いていく。根拠を確かめ、判断を記録し、次の改善につなげよう。</p></div></div></div>
+<p>『DMBOKで挑むマトリックス 〜馬木まき、世界のデータが信用できません！〜』全70話・完。</p>
+</article>
