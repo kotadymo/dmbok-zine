@@ -1,0 +1,65 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 039
+Bloggerタイトル: 【DMBOK】記録管理・保持期間・廃棄・リーガルホールド｜古い記録をいつまで残すの？【039】
+ファイル名: 039-dmbok-records.html
+パーマリンク: 039-dmbok-records
+検索向け説明文: 保存期限を過ぎた記録は、すぐに削除してよいのでしょうか。今回は記録を保持する理由と、期限、廃棄の承認、リーガルホールドの関係を学びます。個別法令の保存年数を解説する回ではありません。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, 文書とコンテンツ管理, 記録管理, 保持期間, 廃棄, リーガルホールド
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: DC02
+使用データ: data/documents.csv
+アイキャッチ案: 期限を過ぎた監査資料を削除する提案の馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-039.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>保存期限を過ぎた記録は、すぐに削除してよいのでしょうか。今回は記録を保持する理由と、期限、廃棄の承認、リーガルホールドの関係を学びます。個別法令の保存年数を解説する回ではありません。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>期限を過ぎた監査資料を削除する提案</h2><p>まきは文書台帳の整理を頼まれた。教材上の判定日は2026年12月1日であり、保持期限が11月30日となっている記録が二つ見つかった。一つは方針書D001の版1、もう一つは監査資料D002の版1だった。</p>
+<p>担当者は保存領域を整理するため、期限の過ぎた二件を削除しようと提案した。しかしまきはD002のlegal_hold欄に1が記録されていることに気付いた。D001の版1には0が記録されており、二つの文書は保持期限が同じでも状態が異なっていた。</p>
+<p>支援ナビゲーターは、調査や紛争などに関連して保存を求められている記録を、通常の期限だけで処分してはいけないと説明した。まきはD002を保留中として残し、D001の版1だけを廃棄審査の候補にした。ただし候補と承認済みの廃棄は別の状態であるため、実際の削除は行わなかった。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>期限が過ぎた文書が二件あります。どちらも削除できそうです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>D002のlegal_holdは1だね。保持期限を過ぎても保留が有効なら通常の廃棄対象にしてはいけない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>D001の版1はlegal_holdが0なので、その場で削除できますか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>台帳上の廃棄候補にはなるが、正式な保存要件や承認、関連する保留を確認する必要がある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>廃棄した記録も、何をいつ誰が処分したか説明できるようにするんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。処分の根拠と結果を記録し、必要な証拠を維持しよう。</p></div></div></div>
+<h2>レコード管理（Records Management）</h2><p>レコード管理は、業務活動の証拠となる記録を取得し、識別し、保護し、必要な期間利用できるようにして、適切に処分するための活動です。記録の内容だけでなく、作成者や出所、時点、関連する業務などを管理し、後からその経緯を説明できるようにします。</p>
+<p>保持する理由には、業務の継続、過去の意思決定の説明、監査、契約上の義務、法令上の要件などがあります。記録の種類によって必要な条件は異なります。すべての記録を同じ期間保存することが適切とは限りません。</p>
+<p>長期間保存すれば常に安全になるわけでもありません。不要な情報を保持し続けることで、管理費用や漏えい時の影響が増える可能性があります。一方で必要な記録を早く削除すると、業務上の説明や法的な対応が困難になることがあります。保持と処分の両方を管理することが重要です。</p>
+<p>記録が利用できること、内容と出所を信頼できること、無断の変更から保護されていることなども考慮します。ファイルを長期保存する場合には、将来も読み取れる形式や環境を維持できるかを検討します。</p>
+<h2>保持期間（Retention Period）と保持スケジュール</h2><p>保持期間は、記録を保存する必要がある期間です。記録の種類、業務上の必要性、契約、適用される法令などを踏まえて設定します。保持スケジュール（Retention Schedule）には、分類ごとの保持条件、期間を数え始める事象、処分方法、責任者などを定めることがあります。</p>
+<p>期間の起点は作成日だけとは限りません。契約終了日、業務の完了日、記録の失効日などが起点になる場合もあります。例えば文書の改訂によって保持期間の計算が変わる設計であれば、その条件を明確にします。</p>
+<p>保持期限を過ぎたことは、通常の保持条件に関する判定の一つです。実際に処分する前には、追加の保存義務、保留、必要な承認、他の記録との関係などを確認します。保持期限を自動で算出する場合も、元となる日付や規則の版を管理しなければなりません。</p>
+<p>本教材ではretention_untilを、その日まで保持する期限として扱います。判定日が期限より後である場合に期限経過とします。これは演習の明示的な条件であり、すべての制度や組織で同じ境界条件を使用するという説明ではありません。</p>
+<h2>リーガルホールド（Legal Hold）と廃棄の保留</h2><p>リーガルホールドは、訴訟や調査などに関係する情報について、通常の処分を停止し、必要な証拠を保全するための仕組みです。具体的な義務や手続は適用される制度や状況により異なるため、適切な法務担当者などの判断が必要です。</p>
+<p>保留の対象となる記録については、通常の保持期限が経過した場合でも、保留を解除するための適切な判断が得られるまで処分を停止します。対象範囲には本文だけでなく、関連する版、添付資料、メール、ログ、複製などが含まれる場合があります。</p>
+<p>保留の管理では、対象となる情報、理由、指示者、開始時点、通知先、解除条件などを記録することが役立ちます。保留を設定したことだけで、対象となるすべての情報が実際に保全されたと判断してはいけません。保全の実施状況も確認します。</p>
+<p>legal_holdが0であることは、この台帳では保留フラグが設定されていないことを意味します。ただし別の台帳や指示に基づく保全義務が存在しないことまで保証するものではありません。処分前の確認が必要です。</p>
+<h2>廃棄・移管・処分の記録</h2><p>処分（Disposition）は、保持条件を満たした記録について、廃棄や長期保管先への移管など、定められた最終的な扱いを実施することを含みます。処分方法は記録の重要性、機密性、媒体、組織の要件などに応じて決めます。</p>
+<p>電子情報を廃棄するときには、利用画面から見えなくするだけなのか、保存媒体や複製から適切に削除するのかを区別します。バックアップなどに残る情報についても、保持方針や復旧時の扱いを設計します。必要な保全を妨げない方法を選択します。</p>
+<p>処分を実行する前に、対象、期限、保留、承認、方法を確認します。実行後には処分した対象、実行者、時点、結果などを記録し、必要な説明ができる状態にします。廃棄記録自体にも保持条件と保護が必要です。</p>
+<p>今回は台帳から候補を抽出するだけで、正式な処分承認や削除は行いません。まきは提案を作る役割であり、独断で記録を廃棄する権限はありません。</p>
+<figure style="margin:1em 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 316" role="img" aria-labelledby="fig039" style="width:100%;height:auto;"><title id="fig039">記録管理・保持期間・廃棄・リーガルホールド</title><rect x="15" y="8" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="28" font-size="16" font-weight="bold" fill="#184d3e">保持期限を確認</text><text x="30" y="48" font-size="13" fill="#184d3e">判定日が期限より後か</text><path d="M320 64v20m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="15" y="84" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="104" font-size="16" font-weight="bold" fill="#184d3e">保留状態を確認</text><text x="30" y="124" font-size="13" fill="#184d3e">保留中なら廃棄を停止</text><path d="M320 140v20m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="15" y="160" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="180" font-size="16" font-weight="bold" fill="#184d3e">候補を審査</text><text x="30" y="200" font-size="13" fill="#184d3e">追加義務・関連記録・正式承認を確認</text><path d="M320 216v20m-5-5 5 5 5-5" stroke="#458a73" stroke-width="2" fill="none"/><rect x="15" y="236" width="610" height="56" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="256" font-size="16" font-weight="bold" fill="#184d3e">処分と証跡</text><text x="30" y="276" font-size="13" fill="#184d3e">承認後に実施し結果を記録</text></svg><figcaption>記録管理・保持期間・廃棄・リーガルホールド（教材独自の概念図）</figcaption></figure>
+<h2>実務例：期限を過ぎた監査資料を削除する提案</h2><p>判定日を共通ケースの2026年12月1日とします。保持期限より後で、legal_holdが0の行だけを一次的な廃棄候補として抽出します。台帳4行をすべて比較します。</p>
+<div style="overflow-x:auto;"><table><caption>保持期限と保留の判定</caption><thead><tr><th scope="col">文書・版</th><th scope="col">保持期限</th><th scope="col">保留</th><th scope="col">判定</th></tr></thead><tbody><tr><th scope="row">D001 v1</th><td>2026-11-30</td><td>なし</td><td>廃棄審査候補</td></tr>
+<tr><th scope="row">D001 v2</th><td>2028-12-31</td><td>なし</td><td>期限内</td></tr>
+<tr><th scope="row">D002 v1</th><td>2026-11-30</td><td>あり</td><td>保留：廃棄停止</td></tr>
+<tr><th scope="row">D003 v1</th><td>2027-12-31</td><td>なし</td><td>期限内</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>候補の審査記録案</caption><thead><tr><th scope="col">項目</th><th scope="col">D001 v1の状態</th></tr></thead><tbody><tr><th scope="row">期限</th><td>経過</td></tr>
+<tr><th scope="row">台帳上の保留</th><td>なし</td></tr>
+<tr><th scope="row">追加の保持要件</th><td>未確認</td></tr>
+<tr><th scope="row">正式承認</th><td>未取得</td></tr>
+<tr><th scope="row">処分実行</th><td>未実施</td></tr></tbody></table></div><p>期限経過はD001 v1とD002 v1の二件です。そのうちD002は保留中なので、廃棄審査候補はD001 v1の一件だけです。D001 v2とD003 v1は期限内です。期限経過件数と廃棄候補件数は異なります。</p>
+<p>D001 v1についても、過去の承認や判断を説明するために必要な記録かどうかなどを確認します。D002については保留理由や解除条件が台帳に記載されていないため、それを推測して解除することはできません。今回の検算では文書台帳を読み取り、判定結果を確認しただけです。</p>
+<p>実務で必要な保持年数や保全義務は対象文書や適用法令によって異なります。本教材の期限は架空の値であり、実際の法律で定められた保存年数を示すものではありません。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>保持期限を過ぎたD002 v1を廃棄できない理由は？</p><ol type="A"><li>文書番号が偶数だから</li><li>リーガルホールドが設定されているから</li><li>版番号が1だから</li><li>分類がAUDITなら永久保存だから</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：番号の偶奇とは関係しない。</li><li>B：正解。保留が解除されるまで通常の処分を停止する。</li><li>C：版番号だけでは判断できない。</li><li>D：分類だけで永久保存とは判断できない。</li></ul></details>
+<h3>問題2</h3><p>教材条件で廃棄審査候補になるのは？</p><ol type="A"><li>D001 v2</li><li>D002 v1</li><li>D003 v1</li><li>D001 v1</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：期限内である。</li><li>B：保留中である。</li><li>C：期限内である。</li><li>D：正解。期限経過かつ台帳上の保留なし。</li></ul></details>
+<h3>問題3</h3><p>廃棄候補を抽出した後に適切な対応は？</p><ol type="A"><li>追加義務や保留を確認し正式承認後に処分する</li><li>候補を即時削除する</li><li>台帳をすべて消す</li><li>保留フラグを独断で解除する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。候補判定と実行を区別する。</li><li>B：承認や追加条件を確認していない。</li><li>C：証跡が失われる。</li><li>D：適切な解除判断が必要である。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>保存期限が過ぎても保留や追加条件があるので、すぐに廃棄してはいけないんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。廃棄候補と正式な処分を区別し、証跡を残そう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>残している文書が増えると必要なものを探すのが大変です。どう管理すればいいですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はコンテンツ管理、分類、索引、検索を学ぼう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>
