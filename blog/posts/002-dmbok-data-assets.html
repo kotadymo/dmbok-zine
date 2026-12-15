@@ -1,0 +1,68 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 002
+Bloggerタイトル: 【DMBOK】データ・情報・知識とデータ資産｜データと情報は同じじゃない？【002】
+ファイル名: 002-dmbok-data-assets.html
+パーマリンク: 002-dmbok-data-assets
+検索向け説明文: 住民台帳の数字を例に、データと情報の違い、文脈、データ資産の再利用性と管理の必要性を学ぶ。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データ資産, データと情報
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: DM02
+使用データ: data/residents_raw.csv, data/worlds.csv
+アイキャッチ案: 数字だけが届いた管理室の馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-002.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>数字の10を見ただけで、その数字が何を意味するか説明できるでしょうか。今回は、住民台帳の集計を通じてデータと情報、知識の違いを学びます。データを資産として扱う理由と、同じデータを別の業務で利用する際の注意点まで考えてみましょう。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>数字だけが届いた管理室</h2>
+<p>昨日の調査を引き継いだまきの端末に、別の担当者から短い報告が届いた。「10」。それだけだった。何かの異常件数なのか、住民数なのか、更新された台帳の数なのか、まきには分からなかった。送信者に確認すると、住民原データの行数だという。しかし管理画面の表示と比べるには、まだ材料が足りなかった。</p>
+<p>まきは紙に10件と書き、横に「対象は？」「いつの数字？」「何を1件と数える？」と記した。別の担当者は、各世界の住民にどれくらい対応が必要か知りたいと言っている。全体の行数だけでは、どの世界の担当者に調査を頼むべきか判断できない。</p>
+<p>支援ナビゲーターは、数字を加工することと、使う人にとって意味のある情報を作ることは違うと説明した。まきは台帳の世界IDを集計することにした。ただし存在する世界の一覧に載っていないIDもある。値を都合よく消してしまわないよう、未照合の行を含めて記録を残すことにした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>10とだけ報告されても困りますね。データの数が正しいなら、情報も正しいと思っていました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>数値そのものが正しくても、何を表しているかが不明なら判断には使いにくい。単位、対象、時点、集計方法という文脈が必要だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>台帳の行数なら、10件と分かります。でも世界ごとの担当者に連絡するには全体件数だけでは足りません。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>利用する目的によって、必要な情報は変わる。同じ原データから別の情報を作れるが、その集計が適切か確認する必要があるよ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>世界IDの件数を数えてみます。登録されていないIDも、勝手に別の世界へ割り当てないようにします。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>よいね。原本と加工結果を区別し、判断できない行は未確認として残そう。データを再利用するには、意味と来歴を管理することが大切だ。</p></div></div>
+</div>
+<h2>データ・情報・知識の違い</h2>
+<p>データ（Data）は、物事の状態や出来事を表す記録です。文字、数値、日時、画像、音声など、形式は一つではありません。たとえば住民台帳のR001という識別子、ALEXという氏名、MATRIX-01という世界IDはいずれもデータです。数値や文字列に限定する必要はありません。記録を作成した時点で何を表すよう設計されたかも重要です。</p>
+<p>情報（Information）は、データを解釈するための文脈を与え、利用者にとって意味を持たせたものと考えられます。「10」は単なる値としても扱えますが、「2026年12月1日の教材用住民原データには10件のレコードがある」と説明すれば、対象と時点が明らかになります。ここでいうレコードは1人を保証するものではないため、「住民が10人いる」と言い換えることはできません。</p>
+<p>知識（Knowledge）は、情報を理解し、経験や規則などと結びつけて判断に用いることができる状態です。住民記録の件数が増えても人口が増えたとは限らないと理解していれば、別の集計結果を見たときにも調査の必要性を判断できます。知識はデータに自動的に備わるものではなく、意味や業務の理解が関わります。</p>
+<p>この区別は学習上の整理であり、すべての文脈でデータ・情報の境界が明確に分かれるわけではありません。ある担当者が作った集計情報は、別の処理に入力するデータにもなります。重要なのは分類の言葉だけでなく、誰が何のために使い、どのような意味を持つのかを説明できることです。</p>
+<h2>文脈を管理するということ</h2>
+<p>表に「更新日」という列があるとします。住民が住所を変更した日なのか、システムが記録を書き換えた日なのかによって、同じ日時の意味は異なります。原データのupdated_atとreceived_atも同じ種類の時刻ではありません。定義を確認せずに列を混ぜれば、もっともらしい数値を作れても役立つ情報にはなりません。</p>
+<p>データについての説明を管理するメタデータ（Metadata）には、項目の意味、形式、出所、作成や更新に関する情報などがあります。データを渡すときにこの説明も共有すると、受け取った人は集計方法を再現しやすくなります。メタデータの管理方法は後半で詳しく学びます。</p>
+<p>文脈には利用上の制約も含まれます。個人を識別できる情報を取り扱う場合、利用目的や閲覧権限、必要な精度を確認することが欠かせません。集計値だけで目的を達成できるなら、個人ごとの記録を全員に配布する必要はありません。</p>
+<h2>データを資産として扱う理由</h2>
+<p>データ資産（Data Asset）という考え方は、データが業務や意思決定に価値をもたらす資源であることを重視します。製造設備は使用するたびに物理的に消耗しますが、データは複製や再利用が可能です。同じデータを複数の部門で活用でき、既存の情報を組み合わせて新しい判断につなげることもできます。</p>
+<p>一方で、データの再利用に費用がかからないわけではありません。収集、保存、定義の整備、品質確認、保護、利用者への提供、不要になった情報の廃棄には作業や費用が伴います。管理されないコピーが増えれば、古い情報が残り、どれが正しい版か分からなくなることもあります。再利用性は価値の源泉であると同時に、リスクを広げる性質でもあります。</p>
+<p>データの価値は、量だけで決まるものではありません。住所の記録は配送には有用でも、設備の稼働時間を判断するためには不要かもしれません。また、取得した当時は正確だった情報も、現状が変化すれば現在の業務に適さなくなります。用途に応じて品質を維持し、費用とリスクを見ながら管理する必要があります。</p>
+<p>データを資産と呼ぶことは、すべてのデータを会計上の資産として貸借対照表に計上するという意味ではありません。会計上の認識には別の基準があります。ここではデータを組織として管理する価値ある資源と考え、利用目的、責任、費用、リスクを意識するという管理上の意味を学びます。</p>
+<figure style="margin:1em 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 286" role="img" aria-labelledby="dmbok002-figure-title" style="width:100%;height:auto;"><title id="dmbok002-figure-title">データ・情報・知識とデータ資産の考え方</title><defs><marker id="dmbok002-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#458a73"/></marker></defs><rect x="15" y="10" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="30" font-size="15" font-weight="bold" fill="#184d3e">データ</text><text x="30" y="48" font-size="13" fill="#184d3e">10、世界ID、記録ID</text><path d="M320 60 V75" stroke="#458a73" stroke-width="2" marker-end="url(#dmbok002-arrow)"/><rect x="15" y="77" width="610" height="50" rx="8" fill="#f1f7f4" stroke="#458a73"/><text x="30" y="97" font-size="15" font-weight="bold" fill="#184d3e">文脈・処理</text><text x="30" y="115" font-size="13" fill="#184d3e">対象・時点・粒度・集計条件を確認</text><path d="M320 127 V142" stroke="#458a73" stroke-width="2" marker-end="url(#dmbok002-arrow)"/><rect x="15" y="144" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="164" font-size="15" font-weight="bold" fill="#184d3e">情報</text><text x="30" y="182" font-size="13" fill="#184d3e">世界別の原データ件数と未登録値</text><path d="M320 194 V209" stroke="#458a73" stroke-width="2" marker-end="url(#dmbok002-arrow)"/><rect x="15" y="211" width="610" height="50" rx="8" fill="#f1f7f4" stroke="#458a73"/><text x="30" y="231" font-size="15" font-weight="bold" fill="#184d3e">判断</text><text x="30" y="249" font-size="13" fill="#184d3e">担当者に未登録IDの調査を依頼</text></svg><figcaption>データ・情報・知識とデータ資産の考え方。教材独自の概念図であり、公式図の再現ではありません。</figcaption></figure>
+<h2>実務例：10件という数字に文脈を与える</h2>
+<p>住民原データを世界IDごとに集計します。対象は原データの全10行であり、状態がACTIVEかどうかによる絞り込みは行いません。世界の参照一覧との照合は別の操作として記録します。下表の件数は人物数ではなく、世界ID欄の値ごとのレコード数です。</p>
+<div style="overflow-x:auto;"><table><caption>世界ID別レコード数（原データ）</caption><thead><tr><th scope="col">世界ID</th><th scope="col">記録件数</th><th scope="col">参照一覧との照合</th></tr></thead><tbody><tr><th scope="row">MATRIX-01</th><td>5</td><td>登録あり</td></tr>
+<tr><th scope="row">MATRIX-02</th><td>3</td><td>登録あり</td></tr>
+<tr><th scope="row">REAL-01</th><td>1</td><td>登録あり</td></tr>
+<tr><th scope="row">MATRIX-99</th><td>1</td><td>未登録</td></tr>
+<tr><th scope="row">合計</th><td>10</td><td>うち未登録1件</td></tr></tbody></table></div>
+<p>この結果なら、仮想都市Aの欄に記録が多いことを説明でき、未登録の世界IDを1件調査するという次の行動につながります。参照一覧に登録がないからといって、その記録がどの世界に属するべきかは、この集計だけでは分かりません。未登録値を除外して9件だけを報告するなら、除外条件と元の件数を併記する必要があります。</p>
+<p>実際の業務でこのような報告を作る場合、指標名を「住民数」ではなく「原データの記録件数」とするだけでも、誤解を減らせます。対象ファイル、抽出日時、抽出条件、集計単位、未確認事項を記録すると、同じ結果を別の人が再計算できます。学校の出欠記録でも、延べ欠席件数と欠席した生徒の人数を区別する必要があります。記録の意味を管理することは、業種を問わず大切です。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>数値10を業務報告として解釈可能にするため、最も直接的に必要なものは？</p><ol type="A"><li>保存先を高性能なDBへ移す</li><li>数値のフォントを統一する</li><li>同じ数値を複数の表にコピーする</li><li>対象・時点・集計単位などの文脈を示す</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：性能改善だけでは数値の意味は分からない。</li><li>B：見た目の統一は意味の定義ではない。</li><li>C：コピーを増やしても文脈は補われない。</li><li>D：正解。何をいつどの条件で数えたかを明示する。</li></ul></details>
+<h3>問題2</h3><p>データ資産の特性に関する説明として適切なものは？</p><ol type="A"><li>複数業務で再利用できるが、品質維持や保護の費用も考慮する</li><li>再利用可能なので全データを永久保存するべきである</li><li>データの価値は常に件数に比例する</li><li>資産と呼ぶデータはすべて会計上の資産となる</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。再利用の便益と管理の費用・リスクの両方を見る。</li><li>B：保存期間や目的、リスクに応じて判断する。</li><li>C：用途に適合しているかが重要である。</li><li>D：管理上の資産という考え方と会計上の認識は別である。</li></ul></details>
+<h3>問題3</h3><p>原データ10件のうち1件の世界IDが参照一覧にない。集計の報告として最も適切なのは？</p><ol type="A"><li>未登録の1件を最も件数の多い世界に加える</li><li>10件の内訳と未登録1件を明示し、追加確認を依頼する</li><li>登録済み9件を住民9人と報告する</li><li>参照一覧にない記録を原本から削除する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：根拠のない補正である。</li><li>B：正解。粒度を維持し、例外も示すことで再確認できる。</li><li>C：記録件数を人物数に置き換えている。</li><li>D：未確認の原本を削除すると証拠が失われる。</li></ul></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>10という値に意味を与えるには、何の記録か、いつの数字か、どう集計したかが必要なんですね。データは再利用できても管理が必要だと分かりました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。利用目的と文脈を管理すると、同じ原データから別の業務に役立つ情報を作れる。未確認の値も、根拠なしに変えないことが大切だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>でもデータの意味を決める人と、品質を調べる人と、システムを作る人は別々ですよね。誰が何を担当するのでしょう？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はDMBOKの知識領域を使い、複数の専門活動がどうつながるかを考えよう。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
+</article>

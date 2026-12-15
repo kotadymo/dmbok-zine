@@ -1,0 +1,72 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 003
+Bloggerタイトル: 【DMBOK】11知識領域・文脈図・PDCO｜世界のデータを誰が管理するの？【003】
+ファイル名: 003-dmbok-knowledge-areas.html
+パーマリンク: 003-dmbok-knowledge-areas
+検索向け説明文: 仮想世界の住民台帳問題を使い、DMBOKの知識領域と文脈図、計画・開発・統制・運用の活動分類を学ぶ。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, 知識領域, PDCO, データ管理活動
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: DM03
+使用データ: data/residents_raw.csv, data/worlds.csv
+アイキャッチ案: 管理室で責任の押し付け合いが始まったの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-003.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>データの不備を発見したとき、データベース担当者だけに相談すればよいのでしょうか。今回はDMBOKの11知識領域を実際の問題に対応付け、データ管理の活動と関係者を整理します。知識領域と活動分類を区別できるようになることが目標です。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>管理室で責任の押し付け合いが始まった</h2>
+<p>まきは世界ID別の集計表を持って運用担当者を訪ねた。ところが運用担当者は、登録されていない世界IDがあるのは連携処理の問題ではないかと言う。連携担当者は、世界IDの定義が不明だから変換方法を決められないと返した。参照データ担当者は、どの世界を正式に登録するかは業務部門の判断だと説明した。</p>
+<p>次に画面の住民数を調べようとしたが、分析担当者は渡されたデータを集計しているだけだと言う。元の記録が同一人物を指すのかどうかは、集計処理だけでは判断できない。まきはそれぞれの説明をメモした。どの担当者も自分の役割を果たそうとしているが、問題全体を解決するための連携が見えていなかった。</p>
+<p>支援ナビゲーターは、まきのメモを大きな画面に並べた。そこには定義の確認、データの検証、変換、承認、運用という異なる活動が書かれていた。「部署を増やすことから始める必要はない。まず必要な活動と、誰がその活動の結果を受け取るかを整理しよう。」まきは問題と担当者を結ぶ地図を作ることにした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>どの担当者に相談しても、別の担当者のところへ行くように言われます。データ管理は11の部署を作らないとできないんですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>11の知識領域は知識と活動を整理する枠組みで、必ず11部署を置くという規則ではないよ。小さな組織では同じ人が複数の役割を担うこともある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>世界IDの不備ならデータ品質の担当者が全部解決してくれると思っていました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>品質の問題を検出することと、正しい世界IDを定義すること、連携処理を直すことは別の活動だ。必要な成果物と決定責任をつなげよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>では、最初に何を受け取って、どんな作業をして、誰に結果を渡すのかを書けばよいですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その視点が文脈図の理解につながる。さらに計画、開発、統制、運用という活動の分類を使うと、何のための作業なのかも整理しやすい。</p></div></div>
+</div>
+<h2>知識領域は問題を整理するための地図</h2>
+<p>第1話では、データガバナンスを含む11の知識領域（Knowledge Areas）を紹介しました。第3話では名称を繰り返し暗記するのではなく、一つの問題を複数領域から見る練習をします。知識領域には関連する目的、活動、成果物、役割や技術などが整理されています。実際の仕事を一つの領域だけに押し込める必要はありません。</p>
+<p>たとえば、世界IDが参照一覧に存在しない問題を考えます。データ品質（Data Quality）は不備を検出し影響を評価する視点を提供します。参照データ管理（Reference Data Management）はどのコードを有効とみなすかを整備します。データ統合（Data Integration）は連携元と連携先の値を対応付けます。データガバナンス（Data Governance）は判断や変更を誰が承認するかを定めます。このように、領域の成果物が別の領域の入力になる関係があります。</p>
+<p>知識領域の数と組織図を一致させる必要はありません。組織規模、事業、法的・契約上の要件、技術環境によって役割の置き方は変わります。一人が複数の役割を担当する場合でも、誰が提案し誰が決定し誰が実行するかを曖昧にしないことが重要です。必要に応じて職務分離も考慮します。</p>
+<h2>文脈図（Context Diagram）の見方</h2>
+<p>DMBOKの知識領域を学ぶときには、活動がどのような目的を持ち、何を必要とし、何を生み出すかという文脈を見ることが役に立ちます。文脈図は、領域の定義や目標、活動、入力と成果物、関係者、技術や指標などを理解する助けになります。ここでは教材独自の簡略化した表で、その考え方を体験します。</p>
+<p>入力（Input）は活動に必要な情報や成果物です。世界IDの照合であれば、原データと参照一覧が該当します。入力を作成・提供する関係者も確認します。入力が古い場合や定義が曖昧な場合、照合結果は業務上の判断に使えないことがあります。</p>
+<p>成果物（Deliverable）は活動を通して作られる結果です。照合結果、例外一覧、承認記録、定義書などが例です。それを受け取る利用者は誰か、どのように活用するのかも考えます。品質検査の結果を関係者に渡さず放置していては、改善にはつながりません。</p>
+<p>役割、ツール、技法、指標も重要です。照合を実行する担当者、コードの追加を承認する業務責任者、例外を通知する仕組みは異なる役割を持ちます。指標は単に作業をしたかどうかだけでなく、不備の件数や解決状況を把握できるように設計します。文脈図を利用する目的は、図の記号を暗記することではなく、活動同士の関係を理解することです。</p>
+<h2>計画・開発・統制・運用（PDCO）</h2>
+<p>2024年改訂版の公開改訂情報では、データ管理活動をPlan、Develop、Control、Operate（PDCO）として整理する考え方が示されています。これは知識領域とは異なる切り口です。領域が何についての知識かを表すのに対し、活動分類はどのような性質の仕事かを捉える助けとなります。</p>
+<p>計画（Plan）では目的や要件を理解し、方針、優先順位、資源、実施方法などを考えます。開発（Develop）ではデータモデル、ルール、連携処理などを設計・構築します。統制（Control）では方針への適合、監視、承認、評価などを通じて活動が適切に行われるようにします。運用（Operate）では日常的な処理、保守、データの提供や問題対応などを行います。</p>
+<p>たとえば品質ルールの管理では、どのデータを検査するか決めることは計画的な活動、検査処理を作ることは開発、基準への適合を評価することは統制、日常的に検査を実行し例外を処理することは運用と整理できます。ただし、活動の分類は文脈によって重なる場合があります。PDCOを必ず一方向に進むプロジェクト工程や、個々のデータの生成から廃棄までのライフサイクルと同一視しないようにしましょう。</p>
+<p>日々の運用から新しい問題が見つかれば、計画の見直しや開発、統制の変更が必要になります。この反復を支えるのが組織のデータ管理です。特定の知識領域を一つの活動分類だけに対応させるのではなく、各領域の仕事の性質を確認して整理します。</p>
+<figure style="margin:1em 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 286" role="img" aria-labelledby="dmbok003-figure-title" style="width:100%;height:auto;"><title id="dmbok003-figure-title">11知識領域・文脈図・PDCOの考え方</title><defs><marker id="dmbok003-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#458a73"/></marker></defs><rect x="15" y="10" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="30" font-size="15" font-weight="bold" fill="#184d3e">入力</text><text x="30" y="48" font-size="13" fill="#184d3e">原データ・世界参照一覧・項目定義</text><path d="M320 60 V75" stroke="#458a73" stroke-width="2" marker-end="url(#dmbok003-arrow)"/><rect x="15" y="77" width="610" height="50" rx="8" fill="#f1f7f4" stroke="#458a73"/><text x="30" y="97" font-size="15" font-weight="bold" fill="#184d3e">活動</text><text x="30" y="115" font-size="13" fill="#184d3e">照合・出所調査・承認依頼</text><path d="M320 127 V142" stroke="#458a73" stroke-width="2" marker-end="url(#dmbok003-arrow)"/><rect x="15" y="144" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="164" font-size="15" font-weight="bold" fill="#184d3e">成果物</text><text x="30" y="182" font-size="13" fill="#184d3e">例外一覧・調査結果・判断記録</text><path d="M320 194 V209" stroke="#458a73" stroke-width="2" marker-end="url(#dmbok003-arrow)"/><rect x="15" y="211" width="610" height="50" rx="8" fill="#f1f7f4" stroke="#458a73"/><text x="30" y="231" font-size="15" font-weight="bold" fill="#184d3e">利用者</text><text x="30" y="249" font-size="13" fill="#184d3e">業務責任者・連携担当・運用担当</text></svg><figcaption>11知識領域・文脈図・PDCOの考え方。教材独自の概念図であり、公式図の再現ではありません。</figcaption></figure>
+<h2>実務例：未登録世界IDの調査を分担する</h2>
+<p>第2話の集計で、R007の世界IDであるMATRIX-99が参照一覧に存在しないことが分かりました。正しい世界IDはまだ未確認です。まきは調査活動を分け、入力、成果物、関係者を整理します。次の表は役割の例であり、必ず同名の部署が必要という意味ではありません。</p>
+<div style="overflow-x:auto;"><table><caption>知識領域を横断する調査活動</caption><thead><tr><th scope="col">領域</th><th scope="col">入力・確認</th><th scope="col">成果物</th></tr></thead><tbody><tr><th scope="row">品質</th><td>原データと参照一覧</td><td>例外一覧（R007）</td></tr>
+<tr><th scope="row">参照データ</th><td>有効コードの定義・版</td><td>コードの有効性に関する確認</td></tr>
+<tr><th scope="row">統合</th><td>連携元の値・変換規則</td><td>マッピング調査結果</td></tr>
+<tr><th scope="row">メタデータ</th><td>world_idの意味・出所</td><td>項目定義・来歴</td></tr>
+<tr><th scope="row">ガバナンス</th><td>変更提案・業務要件</td><td>承認または保留の判断</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>PDCOを使った活動整理（教材例）</caption><thead><tr><th scope="col">分類</th><th scope="col">具体例</th></tr></thead><tbody><tr><th scope="row">Plan</th><td>有効コードを確認する手順と責任者を計画</td></tr>
+<tr><th scope="row">Develop</th><td>参照照合処理・例外通知の仕組みを設計</td></tr>
+<tr><th scope="row">Control</th><td>例外や承認状況を点検</td></tr>
+<tr><th scope="row">Operate</th><td>定期的に照合を実行し例外を担当へ連絡</td></tr></tbody></table></div>
+<p>ここまでで判明したのは、参照一覧に存在しないIDがあることだけです。誤入力なのか、新しい世界の登録漏れなのか、連携時の変換の誤りなのかは未確認です。対策を決めるには、それぞれの領域が提供する調査結果を組み合わせる必要があります。</p>
+<p>同じ課題に関係する人が何人もいると、責任の押し付け合いになりがちです。成果物を受け取る人、意思決定者、期限を明確にするだけでも調査が進みやすくなります。第6話以降では、この決定責任をデータガバナンスとして詳しく扱います。今回は活動を切り分け、関係を説明できれば十分です。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>DMBOKの11知識領域と組織構造の関係として最も適切なのは？</p><ol type="A"><li>11領域は全組織で11部署を設置する義務を示す</li><li>データガバナンスがあれば他領域の活動は不要になる</li><li>必要な知識・活動を整理する枠組みであり、役割配置は組織に応じて設計する</li><li>知識領域ごとに完全に独立して仕事を行うべきである</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：知識体系は特定の部署数を義務付けない。</li><li>B：方針や責任の決定だけでは技術的な実行を代替できない。</li><li>C：正解。活動の関係と責任を明確にしたうえで配置する。</li><li>D：成果物を領域間で共有する必要がある。</li></ul></details>
+<h3>問題2</h3><p>データ品質検査を日常的に実行し、検出した例外を通知する活動は、ここでのPDCOの教材例では主にどれか？</p><ol type="A"><li>Operate</li><li>Develop</li><li>Plan</li><li>知識領域のData Architecture</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。日常的な実行・処理の例である。</li><li>B：検査処理を設計・構築する段階の例に近い。</li><li>C：目的・手順などを事前に計画する例に近い。</li><li>D：知識領域でありPDCOの活動分類ではない。</li></ul></details>
+<h3>問題3</h3><p>世界IDの不備が発見された。文脈図の視点で最も適切な調査計画は？</p><ol type="A"><li>すべての修正を品質担当者だけに任せる</li><li>不備を検出した人が参照一覧に新しいIDを追加する</li><li>照合結果だけを保存して関係者には通知しない</li><li>入力、調査活動、成果物、受け取る担当者と決定責任を明確にする</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：定義や承認などの他領域の活動も必要になり得る。</li><li>B：追加の妥当性と権限を確認していない。</li><li>C：成果物が利用されず改善につながりにくい。</li><li>D：正解。活動を横断する関係が明確になり、未確認の値を勝手に変更することも防げる。</li></ul></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>11の知識領域は部署の数ではなく、必要な活動を整理する地図なんですね。入力と成果物をつなげれば、担当者の間で問題を共有できそうです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。PDCOは活動を別の切り口で整理する。運用で見つけた問題を次の計画や開発につなげよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>データは作って使い続けるだけではありませんよね。古い記録はどんなときに消してよいのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はデータの生成から廃棄までを考えるライフサイクルを学ぼう。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li><li><a href="https://www.damadmbok.org/dmbok2-revisions">DMBOK2改訂概要</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
+</article>

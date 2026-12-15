@@ -1,0 +1,74 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 005
+Bloggerタイトル: 【DMBOK】データ戦略・価値・コスト・リスク｜データがあっても価値が生まれない！【005】
+ファイル名: 005-dmbok-strategy.html
+パーマリンク: 005-dmbok-strategy
+検索向け説明文: 仮想世界の改善予算を題材に、事業目的とデータ戦略の関係、価値の仮説、管理コストとリスクの評価を学ぶ。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データ戦略, データ価値, 投資評価
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: DM05
+使用データ: data/residents_raw.csv（背景のみ）、独立した教材用工数仮説
+アイキャッチ案: 改善予算の審査会の馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-005.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>データの品質を高めたいと思っても、すべての改善を一度に実施できるわけではありません。今回は、事業目的に沿ったデータ戦略を考え、データ管理の価値と費用、リスクを整理します。改善の効果を実績と仮説に分けて説明できるようになることが目標です。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>改善予算の審査会</h2>
+<p>仮想世界の住民台帳を調べていたまきは、課題の数が増えていくことに気付いた。指標の定義は曖昧で、参照一覧にない世界IDがあり、同じ氏名の住民もいる。文書管理には保存期限と保留の確認が必要だった。まきはすべての課題に対策を実施したいと考え、改善予算を申請した。</p>
+<p>しかし責任者は「何を改善することで、どの業務がどの程度よくなるのか」と尋ねた。まきは言葉に詰まった。品質の悪いデータを直すべきだという考えはあったが、事業の目的と結びつけて説明する準備ができていなかった。</p>
+<p>支援ナビゲーターは、住民へのサービスが必要な場面で正しい記録を見つけられないと、確認作業が増え、対応が遅れる可能性があると示した。ただし実際の確認工数はまだ測定していない。まきは、仮の数値を用いて改善の価値を試算し、次に実測する計画を作ることにした。目的とリスクを示さずに高性能なシステムを購入することは、今回の課題を解く近道ではなかった。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>問題がたくさんあるので、全部直す予算が欲しいです。でも責任者から、どれくらい価値があるのかと聞かれてしまいました。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>データ管理の目的はデータをきれいにするだけではない。業務が正確に進む、判断が早くなる、リスクが下がるなど、組織の目的と結びつける必要がある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>たとえば住民記録を確認する時間が短くなれば、窓口対応が早くなるかもしれませんね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>それは価値の仮説だ。現状と改善後の見込み、費用、リスク、前提条件を整理し、実測して検証する計画を立てよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>まだ確認作業の時間を測っていないので、見込みを実績として報告してはいけませんね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。費用削減だけでは評価できない安全性や法令上の必要性もある。数値化できる便益と、別に評価すべき価値を分けよう。</p></div></div>
+</div>
+<h2>事業戦略とデータ戦略（Data Strategy）</h2>
+<p>事業戦略は、組織がどのような価値を提供し、何を達成しようとするかという方向性を示します。データ戦略は、その目的に向けてデータをどのように取得し、管理し、保護し、活用するかの方向性を定めるものです。データ戦略を作る理由は、技術を導入すること自体ではなく、事業の目的達成を支援することです。</p>
+<p>仮想世界の管理部門であれば、住民への正確で迅速なサービス提供が事業上の目的の一つと考えられます。そのために必要なデータを明らかにし、現在の管理状況と望ましい状態の差を調べます。そこから、指標定義の統一、住民記録の確認、参照コードの管理などの改善を計画します。</p>
+<p>戦略（Strategy）は方向性を示し、実行計画はその方向性を具体的な活動、資源、担当、期限に落とし込みます。たとえば「信頼できる住民情報を利用できるようにする」は方向性であり、「確認工数を測定し、承認された照合手順を試行する」は具体的な活動です。戦略を作るだけでは成果は出ないため、実行と評価、見直しが必要です。</p>
+<p>DMBOKを学ぶときには、個々の技術や管理手法を事業目的と関連付けて理解することが大切です。データ品質を改善する場合も、どのデータが重要か、どの程度の精度が必要か、どの改善が業務上の効果につながるかを考えることが欠かせません。</p>
+<h2>データの価値・コスト・リスク</h2>
+<p>データが生む価値には、収益増加、工数削減、業務の正確性向上、新しいサービスの実現などがあります。データ管理を改善することで、問い合わせへの回答が早くなったり、複数部門で同じ調査を繰り返さずに済んだりする可能性があります。ただし改善との因果関係を確認するには、導入前後の状況や他の変更の影響も考慮する必要があります。</p>
+<p>一方で、データの管理には取得、保存、変換、検証、保護、教育、運用、廃棄などの費用があります。新しい管理ツールを導入する場合は、導入時の費用だけでなく継続運用の費用も必要です。データ管理が業務全体の費用を減らす場合でも、特定の部門だけには追加負担が生じることがあります。全体で便益と費用を考える視点が重要になります。</p>
+<p>リスク（Risk）にも注意が必要です。誤った人物にサービスを提供する、個人情報を不適切に開示する、必要な記録を復元できないといった問題は、単純な工数削減では捉えきれません。発生可能性や影響、対策の有効性を考え、許容できないリスクに対しては費用削減とは別の判断基準を設けます。</p>
+<p>すべての価値を金額に置き換えられるとは限りません。法令や契約に従うための管理、安全性や人の権利を守る管理、利用者からの信頼などは、金額による採算だけで実施の可否を決めるものではありません。数値は判断の一つの材料であり、組織が守るべき条件や制約も併せて評価します。</p>
+<h2>データ管理の原則を改善計画に生かす</h2>
+<p>データを組織の資産として捉えると、部署ごとに異なる判断を繰り返すのではなく、共通の方針と責任のもとで管理する必要が見えてきます。利用目的、品質、セキュリティ、ライフサイクル、メタデータなどを組み合わせて考えることで、個別の改善が別の問題を引き起こすことを防ぎやすくなります。</p>
+<p>例えば、照合を速くするために似た名前の記録をすべて自動的に統合する案は、工数を減らすように見えても、別人を誤って結合するリスクがあります。正しいデータを速く使うという目的を達成するには、確認条件、例外処理、承認、記録の保全を同時に設計する必要があります。数値化できる効果だけに引っ張られてはいけません。</p>
+<p>改善計画には、事業上の目的、対象データ、改善前の測定値、目標値、施策、担当、必要資源、リスク、評価時期を記録します。初期段階では仮説を置いても構いませんが、測定後に検証し、必要に応じて修正することが前提です。良いデータ戦略とは、すべてのデータに最大限の費用をかけることではなく、目的に応じた管理を継続できるようにすることです。</p>
+<figure style="margin:1em 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 286" role="img" aria-labelledby="dmbok005-figure-title" style="width:100%;height:auto;"><title id="dmbok005-figure-title">データ戦略・価値・コスト・リスクの考え方</title><defs><marker id="dmbok005-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#458a73"/></marker></defs><rect x="15" y="10" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="30" font-size="15" font-weight="bold" fill="#184d3e">事業目的</text><text x="30" y="48" font-size="13" fill="#184d3e">正確で迅速な住民サービス</text><path d="M320 60 V75" stroke="#458a73" stroke-width="2" marker-end="url(#dmbok005-arrow)"/><rect x="15" y="77" width="610" height="50" rx="8" fill="#f1f7f4" stroke="#458a73"/><text x="30" y="97" font-size="15" font-weight="bold" fill="#184d3e">データ戦略</text><text x="30" y="115" font-size="13" fill="#184d3e">信頼できる住民記録の利用</text><path d="M320 127 V142" stroke="#458a73" stroke-width="2" marker-end="url(#dmbok005-arrow)"/><rect x="15" y="144" width="610" height="50" rx="8" fill="#e7f4ed" stroke="#458a73"/><text x="30" y="164" font-size="15" font-weight="bold" fill="#184d3e">改善施策</text><text x="30" y="182" font-size="13" fill="#184d3e">確認手順の試行・例外の管理</text><path d="M320 194 V209" stroke="#458a73" stroke-width="2" marker-end="url(#dmbok005-arrow)"/><rect x="15" y="211" width="610" height="50" rx="8" fill="#f1f7f4" stroke="#458a73"/><text x="30" y="231" font-size="15" font-weight="bold" fill="#184d3e">効果検証</text><text x="30" y="249" font-size="13" fill="#184d3e">時間・誤り・費用・リスクを評価</text></svg><figcaption>データ戦略・価値・コスト・リスクの考え方。教材独自の概念図であり、公式図の再現ではありません。</figcaption></figure>
+<h2>実務例：住民記録確認の工数削減を試算する</h2>
+<p>まきは住民記録の確認作業を改善する価値を、独立した教材用の仮説で試算します。共通CSVの10件から月間の作業量を推定するのではなく、次の数値を説明用に仮定します。実績として扱ってはいけません。</p>
+<div style="overflow-x:auto;"><table><caption>価値仮説の前提</caption><thead><tr><th scope="col">項目</th><th scope="col">仮定</th></tr></thead><tbody><tr><th scope="row">月間確認件数</th><td>120件</td></tr>
+<tr><th scope="row">改善前の平均確認時間</th><td>10分/件</td></tr>
+<tr><th scope="row">改善後の平均確認時間</th><td>6分/件</td></tr>
+<tr><th scope="row">工数の換算単価</th><td>3,000円/時間</td></tr>
+<tr><th scope="row">初期費用</th><td>48,000円</td></tr>
+<tr><th scope="row">月間追加運用費</th><td>6,000円</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>試算結果（仮説）</caption><thead><tr><th scope="col">項目</th><th scope="col">計算・結果</th></tr></thead><tbody><tr><th scope="row">月間削減時間</th><td>120×(10−6)÷60＝8時間</td></tr>
+<tr><th scope="row">月間工数相当便益</th><td>8×3,000＝24,000円</td></tr>
+<tr><th scope="row">月間純便益相当</th><td>24,000−6,000＝18,000円</td></tr>
+<tr><th scope="row">単純回収期間</th><td>48,000÷18,000＝約2.67か月</td></tr></tbody></table></div>
+<p>ここでの工数相当便益は、人件費がそのまま減ることを意味しません。空いた時間を別の業務に活用できるか、改善後も確認の質が維持されるかによって、実際の価値は異なります。単純回収期間は一定の月間便益を仮定した概算であり、時間価値、導入期間、追加費用の変動などは含んでいません。</p>
+<p>改善案を採用する前に、実際の確認件数と所要時間を測定し、試行後も同じ条件で比較します。誤った名寄せが増えていないか、保留すべき記録が適切に扱われているかも確認します。工数を削減していても、誤りによる損失や安全上の問題が増えるなら再検討が必要です。</p>
+<p>このような価値仮説は、営業支援の顧客データや製造業の部品台帳にも応用できます。何を改善するかだけではなく、その改善によって誰の業務がどのように変わるのかを説明することが、予算や優先順位を決めるための出発点になります。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>データ戦略を策定する最初の視点として最も適切なのは？</p><ol type="A"><li>最新技術をすべて導入する</li><li>データを可能な限り多く収集する</li><li>事業目的と必要なデータの価値を明確にする</li><li>管理活動をすべて技術部門に移す</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：技術は目的達成のための手段である。</li><li>B：件数だけでは価値を判断できない。</li><li>C：正解。事業上の目的から必要な管理を考える。</li><li>D：業務部門の判断や責任も必要である。</li></ul></details>
+<h3>問題2</h3><p>月間120件の確認時間が10分から6分になると仮定した場合、月間削減時間は？</p><ol type="A"><li>8時間</li><li>4時間</li><li>20時間</li><li>48時間</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。120件×4分÷60分＝8時間。</li><li>B：4分は1件あたりの差であり月間時間ではない。</li><li>C：20時間は改善前の総時間である。</li><li>D：分と時間の換算が誤っている。</li></ul></details>
+<h3>問題3</h3><p>改善後の確認工数を試算したが、実際の測定はしていない。最も適切な報告は？</p><ol type="A"><li>試算額を確定した削減実績として報告する</li><li>仮定と期待効果を示し、測定・リスク確認の計画を添える</li><li>費用以外のリスクは評価しない</li><li>数値が見込みなので改善の検討自体をやめる</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：仮説と実績を混同している。</li><li>B：正解。根拠と検証計画を示すことで判断材料になる。</li><li>C：品質や安全性・法令上の必要性も考慮する。</li><li>D：仮説は検討の出発点として活用できる。</li></ul></details>
+<h2>まとめ・次回予告</h2>
+<div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>データの品質を改善することも、事業の目的につながって初めて価値を説明できるんですね。試算と実績を分け、工数だけでなく誤りやリスクも測る必要があります。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通りだ。データ戦略は方向性を示し、実行計画や評価につなげる。費用を減らすために確認や保護の条件を無視してはいけない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>改善案は作れそうです。でも、正しいデータの条件や予算を最終的に決めるのは誰なんでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回からはデータガバナンス編だ。まず管理の責任と意思決定の仕組みを考えよう。</p></div></div>
+</div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
+</article>
