@@ -1,0 +1,56 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 062
+Bloggerタイトル: 【DMBOK】クレンジング・標準化・証拠による補正・隔離｜データの間違いを直したい！【062】
+ファイル名: 062-dmbok-cleansing.html
+パーマリンク: 062-dmbok-cleansing
+検索向け説明文: 品質検査で不合格になったデータを直すとき、空欄を何らかの値で埋めればよいのでしょうか。今回はデータクレンジングの方法を区別し、確認証拠に基づく改善候補を実際に計算します。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データ品質, クレンジング, 標準化, 証拠による補正, 隔離
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: DQ04
+使用データ: residents_raw.csv, verification_evidence.csv, status_codes.csv, quality_rules.csv
+アイキャッチ案: 生年月日の欠損を推測で埋めようとするの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-062.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article"><p>品質検査で不合格になったデータを直すとき、空欄を何らかの値で埋めればよいのでしょうか。今回はデータクレンジングの方法を区別し、確認証拠に基づく改善候補を実際に計算します。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>生年月日の欠損を推測で埋めようとする</h2><p>まきは前回の品質検査で見つかった不合格記録を整理していた。R004の生年月日は空欄であり、R005には2099年1月1日という未来の日付が入っていた。担当者はR004に平均的な生年月日を入力し、R005は年の数字を100年戻せばよいと提案した。</p>
+<p>その方法なら未来日や欠損を検出するルールには合格するかもしれない。しかし実際の人物の生年月日と一致する根拠がなかった。まきは第044話で確認した証拠を思い出した。E004には1996年7月7日、E005には1999年1月1日、E007にはMATRIX-02という確認結果が記録されている。</p>
+<p>さらにR006の氏名には前後空白があり、元の状態コードAはSIM-Aの対応表ではACTIVEに対応する。これらは本人確認の結果を使った補正ではなく、定められた変換によって表現をそろえる処理である。</p>
+<p>支援ナビゲーターは、元の十件を保全し、別の作業用データへ訂正候補を適用するよう助言した。まきは五つの属性値を変更した試験結果を作り、品質ルールを再評価した。ただし更新時刻と受取時刻は変更しなかった。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>空欄に何か値を入れれば、Q01は合格になりますよね？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>合格率だけを上げるために事実を推測してはいけない。E004の確認結果を使えるか確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>R005とR007も、それぞれE005とE007で補正候補を作れますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。証拠の対象と確認時点を記録する。一方、R006の空白除去とコード変換は標準化の処理だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>時刻を現在の値に変更すれば、到着遅延や古さも解消できますか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>過去の時刻を書き換えてはいけない。連携の遅延や再確認の問題には別の対策が必要だ。</p></div></div></div>
+<h2>データクレンジング（Data Cleansing）</h2><p>データクレンジングは、データに存在する不備を調べ、必要な訂正や変換を行い、利用目的に適した状態へ改善するための活動です。欠損、不正値、書式の不一致、意図しない重複などが対象になることがあります。</p>
+<p>ただしすべての例外を機械的に修正できるわけではありません。正しい値を確認できない場合には、不明な値として扱うことや、必要な審査へ回すことが適切な場合があります。検査の合格率を高くすること自体が目的ではなく、利用者が必要な情報を信頼して使えるようにすることが目的です。</p>
+<p>クレンジングでは、どの条件で何を変更するのか、どの値を変更しないのかを定義します。元の記録と変更後の値、適用した規則、証拠、処理時点を追跡できるようにすると、誤った修正が行われた際に調査しやすくなります。</p>
+<p>今回は共通CSVをメモリ上で複製し、改善案を適用して検査します。原本を書き換えず、実際の運用データへの変更も行いません。改善候補と正式な承認済みデータを区別します。</p>
+<h2>標準化（Standardization）と補正</h2><p>標準化は、異なる表現や形式を、定められた規則に従ってそろえる処理です。日付表現の統一、前後空白の除去、単位の換算、共通コードへの対応付けなどが例です。標準化を行う際には、変換によって業務上の意味が失われないかを確認します。</p>
+<p>R006の氏名にはMEIという文字列の前後に空白があります。本教材のQ07ではその空白を除去する規則を用います。変換結果はMEIになりますが、独立した本人確認によって氏名が確定したわけではありません。表記を整えたことと、本人の事実を確認したことは異なります。</p>
+<p>R006の状態コードAは、SIM-Aの版1対応表に基づいてACTIVEへ変換できます。別のシステムのAに同じ規則を無条件に適用してはいけません。またこの値は12月1日の原本の状態を共通化した値であり、第036話の後続イベントを適用した現在状態INACTIVEとは別です。</p>
+<p>補正は、誤った値や欠損について、適切な根拠に基づき訂正候補を作る処理として説明できます。R004の欠損した生年月日をE004の値で補うこと、R005の未来日をE005の値で訂正すること、R007の未登録世界IDをE007の値で訂正することが例です。</p>
+<h2>欠損の扱い・推定と事実の区別</h2><p>欠損した値がある場合、その値が必要であるか、確認できる情報源があるかを調べます。必要な情報が得られない場合には、未確認、不明、対象外など、業務上適切な状態で保持することも考えられます。</p>
+<p>統計分析では、欠損値を推定する補完手法を利用する場合があります。平均値やモデルによる推定値を使うこともありますが、それらは特定の分析上の仮定に基づく値であり、本人の事実として確認された値ではありません。推定の目的、方法、限界を明示し、確認済みのマスター値と混同しないことが重要です。</p>
+<p>今回の生年月日は人物に関する属性です。平均的な生年月日を作って本人の事実として登録する方法は適切ではありません。確認証拠がある場合はその対象と値を確認して候補を作り、証拠がない場合は未確認として扱います。</p>
+<p>また形式に合わない値を一律に変更すると、意味のある特殊な値を失う可能性があります。検査と修正の規則について業務責任者と合意し、必要な例外を保持します。</p>
+<h2>隔離・再検査・変更履歴</h2><p>隔離（Quarantine）は、所定の利用条件を満たさないデータを通常の提供対象から区別し、調査や訂正を可能にする方法です。隔離されたデータについても元の識別子、値、理由、対応状況を管理します。隔離しただけで問題が解消したとは言えません。</p>
+<p>クレンジング後には、対象となる品質ルールを再適用します。ある属性を変更したことで別の検査に影響する場合もあるため、関連する条件を確認します。Q01で欠損が解消された場合、Q02の対象件数が九件から十件へ増えます。この分母の変化も報告します。</p>
+<p>元の状態を再現するためには、基準時点の原本、確認証拠の時点、変換規則、変更前後の値を関連付ける必要があります。後日得た証拠を使って原本を再評価する場合は、当初から訂正済みだったように扱わないことが重要です。</p>
+<p>今回は12月3日の確認証拠を用いた再分析として、12月1日の原本に対応する改善候補を評価します。時刻の履歴は維持し、同じ基準時点を使って品質ルールを再検査します。</p>
+<h2>実務例：生年月日の欠損を推測で埋めようとする</h2><p>原記録10行を複製し、確認証拠による三つの補正と、R006に対する二つの標準化を適用します。証拠確認時点は2026年12月3日10:00 UTC、評価基準は12月1日12:00 UTCのままです。</p><div style="overflow-x:auto;"><table><caption>変更前後の比較</caption><thead><tr><th scope="col">記録</th><th scope="col">属性</th><th scope="col">原本</th><th scope="col">改善候補</th><th scope="col">根拠</th></tr></thead><tbody><tr><th scope="row">R004</th><td>birth_date</td><td>（空欄）</td><td>1996-07-07</td><td>E004</td></tr><tr><th scope="row">R005</th><td>birth_date</td><td>2099-01-01</td><td>1999-01-01</td><td>E005</td></tr><tr><th scope="row">R006</th><td>name</td><td> MEI </td><td>MEI</td><td>Q07の書式条件</td></tr><tr><th scope="row">R006</th><td>status</td><td>A</td><td>ACTIVE</td><td>status_codes 版1</td></tr><tr><th scope="row">R007</th><td>world_id</td><td>MATRIX-99</td><td>MATRIX-02</td><td>E007</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>品質ルールの再検査</caption><thead><tr><th scope="col">ルール</th><th scope="col">原本の合格／対象</th><th scope="col">改善候補の合格／対象</th><th scope="col">残存不合格</th></tr></thead><tbody><tr><th scope="row">Q01</th><td>9/10</td><td>10/10</td><td>なし</td></tr><tr><th scope="row">Q02</th><td>8/9</td><td>10/10</td><td>なし</td></tr><tr><th scope="row">Q03</th><td>9/10</td><td>10/10</td><td>なし</td></tr><tr><th scope="row">Q04</th><td>9/10</td><td>10/10</td><td>なし</td></tr><tr><th scope="row">Q05</th><td>9/10</td><td>9/10</td><td>R007</td></tr><tr><th scope="row">Q06</th><td>9/10</td><td>9/10</td><td>R008</td></tr><tr><th scope="row">Q07</th><td>9/10</td><td>10/10</td><td>なし</td></tr></tbody></table></div><p>五つの属性値を変更した結果、Q01、Q02、Q03、Q04、Q07は改善候補で全件合格しました。Q02は欠損を補正したため、分母も九件から十件へ増えています。Q05はR007、Q06はR008が不合格のままです。</p>
+<p>元の十件は維持しており、人物の名寄せによる九つのIDへの対応とは別の処理です。値を標準化したことだけで暫定単独の人物が本人確認済みになるわけではありません。またR006の後続状態更新は今回適用していません。</p>
+<p>今回の独立計算は改善候補の検証であり、共通CSVの上書きや本番環境での訂正は行っていません。次回は、なぜ不備が発生したのかを調べる方法を考えます。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>R004の欠損した生年月日を補正する根拠は？</p><ol type="A"><li>他の人物の平均値</li><li>確認証拠E004</li><li>現在の日付</li><li>適当な文字列</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：本人の事実ではない。</li><li>B：正解。確認された値を用いる。</li><li>C：生年月日の根拠ではない。</li><li>D：意味のある値にならない。</li></ul></details>
+<h3>問題2</h3><p>SIM-AのAをACTIVEへ変換した処理は？</p><ol type="A"><li>本人確認</li><li>履歴削除</li><li>到着時刻の訂正</li><li>対応表に基づく標準化</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：人物の同一性とは別である。</li><li>B：履歴は保持する。</li><li>C：状態の変換である。</li><li>D：正解。元システムと版を確認して変換する。</li></ul></details>
+<h3>問題3</h3><p>今回の改善候補でQ05とQ06が不合格のままである理由は？</p><ol type="A"><li>過去の更新・受取時刻を維持したため</li><li>すべての原記録を削除したため</li><li>生年月日を補正しなかったため</li><li>目標を100%から変更したため</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。連携遅延と古さには別の改善が必要である。</li><li>B：原記録は保持している。</li><li>C：生年月日は補正候補を適用した。</li><li>D：目標は変更していない。</li></ul></details>
+<h2>参考資料</h2><ul><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li><li><a href="https://www.damadmbok.org/dmbok2-revisions">DAMA-DMBOK2改訂情報</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>値の標準化と確認証拠による補正を区別し、原本を残す必要があるんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。検査の合格と事実の確認、正式承認を混同しないようにしよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>これで五つの値は直せましたが、次の取り込みで同じ問題が起きないでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は根本原因分析と再発防止、改善の責任を学ぼう。</p></div></div></div></article>

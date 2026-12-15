@@ -1,0 +1,57 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 061
+Bloggerタイトル: 【DMBOK】品質ルール・適用対象・分母・閾値・例外｜正しいデータの条件を決めよう！【061】
+ファイル名: 061-dmbok-quality-rules.html
+パーマリンク: 061-dmbok-quality-rules
+検索向け説明文: データ品質の問題を発見した後は、どの条件なら合格と判断するかを決める必要があります。今回は品質ルールの定義と、対象範囲や分母によって測定結果が変わる理由を学びます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データ品質, 品質ルール, 適用対象, 分母, 閾値, 例外
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: DQ03
+使用データ: residents_raw.csv, worlds.csv, quality_rules.csv, expected_results.json
+アイキャッチ案: 同じ生年月日の検査で異なる合格率が報告されるの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-061.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article"><p>データ品質の問題を発見した後は、どの条件なら合格と判断するかを決める必要があります。今回は品質ルールの定義と、対象範囲や分母によって測定結果が変わる理由を学びます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>同じ生年月日の検査で異なる合格率が報告される</h2><p>まきは生年月日の検査結果を管理者へ報告する準備をしていた。担当者の一人は、十件の住民原データのうち空欄が一件、未来日が一件なので、合格は八件、合格率は80%だと説明した。別の担当者は、空欄を除いた九件のうち未来日が一件なので、合格率は約88.9%だと報告した。</p>
+<p>同じデータを調べたのに結果が違うことに、管理者は困惑した。まきはどちらかの計算が間違っていると思った。しかし支援ナビゲーターは、二人が異なる検査条件を使っていることを指摘した。必要値の存在を調べる検査と、存在する値が許容条件を満たすかを調べる検査は区別できる。</p>
+<p>共通品質ルールのQ01は全十件を対象に生年月日が存在するかを確認する。Q02は生年月日が存在する九件を対象に未来日でないことを確認する。この定義ではQ01が90%、Q02が約88.9%になる。</p>
+<p>まきは他の担当者も同じ条件で測定できるよう、ルールの識別子、対象、合格条件、目標値、例外の扱いを整理した。異なる目的で全十件を対象とする複合指標を作るなら、別の名前と定義で管理することにした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>生年月日の検査で80%と88.9%の二つの結果が出ました。どちらを採用すればよいですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>何を合格とするか確認しよう。80%は欠損と未来日をまとめた条件だ。Q02では欠損を除いた九件が分母になる。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>欠損を除くと、品質を良く見せているように思われませんか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>だからQ01を別に測定し、対象外になった一件を隠さないようにする。分母と除外条件を必ず説明しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>Q05の15分と目標100%も、別の条件として管理する必要がありますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。各行の合格条件と、集計した結果に対する目標を分けて定義しよう。</p></div></div></div>
+<h2>品質ルール（Data Quality Rule）とは</h2><p>品質ルールは、データが必要な条件を満たしているか確認するための規則です。業務上の要件を検査できる形に具体化することで、担当者が変わっても同じ条件で評価できるようにします。</p>
+<p>例えば生年月日が必須であるという業務要件は、対象となる記録について生年月日が欠損していないことを確認するルールにできます。ただし必須でない業務や、取得できないことが認められている場合には、同じルールを無条件に適用することは適切ではありません。</p>
+<p>品質ルールには、識別子、目的、品質次元、適用対象、検査条件、測定方法、目標値、責任者などを関連付けることが考えられます。ルールの版や適用開始日、例外への対応も管理すると、以前の検査結果を説明しやすくなります。</p>
+<p>業務上の定義と実際の検査処理は区別します。例えば未来日を禁止するという定義をSQLで実装する場合、比較する日付、タイムゾーン、NULLの扱い、型変換に失敗した場合の扱いを具体化する必要があります。実装した処理が定義に一致しているかも検証します。</p>
+<h2>適用対象と分母・分子</h2><p>品質測定では、検査対象の件数を分母とし、合格した件数を分子とする割合を利用する場合があります。合格率は合格件数を対象件数で割って100を掛けた値です。何を対象とするかが異なれば、同じ原データでも合格率は異なります。</p>
+<p>Q01の対象は住民原データ十件すべてです。R004の生年月日が欠損しているため、合格は九件、不合格は一件となります。Q02は生年月日が存在する記録を対象にするため、分母は九件です。R005の2099年1月1日は2026年12月1日より後なので不合格となり、合格は八件です。</p>
+<p>Q02で対象外になったR004は、Q01で欠損として検出されています。対象外になった記録を合格として扱ったわけではありません。対象外の理由を明確にして、別のルールが必要な問題を扱っているか確認します。</p>
+<p>全十件について生年月日が存在し、かつ未来日でないという条件で評価すれば八件が合格します。この80%という数値も定義が明確なら意味があります。しかしQ02の合格率とは異なる指標です。</p>
+<p>分母がゼロになる場合の扱いも設計します。対象が存在しないことを自動的に100%とみなすと、測定できていない状況を誤解する可能性があります。測定対象なしと表示するなど、組織で定めた処理を行います。</p>
+<h2>判定条件・閾値・目標値</h2><p>品質ルールでは、個々のデータの合否を判定する条件と、集計された品質指標に対する目標を区別することが重要です。例えばQ05では、更新時刻から受取時刻までの時間が15分以内なら一件の記録について合格とします。そのうえで対象十件の合格率の目標を100%としています。</p>
+<p>R007の到着には40分かかっているため、15分条件を超えています。他の九件は条件を満たすため、合格率は90%です。これは一件の遅延が目標との差を生んでいるという結果です。15分という時間の閾値と、100%という合格率目標は異なる数値です。</p>
+<p>共通品質ルールの目標はすべて100%ですが、これは教材上の条件です。実務では業務リスク、測定対象、法令や契約、実現可能性などを考慮して設定します。必ず満たす必要がある条件と、継続的な改善の目標を区別する場合もあります。</p>
+<p>ルールを緩めれば合格率が上がることがあります。しかしそれだけでデータそのものの品質が改善したとは言えません。閾値や対象範囲を変更した場合は、変更理由と版を記録し、変更前後の値が比較可能か確認します。</p>
+<h2>例外・検査結果・責任の管理</h2><p>検査結果には合格、不合格、対象外、検査不能などの状態を設けることがあります。不合格となったデータを隔離するか、警告を表示して利用を継続するか、処理全体を停止するかは、利用目的やリスクに応じて定めます。</p>
+<p>例外が承認されている場合でも、もともとの検査条件に対する不合格を記録から消す必要はありません。検査結果と、業務上その例外を受け入れる判断は別の情報として管理できます。例外の理由、責任者、期限、代替措置などを記録することが役立ちます。</p>
+<p>品質ルールの責任者は、なぜその条件が必要なのかを説明し、変更が必要になったときに適切な判断を行います。技術担当者はその定義を検査処理へ反映し、運用担当者は実行結果や例外を確認します。役割の分担は組織の構成に応じて決めます。</p>
+<p>今回は既存のquality_rules.csvを基礎に測定します。このCSVには正式な責任者、例外承認状態、規則の有効期間は含まれていません。これらの項目は追加管理の候補とし、実際に承認された情報としては扱いません。</p>
+<h2>実務例：同じ生年月日の検査で異なる合格率が報告される</h2><p>2026年12月1日12:00 UTCの原データを対象に、共通ルール七件を適用します。Q02だけは生年月日が存在する行を対象にします。Q05とQ06は元の時刻を使用します。</p><div style="overflow-x:auto;"><table><caption>品質ルール台帳と測定結果</caption><thead><tr><th scope="col">ID</th><th scope="col">検査条件</th><th scope="col">合格／対象</th><th scope="col">合格率</th><th scope="col">不合格記録</th></tr></thead><tbody><tr><th scope="row">Q01</th><td>生年月日が存在</td><td>9/10</td><td>90%</td><td>R004</td></tr><tr><th scope="row">Q02</th><td>欠損を除き基準日より未来でない</td><td>8/9</td><td>88.9%</td><td>R005</td></tr><tr><th scope="row">Q03</th><td>世界IDが参照一覧に存在</td><td>9/10</td><td>90%</td><td>R007</td></tr><tr><th scope="row">Q04</th><td>共通状態コードを使用</td><td>9/10</td><td>90%</td><td>R006</td></tr><tr><th scope="row">Q05</th><td>更新から受取まで15分以内</td><td>9/10</td><td>90%</td><td>R007</td></tr><tr><th scope="row">Q06</th><td>基準時点から更新まで30日以内</td><td>9/10</td><td>90%</td><td>R008</td></tr><tr><th scope="row">Q07</th><td>氏名の前後に空白がない</td><td>9/10</td><td>90%</td><td>R006</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>Q01とQ02の比較</caption><thead><tr><th scope="col">項目</th><th scope="col">Q01</th><th scope="col">Q02</th></tr></thead><tbody><tr><th scope="row">対象</th><td>10件すべて</td><td>生年月日あり9件</td></tr><tr><th scope="row">合格</th><td>9件</td><td>8件</td></tr><tr><th scope="row">不合格</th><td>R004</td><td>R005</td></tr><tr><th scope="row">対象外</th><td>なし</td><td>R004</td></tr><tr><th scope="row">目標</th><td>100%</td><td>100%</td></tr></tbody></table></div><p>七件のルールの合格件数と分母は、共通の期待値と一致しました。R006とR007はそれぞれ二つのルールに違反しています。ルールごとの不合格件数を足すと七件ですが、不合格となった異なる記録IDは五種類です。違反件数と影響を受ける記録数を混同しないようにします。</p>
+<p>またQ02の妥当性検査は生年月日が未来でないことを確認する限定的なルールであり、本人の正しい生年月日であることを保証しません。Q07も前後空白だけを測定しています。</p>
+<p>今回はCSVによる独立計算を行ったもので、品質検査基盤の構築や例外処理の実行、実際の業務承認は行っていません。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>Q02の分母は？</p><ol type="A"><li>10件</li><li>8件</li><li>9件</li><li>5件</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：Q01の対象である。</li><li>B：合格件数である。</li><li>C：正解。生年月日がある九件を対象にする。</li><li>D：不合格記録IDの種類数である。</li></ul></details>
+<h3>問題2</h3><p>Q05の15分と100%は何を表すか？</p><ol type="A"><li>行ごとの判定閾値と合格率の目標</li><li>どちらも記録件数</li><li>どちらも保存期間</li><li>どちらも人物ID</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。個別判定と全体目標は別である。</li><li>B：時間と割合である。</li><li>C：保持条件ではない。</li><li>D：識別子ではない。</li></ul></details>
+<h3>問題3</h3><p>不合格の例外が業務上承認されたときは？</p><ol type="A"><li>過去の不合格記録を消す</li><li>検査結果と例外承認を区別して管理する</li><li>ルールを必ず廃止する</li><li>全行を合格に変更する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：証跡を失う。</li><li>B：正解。検査の事実と判断を分ける。</li><li>C：必要性は別に判断する。</li><li>D：測定結果を歪める。</li></ul></details>
+<h2>参考資料</h2><ul><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li><li><a href="https://www.damadmbok.org/dmbok2-revisions">DAMA-DMBOK2改訂情報</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>品質ルールでは、何を対象にして何を合格とするかを明確にする必要があるんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。分母、閾値、目標、例外を区別して結果を説明しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>不合格の記録が分かったので、今度は実際にどう直せばよいか考えたいです。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はクレンジングと標準化、確認証拠による補正を学ぼう。</p></div></div></div></article>
