@@ -1,0 +1,58 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 026
+Bloggerタイトル: 【DMBOK】バックアップ・リストア・リカバリ・RPO・RTO｜昨日の世界に戻せますか？【026】
+ファイル名: 026-dmbok-recovery.html
+パーマリンク: 026-dmbok-recovery
+検索向け説明文: 保存していたデータが失われたとき、どの時点まで戻せるか、どれくらいの時間で業務を再開できるかは別々の問題です。今回はバックアップと復旧の基本、RPOとRTOの違いを学びます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データストレージとオペレーション, バックアップ, リストア, リカバリ, RPO, RTO
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: SO03
+使用データ: 独立した教材用復旧時間軸演習
+アイキャッチ案: 障害前の住民管理システムを取り戻すの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-026.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>保存していたデータが失われたとき、どの時点まで戻せるか、どれくらいの時間で業務を再開できるかは別々の問題です。今回はバックアップと復旧の基本、RPOとRTOの違いを学びます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>障害前の住民管理システムを取り戻す</h2><p>仮想都市の試験環境で保存領域に障害が発生したという連絡が届いた。窓口の端末から住民記録を検索できなくなり、技術担当者はバックアップから復元する準備を始めた。まきは昨日のバックアップが残っていると聞き、ひとまず安心した。</p>
+<p>しかし窓口担当者は、今朝登録した情報も必要だと言う。昨日の状態に戻すだけでは、その後に登録した内容が失われる可能性がある。さらに復元が完了するまでの間、業務を再開できないという問題もあった。</p>
+<p>支援ナビゲーターは、どの時点までデータを回復できるかと、どのくらいの時間でサービスを復旧できるかを区別するよう助言した。技術担当者からは、復旧用のログを利用できるという想定条件が示された。まきは、復元できる時点と復旧完了時刻を時間軸に記録し、業務上の目標に適合するか確認することにした。今回の場面は独立した障害演習であり、共通の住民原データを失ったという設定ではない。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>昨日のバックアップがあるので、元に戻せば問題は解決しますよね？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>昨日以降の変更を回復できるか確認しよう。バックアップが存在するだけでは、必要な時点まで復旧できるとは限らない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>失っても許容できるデータの期間と、業務が止まっても許容できる時間があるんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>前者がRPO、後者がRTOの考え方だ。目標値と実際の復旧結果は区別しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>バックアップが正常に作られたというログがあれば、復元も成功すると判断できますか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>復元できるかは試験が必要だ。データの整合性や業務の再開まで確認し、所要時間を測定しよう。</p></div></div></div>
+<h2>バックアップ（Backup）とリストア（Restore）</h2><p>バックアップは障害、誤操作、データの破損などに備え、復旧に利用できるデータのコピーを作成し保持する活動です。データ本体のほか、必要なログ、構成情報、暗号化に関連する情報など、復旧に必要な対象を確認します。コピーの取得時点と整合性も重要です。</p>
+<p>リストアはバックアップなどからデータを復元する操作です。一方、リカバリ（Recovery）は、復元したデータにログを適用したり整合性を確認したりして、必要な状態へ回復することを含む概念です。製品によって用語や手順が異なるため、実際の操作は採用するDBMSの仕様に従います。</p>
+<p>例えばデータベースを復元した後に、接続設定、アクセス権限、関連システムとの連携、業務処理を確認する必要がある場合があります。ファイルの復元が終わった時点と、利用者が必要なサービスを再び使える時点は同じとは限りません。</p>
+<p>冗長化やレプリケーションは、障害時の継続運用や可用性向上に役立つ場合があります。しかし誤った更新や破損が複製先に反映される可能性もあるため、それだけで独立したバックアップの役割を満たすとは限りません。復旧要件に応じて複数の対策を組み合わせます。</p>
+<h2>バックアップの方式と復旧可能時点</h2><p>フルバックアップ（Full Backup）は対象となるデータ全体のコピーを取得する方式です。増分バックアップ（Incremental Backup）は一般に直前のバックアップから変更された部分を対象とし、差分バックアップ（Differential Backup）は一般に直近のフルバックアップ以降の変更を対象とします。具体的な定義や復元手順は製品によって確認します。</p>
+<p>増分方式では取得時のデータ量を抑えられる場合がありますが、復元時に複数のバックアップが必要になることがあります。差分方式ではフルバックアップと必要な差分を用いる構成が考えられます。どの方式でも、必要なコピーが欠けていないことと復元可能性を確認する必要があります。</p>
+<p>ポイントインタイムリカバリ（Point-in-Time Recovery：PITR）は、バックアップと利用可能な変更ログなどを組み合わせて、指定した時点の状態へ回復する方法です。ログが欠損していれば、その先の時点まで復旧できない場合があります。また誤操作が発生した場合は、誤った変更より前の適切な時点を選ぶ必要があります。</p>
+<p>バックアップの取得間隔だけで実際のデータ損失量を判断することはできません。正常に取得されたコピー、ログの保存状況、障害の範囲、復旧可能性を確認し、どの時点のデータを取り戻せるか評価します。</p>
+<h2>RPOとRTO</h2><p>RPO（Recovery Point Objective：目標復旧時点）は、障害などが発生した場合に、どの時点までのデータを回復する必要があるかという目標です。障害発生時刻からさかのぼる許容時間として表現されることが多く、RPOが15分であれば、通常は障害前15分以内の状態まで回復できることを目指します。</p>
+<p>RTO（Recovery Time Objective：目標復旧時間）は、障害などによる中断からサービスを復旧するまでに許容される目標時間です。例えばRTOが60分であれば、定義された起点から60分以内に必要な業務機能を復旧することを目指します。計測の起点と終了条件はあらかじめ合意します。</p>
+<p>RPOが短くてもRTOが短いとは限りません。直前までのログを保持していても、復元や検証に長時間かかる可能性があります。反対に短時間で起動できても、古いバックアップしか利用できなければ、多くの変更が失われるおそれがあります。</p>
+<p>目標値は事業への影響、必要なデータ、復旧の優先順位、費用や技術上の制約を踏まえて決めます。目標を設定するだけで達成が保証されるわけではなく、復旧試験や実際の障害対応で結果を確認します。</p>
+<h2>保持・保護・復旧試験</h2><p>バックアップは必要な期間保持し、障害や不正な変更から保護します。本番環境と同じ障害で失われないように別の場所や管理境界を利用すること、アクセス権限、暗号化、変更不能な保管方法などを検討します。ただし採用する方法は組織のリスクや要件に応じて決めます。</p>
+<p>保存期間の設計では、業務上必要な復旧時点だけでなく、法的・契約上の保持条件や廃棄条件も確認します。バックアップがあるからといって原本の保持や監査記録の管理が不要になるわけではありません。</p>
+<p>復旧試験では実際にバックアップを読み取り、必要な環境へ復元し、整合性や業務処理を確認します。試験結果から復旧可能時点と所要時間を測定し、目標との差を評価します。手順書の更新、担当者の教育、復旧に必要な権限や鍵の確認も継続します。</p>
+<figure style="margin:1em 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img" aria-labelledby="fig026" style="width:100%;height:auto;"><title id="fig026">復旧可能時点9時50分、障害10時、復旧完了10時45分の時間軸</title><path d="M55 120 H600" stroke="#184d3e" stroke-width="2"/><rect x="60" y="80" width="98" height="24" rx="4" fill="#b95f37"/><rect x="158" y="80" width="442" height="24" rx="4" fill="#458a73"/><text x="109" y="72" text-anchor="middle" font-size="13" fill="currentColor">10分</text><text x="379" y="72" text-anchor="middle" font-size="13" fill="currentColor">45分</text><g fill="#184d3e"><circle cx="60" cy="120" r="5"/><circle cx="158" cy="120" r="5"/><circle cx="600" cy="120" r="5"/></g><g fill="currentColor" font-size="14"><text x="60" y="145" text-anchor="middle">9:50</text><text x="158" y="145" text-anchor="middle">10:00</text><text x="600" y="145" text-anchor="end">10:45</text><text x="60" y="168">復旧可能時点</text><text x="158" y="188" text-anchor="middle">障害</text><text x="600" y="168" text-anchor="end">サービス復旧</text><text x="20" y="220">RPO目標15分に対し10分、RTO目標60分に対し45分</text></g></svg><figcaption>独立した復旧演習の時間軸。障害前の復旧可能時点と復旧完了時刻は別の測定対象です。</figcaption></figure>
+<h2>実務例：障害前の住民管理システムを取り戻す</h2><p>独立した教材用の復旧演習として、RPO15分、RTO60分を目標にします。障害発生を10時00分、復旧可能なデータ時点を9時50分、業務サービスの復旧完了を10時45分と仮定します。時刻はすべて同じ日の同一タイムゾーンで、RTOの測定起点は障害発生とします。</p>
+<div style="overflow-x:auto;"><table><caption>復旧演習の条件と判定</caption><thead><tr><th scope="col">項目</th><th scope="col">目標</th><th scope="col">仮定した結果</th><th scope="col">判定</th></tr></thead><tbody><tr><th scope="row">RPO</th><td>15分以内</td><td>10:00−9:50＝10分</td><td>目標内</td></tr>
+<tr><th scope="row">RTO</th><td>60分以内</td><td>10:45−10:00＝45分</td><td>目標内</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>比較する別の復旧案</caption><thead><tr><th scope="col">復旧可能時点</th><th scope="col">サービス復旧</th><th scope="col">データの遡り</th><th scope="col">復旧所要時間</th></tr></thead><tbody><tr><th scope="row">9:30</th><td>10:20</td><td>30分：RPO未達</td><td>20分：RTO達成</td></tr>
+<tr><th scope="row">9:55</th><td>11:15</td><td>5分：RPO達成</td><td>75分：RTO未達</td></tr></tbody></table></div><p>最初の案ではRPOとRTOの両方が目標内です。ただし9時50分から10時00分までの10分間に何件の変更が失われるかは、取引の発生状況を調べないと分かりません。時間の長さと失われる件数を同じものとして扱わないようにします。</p>
+<p>比較案では、片方の目標を達成してももう片方を達成できないケースを示しています。業務責任者と技術担当者は両方の要件を満たせるように復旧構成を設計し、復元手順を試験する必要があります。今回の時刻は計算用の仮定であり、実際のバックアップの取得や復元試験は行っていません。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>RPO15分という目標が主に示すものは？</p><ol type="A"><li>復元処理が必ず15分で完了する</li><li>バックアップの保持期間が15分である</li><li>障害時に許容する復旧可能時点の遡りが15分以内である</li><li>すべての変更が必ず保存される</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：復旧の所要時間はRTOの観点である。</li><li>B：保持期間とは異なる。</li><li>C：正解。データをどの時点まで戻せる必要があるかという目標である。</li><li>D：目標値だけでデータ損失ゼロは保証されない。</li></ul></details>
+<h3>問題2</h3><p>10時の障害に対し10時45分に業務が復旧した。RTO60分の目標に対する判定は？</p><ol type="A"><li>45分なので目標内</li><li>15分なので目標内</li><li>60分を超えている</li><li>RPOの値がなければ計算できない</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。定義した起点から45分である。</li><li>B：15分は目標までの余裕である。</li><li>C：45分は60分以内である。</li><li>D：復旧時間は復旧可能時点とは別に計算できる。</li></ul></details>
+<h3>問題3</h3><p>バックアップが利用可能であることを確認するため最も適切なのは？</p><ol type="A"><li>取得成功の表示だけを確認する</li><li>実際に復元し整合性と業務機能を試験する</li><li>すべてのバックアップを同じ障害範囲に置く</li><li>レプリケーションがあれば試験を省略する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：復元可能性までは保証しない。</li><li>B：正解。復旧に必要な条件を検証する。</li><li>C：共通の障害で失われる可能性がある。</li><li>D：複製だけでは独立した復旧能力を保証しない。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>RPOはどの時点までデータを戻せるか、RTOはどれくらいでサービスを再開できるかなんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。バックアップの取得だけで満足せず、復旧試験で両方の目標を評価しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>データを復元できても、複数の人が同時に更新して記録が壊れたら困りますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はトランザクションとACID、並行処理の競合を考えよう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>

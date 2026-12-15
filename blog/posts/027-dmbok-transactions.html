@@ -1,0 +1,67 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 027
+Bloggerタイトル: 【DMBOK】トランザクション・ACID・分離・並行処理｜二人が同時にデータを書き換えた！【027】
+ファイル名: 027-dmbok-transactions.html
+パーマリンク: 027-dmbok-transactions
+検索向け説明文: 複数の利用者が同時にデータを更新するとき、それぞれの操作が正常に終わっても期待した結果にならない場合があります。今回はトランザクション、ACID、分離レベル、ロックと競合の考え方を学びます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, データストレージとオペレーション, トランザクション, ACID, 分離, 並行処理
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: SO04
+使用データ: 独立した教材用DB内競合演習（change_events.csvの処理は後続回）
+アイキャッチ案: 二つの更新で一方の結果が失われるの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-027.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>複数の利用者が同時にデータを更新するとき、それぞれの操作が正常に終わっても期待した結果にならない場合があります。今回はトランザクション、ACID、分離レベル、ロックと競合の考え方を学びます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>二つの更新で一方の結果が失われる</h2><p>仮想都市の試験環境で、二つの担当端末から同じ管理用の数量を更新する試験が始まった。初期値は100だった。担当者Aは20を加える処理を行い、担当者Bは30を加える処理を行った。二つの加算が適切に反映されれば、最終値は150になるはずだった。</p>
+<p>ところが競合を検出しない試験用の処理を考えると、両方の担当者が同じ初期値100を読み取った後、Aが120、Bが130を書き込む可能性があった。最後に130が保存されれば、Aの加算結果が反映されていないことになる。</p>
+<p>まきは最後に書き込んだ担当者が正しいのではないかと考えた。しかし支援ナビゲーターは、今回の操作は値の置換ではなく数量の加算であると指摘した。二つの操作の業務上の意味を維持するため、処理のまとまりと並行実行の条件を設計する必要があった。この演習では共通原データとは別の数量を用い、実際の住民記録を更新しない。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>二人とも更新に成功したのに、最終値が150ではなく130になることがあるんですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>古い読み取り値を使って後から書き込むと、一方の更新が失われる場合がある。更新喪失と呼ばれる競合の例だ。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>二人の処理を一件ずつ実行すれば、150になりますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。ただしすべての処理を単純に直列化すると性能が低下することもある。必要な分離や制約を保ちながら並行処理する方法を検討しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>トランザクションにすればどんな競合も自動で解消するのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>DBMSの分離レベルや更新方法によって保証が異なる。競合検出、ロック、原子的な加算など、処理の意味に適した方法を選ぶ必要がある。</p></div></div></div>
+<h2>トランザクション（Transaction）</h2><p>トランザクションは、データベースに対する一つ以上の操作を論理的な処理単位として扱う考え方です。例えばある数量を一方の管理対象から減らし、別の対象へ加える場合、片方だけが反映されると業務上の不整合が生じます。関連する操作を一つの処理単位として設計します。</p>
+<p>コミット（Commit）はトランザクションの変更を確定する操作です。ロールバック（Rollback）は未確定の変更を取り消す操作です。どの時点で処理が確定するか、自動コミットの設定やエラー発生時の扱いなどはDBMSや利用方法によって異なります。</p>
+<p>トランザクションの境界を設計するときは、業務上どの操作を一緒に成功させる必要があるかを考えます。処理の範囲が小さすぎると必要な一貫性を維持できない場合があり、大きすぎると他の処理を長時間待たせる可能性があります。</p>
+<p>複数の独立したシステムにまたがる処理では、単一のDBMS内のトランザクションだけではすべての変更を一緒に確定できない場合もあります。今回は一つのデータベース内の競合を扱い、メッセージの再送や順序の問題はデータ統合編で学びます。</p>
+<h2>ACIDの四つの性質</h2><p>ACIDはトランザクションに関する代表的な四つの性質を表す言葉です。Atomicity（原子性）は、トランザクションを構成する操作が全体として成功するか、そうでなければ変更を取り消すという性質です。関連する二つの操作のうち片方だけが残ることを防ぐ考え方です。</p>
+<p>Consistency（一貫性）は、トランザクションによってデータベースが定義された整合性条件を満たす状態から、再びその条件を満たす状態へ移ることを指します。制約や処理の設計が適切であることが前提であり、現実世界の事実がすべて正しいことを保証するものではありません。</p>
+<p>Isolation（分離性）は、並行して実行されるトランザクション同士の影響を制御する性質です。どのような読み取りや競合を防ぐかは、DBMSが提供する分離レベルや実装によって異なります。最も強い保証を持つ分離レベルでは、直列に実行した場合と等価な結果を目指します。</p>
+<p>Durability（永続性）は、確定された変更が、想定された障害条件のもとで保持される性質です。実際の保証はDBMSや構成、永続化設定に依存します。永続性があるからといって、あらゆる災害や誤操作に対するバックアップが不要になるわけではありません。</p>
+<h2>並行処理と分離レベル</h2><p>複数のトランザクションが同時に処理を行うことを並行処理（Concurrency）といいます。処理能力や応答性を高めるために重要ですが、同じデータにアクセスする場合には競合が生じる可能性があります。</p>
+<p>ダーティリード（Dirty Read）は他のトランザクションの未確定の変更を読む現象です。ノンリピータブルリード（Non-repeatable Read）は同じ行を再度読んだときに、他の処理の確定した変更によって値が変わる現象です。ファントムリード（Phantom Read）は同じ条件で検索したときに、他の処理の変更によって該当する行の集合が変化する現象です。</p>
+<p>SQLで一般に知られる分離レベルにはRead Uncommitted、Read Committed、Repeatable Read、Serializableがあります。どの現象が許されるか、どの方法で競合を扱うかはDBMSの実装や仕様によって異なります。名前だけで動作を判断せず、使用する製品の保証を確認します。</p>
+<p>更新喪失（Lost Update）は、一方の更新結果が別の更新で失われる問題です。今回のように古い読み取り値から計算した結果を、競合を確認せずに書き込む設計で発生する可能性があります。特定の分離レベルで必ず発生する、あるいは必ず防げるとは製品の仕様を確認せずに断定できません。</p>
+<h2>ロック・楽観的制御・競合時の対応</h2><p>ロック（Lock）はデータへのアクセスを制御する仕組みです。例えば更新中の対象について、他の処理が競合する更新を行わないよう制御する方法があります。悲観的並行性制御では競合を想定して必要なロックを取得する設計が代表的です。</p>
+<p>楽観的並行性制御では、競合が少ないことを想定し、更新時に読み取った版や値が変化していないかを確認する方法があります。変更を検出した場合は、処理を取り消して最新の状態から再実行するなどの対応を行います。DBMSには複数版を利用して並行処理を管理する方式もあります。</p>
+<p>単純な数量加算では、現在値に加算する処理をDBMS側の一つの更新操作として実行する方法も候補です。ただし複数項目の制約や他の業務処理が関係する場合は、適切なトランザクションと競合時の処理を設計する必要があります。</p>
+<p>複数の処理が互いに必要なロックの解放を待ち続ける状態をデッドロック（Deadlock）といいます。DBMSが検出して一方を中止する場合があり、アプリケーションではエラー処理や再試行の条件を設計します。むやみに再試行すると処理が重複する可能性もあるため、業務上の結果を確認することが必要です。</p>
+<figure style="margin:1em 0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-labelledby="fig027" style="width:100%;height:auto;"><title id="fig027">同じ値100を読み取った二つのトランザクションの更新喪失の概念図</title><rect x="10" y="10" width="300" height="310" rx="8" fill="#e7f4ed"/><rect x="330" y="10" width="300" height="310" rx="8" fill="#edf3fa"/><g fill="#184d3e" font-size="15"><text x="30" y="36" font-weight="bold">T1：20を加算</text><text x="350" y="36" font-weight="bold">T2：30を加算</text><text x="30" y="80">100を読む</text><text x="350" y="115">100を読む</text><text x="30" y="155">120を書き込んで確定</text><text x="350" y="200">古い100から130を計算</text><text x="350" y="238">130を書き込んで確定</text><text x="30" y="295" font-weight="bold">期待値150に対し最終値130</text></g><path d="M35 90 V140 M355 125 V185 M355 210 V225" stroke="#458a73" stroke-width="2" fill="none"/></svg><figcaption>競合を適切に検出せず、古い読取値に基づく書込みを許した場合の概念例。特定DBMSでの実行結果ではありません。</figcaption></figure>
+<h2>実務例：二つの更新で一方の結果が失われる</h2><p>共通データとは独立した数量更新の例を使います。初期値100に対し、T1は20を加算し、T2は30を加算することが業務要件です。競合検出なしに古い読取値から計算した結果の書込みを許す処理を仮定します。</p>
+<div style="overflow-x:auto;"><table><caption>競合のある処理の概念例</caption><thead><tr><th scope="col">順序</th><th scope="col">T1</th><th scope="col">T2</th><th scope="col">保存値</th></tr></thead><tbody><tr><th scope="row">1</th><td>100を読む</td><td>—</td><td>100</td></tr>
+<tr><th scope="row">2</th><td>—</td><td>100を読む</td><td>100</td></tr>
+<tr><th scope="row">3</th><td>120を書き込み確定</td><td>—</td><td>120</td></tr>
+<tr><th scope="row">4</th><td>—</td><td>古い100から130を計算し書込み確定</td><td>130</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>対策案と確認事項</caption><thead><tr><th scope="col">方式</th><th scope="col">動作の考え方</th><th scope="col">確認事項</th></tr></thead><tbody><tr><th scope="row">直列実行</th><td>100→120→150</td><td>処理順序と待ち時間</td></tr>
+<tr><th scope="row">原子的加算</th><td>DBMS側で現在値に加算</td><td>更新操作と制約の保証</td></tr>
+<tr><th scope="row">ロック</th><td>競合する更新を制御</td><td>ロック範囲・待ち・デッドロック</td></tr>
+<tr><th scope="row">楽観的制御</th><td>版を確認して競合時に再試行</td><td>競合検出と重複防止</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>ACIDの整理</caption><thead><tr><th scope="col">性質</th><th scope="col">確認する内容</th></tr></thead><tbody><tr><th scope="row">原子性</th><td>関連操作が部分的に確定しない</td></tr>
+<tr><th scope="row">一貫性</th><td>定義された整合性条件を維持</td></tr>
+<tr><th scope="row">分離性</th><td>並行処理の相互影響を制御</td></tr>
+<tr><th scope="row">永続性</th><td>確定変更を想定障害条件下で保持</td></tr></tbody></table></div><p>競合例の最終値は130であり、期待値150との差は20です。一方、二つの加算がそれぞれ最新の値に正しく反映されれば150になります。この計算は処理の概念を示すもので、特定のDBMSで同じ実行順序が許可されることを保証するものではありません。</p>
+<p>後続のデータ統合編では、共通データchange_events.csvを用いて、更新メッセージの再送や順序に関する問題を扱います。データベース内部で一つのトランザクションが正しく確定しても、外部から同じメッセージが再び届く問題は別に対策する必要があります。今回はその処理結果を先取りせず、DB内の競合に限定します。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>二つの操作を一つのトランザクションとして扱い、片方だけの変更を残さない性質は？</p><ol type="A"><li>永続性</li><li>可用性</li><li>原子性</li><li>適時性</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：確定済みの変更の保持に関する性質である。</li><li>B：必要なときに利用できる性質である。</li><li>C：正解。処理全体を成功または取消しとして扱う。</li><li>D：必要な時期にデータが届くかという品質の観点である。</li></ul></details>
+<h3>問題2</h3><p>初期値100を両者が読み、120と130を順に無条件に書き込んだ結果130となった。想定される問題は？</p><ol type="A"><li>更新喪失</li><li>保存期間切れ</li><li>正規化の完了</li><li>バックアップの成功</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。一方の加算結果が失われている。</li><li>B：保持期限とは関係しない。</li><li>C：表の構造の問題ではない。</li><li>D：復旧用コピーの問題ではない。</li></ul></details>
+<h3>問題3</h3><p>並行処理の設計として適切なのは？</p><ol type="A"><li>すべてのDBMSの分離レベルが同じ動作だと仮定する</li><li>競合が発生しても無条件に再試行する</li><li>コミットすれば本人確認も完了すると考える</li><li>業務要件に合う制約と分離・競合制御を選び動作を確認する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：製品ごとの保証を確認する必要がある。</li><li>B：重複や別の問題を起こす可能性がある。</li><li>C：確定処理と本人確認は異なる。</li><li>D：正解。処理の意味と実装の保証を合わせる。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>トランザクションは処理のまとまりで、ACIDや並行処理の設計によって必要な整合性を守るんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。更新の意味に適した競合制御を選び、実際のDBMSの保証を確認しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>正常な処理でも、更新する権限がない人がデータを書き換えたら困ります。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="支援ナビゲーターのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回からはデータセキュリティ編だ。機密性、完全性、可用性とリスクを学ぼう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>公開資料を基にした独立教材です。正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>
