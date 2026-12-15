@@ -1,0 +1,53 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 041
+Bloggerタイトル: 【DMBOK】マスターデータ・参照データ・取引データ｜同じ人間なのに名前が三つあります！【041】
+ファイル名: 041-dmbok-master-reference.html
+パーマリンク: 041-dmbok-master-reference
+検索向け説明文: 同じ人に関する情報が複数のシステムに存在すると、何を基準に管理すべきか分からなくなることがあります。今回はマスターデータ、参照データ、取引データの違いを学びます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, マスター・参照データ管理, マスターデータ, 参照データ, 取引データ
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: MR01
+使用データ: residents_raw.csv, worlds.csv, events.csv
+アイキャッチ案: 記録番号と人物の名前を混同した管理室の馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-041.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>同じ人に関する情報が複数のシステムに存在すると、何を基準に管理すべきか分からなくなることがあります。今回はマスターデータ、参照データ、取引データの違いを学びます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>記録番号と人物の名前を混同した管理室</h2><p>まきは仮想都市の住民記録を整理する会議に参加した。画面にはALEXという名前と、R001、R003という記録番号が表示されていた。担当者は冗談交じりに三つの名前があると言ったが、まきは二つの記録番号を人物の別名と混同していることに気付いた。</p>
+<p>R001はSIM-Aから届いた記録、R003はREALから届いた記録である。氏名と生年月日は一致しているが、世界IDは異なる。まきは同じ人物の情報を一つにまとめたいと考えた。しかし、この時点では本人の同一性を確認する証拠はまだ得られていなかった。</p>
+<p>さらに分析担当者から、住民サービスの利用イベントが五件あると報告された。住民記録、世界の一覧、利用イベントを同じ種類のデータとして管理すれば簡単だと思ったまきに、支援ナビゲーターは、それぞれ何を表す一件なのかを確認するよう助言した。人物を管理するための基準情報、世界や状態の分類に使う情報、実際に発生した利用の記録は、目的も更新方法も異なる。まきはまずデータの種類を整理することにした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>ALEXという名前とR001、R003という番号があります。三つの名前を一つにまとめればよいですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>R001とR003は人物名ではなくソース記録の識別子だ。同じ人物かどうかもまだ確認されていない。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>人物を識別する基準情報がマスターデータになるのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。人物や製品など、業務で繰り返し参照する重要な対象の情報を管理する。世界IDや状態コードは分類や参照のためにも使われるね。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>利用イベントは人物の情報とは別に残す必要がありますね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。取引の一件と人物の一件は粒度が異なる。データの種類を区別してから統合の方法を考えよう。</p></div></div></div>
+<h2>マスターデータ（Master Data）</h2><p>マスターデータは、組織の業務で繰り返し参照される重要な対象についての情報です。顧客、製品、従業員、取引先、施設などが代表的な対象です。複数の業務で同じ対象を利用する場合、その識別方法や重要な属性について共通の理解を持つ必要があります。</p>
+<p>例えば顧客が販売システムと問い合わせ管理システムに登録されている場合、それぞれのシステムの顧客番号は異なることがあります。組織全体で顧客を識別したいなら、どの記録が同じ対象に対応するかを確認し、共通の識別子や関係を管理する設計が考えられます。ただし同じ氏名が登録されているだけで同じ顧客と判断することはできません。</p>
+<p>マスターデータは変化しない情報という意味ではありません。顧客の連絡先や製品の属性、組織の所属などは変化します。必要に応じて変更の承認、適用時点、履歴、出所を管理します。どの情報を共通のマスターとして扱うかは業務目的に応じて決めます。</p>
+<p>マスターを管理する活動では、対象の定義、識別子、品質、責任、変更と配信の方法などを整理します。データを一つの場所に集めることだけが目的ではなく、異なる業務で対象を一貫して理解し、必要な情報を信頼して利用できることが重要です。</p>
+<h2>参照データ（Reference Data）</h2><p>参照データは、他のデータの分類や意味の解釈、許容値の管理などに使用する情報です。国や地域のコード、通貨コード、状態区分、製品分類などが例になります。共通の参照値を使用することで、異なるシステムのデータを比較しやすくなります。</p>
+<p>本教材のworlds.csvは、世界IDと名称、世界の種類を持つ参照一覧です。住民原データのworld_idがこの一覧に存在するか確認することで、参照整合性を検査できます。ただし有効な世界IDであることは、その記録の所属情報が現実の事実として正しいことを保証しません。</p>
+<p>参照データにも管理が必要です。コードの定義、適用する版、有効期間、追加や廃止の承認、元システムとの対応などを明確にします。同じ値でも異なる意味を持つ場合や、異なる値が同じ意味を表す場合があります。第034話の状態コード変換はその例です。</p>
+<p>マスターデータと参照データの境界は、組織の管理目的やモデルによって異なる場合があります。例えば世界を独立した重要な業務対象として詳細に管理するなら、世界のマスターデータという位置付けも考えられます。本教材では住民記録の世界IDを検証する用途からworlds.csvを参照データとして扱います。</p>
+<h2>取引データ（Transactional Data）と粒度</h2><p>取引データは、業務上発生した事象や取引を表すデータです。注文、支払、入出庫、サービス利用などの記録が例になります。取引データは対象となる顧客や製品などのマスターを参照することがありますが、一件の取引と一件のマスターは同じものではありません。</p>
+<p>本教材のevents.csvでは一行が一件の利用イベントを表します。event_idでイベントを識別し、record_idによってソース住民記録と関連付けています。一人の人物に複数のイベントが発生する可能性があります。また、同じ人物に複数のソース記録が対応する場合もあります。</p>
+<p>イベントが五件あるからといって、利用者が五人であるとは限りません。人数を集計するには、記録と人物の対応について必要な確認が済んでいることや、どの時点の対応を使うかなどを考慮する必要があります。</p>
+<p>取引データの過去の意味を維持するためには、マスターデータの変更や履歴との関係も重要です。例えばイベント発生時点の所属や住所を分析したい場合、現在の属性をそのまま使用すると過去の状態を誤って表現する場合があります。後続のデータウェアハウス編でこの考え方を詳しく扱います。</p>
+<h2>三つの種類を分けて管理する理由</h2><p>データの種類を区別することで、誰が管理し、何を変更できるか、どのような品質条件を設けるかを決めやすくなります。マスターでは対象の識別と属性の信頼性、参照データでは許容値と意味の整合性、取引では発生した事象の記録と追跡可能性が特に重要になります。</p>
+<p>例えば顧客の氏名を訂正した場合でも、過去の注文を無条件に削除したり、取引の発生時点を書き換えたりする必要はありません。対象と事象を関連付けながら、それぞれの記録の目的を維持します。複数の種類の情報が一つのファイルに含まれる場合は、ファイル名ではなく各データ要素の用途を確認します。</p>
+<h2>実務例：記録番号と人物の名前を混同した管理室</h2><p>三つのCSVを比較し、原データ10件、世界3件、イベント5件という粒度を確認します。イベントの参照先record_idはR001、R003、R002、R004の4種類です。人物の対応はまだ確定しません。</p><div style="overflow-x:auto;"><table><caption>共通ケースのデータ種別</caption><thead><tr><th scope="col">データ</th><th scope="col">粒度</th><th scope="col">位置付け</th></tr></thead><tbody><tr><th scope="row">residents_raw.csv</th><td>ソース住民記録1件</td><td>人物マスターの情報源候補</td></tr><tr><th scope="row">worlds.csv</th><td>世界1件</td><td>世界IDの参照一覧</td></tr><tr><th scope="row">events.csv</th><td>利用イベント1件</td><td>取引データ</td></tr><tr><th scope="row">Person（設計案）</th><td>人物ID1件</td><td>人物マスター候補</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>イベントの確認</caption><thead><tr><th scope="col">対象</th><th scope="col">結果</th></tr></thead><tbody><tr><th scope="row">イベント数</th><td>5件</td></tr><tr><th scope="row">異なるrecord_id</th><td>4件</td></tr><tr><th scope="row">R001を参照するイベント</th><td>2件</td></tr><tr><th scope="row">amount_units合計</th><td>58</td></tr><tr><th scope="row">実際の人物数</th><td>この段階では確定しない</td></tr></tbody></table></div><p>R001には二件のイベントが対応します。R001とR003が同一人物かどうかは、氏名と生年月日の一致だけでは判断できません。そのためイベントを人物別に集計した結果は、この段階では確定しないことにします。</p>
+<p>マスター、参照、取引を区別すれば、何を統合し、何を参照し、何を発生した事象として残すか整理できます。今回の分類は教材の用途に応じた設計案であり、新しい人物マスターの登録や本番データの変更は行っていません。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>組織で繰り返し参照する顧客や製品の基準情報は？</p><ol type="A"><li>マスターデータ</li><li>取引データだけ</li><li>監視ログだけ</li><li>バックアップ世代</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。重要な業務対象の情報である。</li><li>B：事象や取引の記録を表す。</li><li>C：操作の記録である。</li><li>D：復旧用コピーの管理である。</li></ul></details>
+<h3>問題2</h3><p>worlds.csvを参照一覧として利用する目的は？</p><ol type="A"><li>人物の同一性を確定する</li><li>世界IDの意味と許容値を管理する</li><li>イベントを削除する</li><li>すべての住所を確定する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：B</strong></p><ul><li>A：本人確認の証拠が必要である。</li><li>B：正解。参照値の定義と検証を支援する。</li><li>C：取引の管理とは異なる。</li><li>D：住所の確認は別に必要である。</li></ul></details>
+<h3>問題3</h3><p>イベント5件、異なるrecord_idが4件の場合、確実に言えることは？</p><ol type="A"><li>利用者は5人</li><li>利用者は4人</li><li>全員が本人確認済み</li><li>イベント5件が4種類の記録IDを参照する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：イベントと人物の粒度が異なる。</li><li>B：記録IDと人物IDは異なる。</li><li>C：証拠が未確認である。</li><li>D：正解。確認された粒度に従った説明である。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>マスターは重要な対象、参照データは分類や意味の基準、取引データは発生した事象を表すんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。管理目的に合わせて種類と粒度を区別しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>人物の情報を一つにまとめる場合、どのような記録を作ればよいのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回はゴールデンレコードと、統合記録を信頼するための条件を考えよう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>

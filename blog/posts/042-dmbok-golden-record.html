@@ -1,0 +1,54 @@
+<!--
+Blogger投稿管理メモ（公開時は削除）
+記事番号: 042
+Bloggerタイトル: 【DMBOK】ゴールデンレコード・統合ID・出所と承認｜世界で唯一の正しい人物情報を作ろう！【042】
+ファイル名: 042-dmbok-golden-record.html
+パーマリンク: 042-dmbok-golden-record
+検索向け説明文: 複数のシステムから得られた人物情報を一つの信頼できる記録にまとめるには、識別と属性の採用に関する根拠が必要です。今回はゴールデンレコードの目的と限界を学びます。
+ラベル: DMBOK, CDMP, データマネジメント, 物語で学ぶDMBOK, マスター・参照データ管理, ゴールデンレコード, 統合ID, 出所と承認
+ステータス: 第1稿／原典本文照合・独立技術校閲待ち／Blogger未投稿
+対応学習単位: MR02
+使用データ: residents_raw.csv（確認証拠は次回開示）
+アイキャッチ案: 統合IDを付けただけで本人確認が済んだと思うの馬木まきと支援ナビゲーター。黒緑、16:9、映画公式ロゴなし。
+アイキャッチ予定: dmbok/images/dmbok-042.webp（未生成）
+共通CSS: blog/css/blogger-dialogue.css
+-->
+<article class="dmbok-series-article">
+<p>複数のシステムから得られた人物情報を一つの信頼できる記録にまとめるには、識別と属性の採用に関する根拠が必要です。今回はゴールデンレコードの目的と限界を学びます。</p>
+<p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
+<!-- アイキャッチ挿入位置 -->
+<h2>統合IDを付けただけで本人確認が済んだと思う</h2><p>まきはALEXの二つの住民記録を一つの画面に表示する試験案を作った。R001とR003の氏名、生年月日は一致している。統合用の番号を発行して二件をまとめれば、管理画面には一件の人物情報だけが表示される。</p>
+<p>まきは、これで正しい人物マスターが完成すると思った。しかし支援ナビゲーターは、二つの記録が同じ人物に対応するという根拠がまだないことを指摘した。番号を付ける処理と本人の同一性を確認する処理は異なる。仮に統合案を作ったとしても、確認が済んでいない状態を明示しなければならない。</p>
+<p>またR001の世界IDはMATRIX-01、R003はREAL-01だった。どちらかの世界IDを人物の唯一の所属として選択すると、もう一方のソース上の関係を失う可能性がある。まきは統合記録に含める属性と、別に保持すべき関係を整理し、元の記録を変更せずに候補として管理することにした。</p>
+<h2>馬木まきと支援ナビゲーターの会話</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>ALEXの二つの記録に同じ統合IDを振れば、ゴールデンレコードができますよね？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>IDを割り当てても、二つの記録が同じ人物だと確認したことにはならない。まず候補として保留しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>同じ人だと分かったら、どちらか一方の行を正しい記録として選べばよいですか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>統合記録は必ずしも一つのソース行を丸ごと採用するものではない。属性ごとに出所や証拠を確認する場合もある。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>世界IDは一つに決める必要がありますか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>人物と世界の関係は複数存在し得る。ソース上の所属を一つの属性へ無条件に上書きしないようにしよう。</p></div></div></div>
+<h2>ゴールデンレコード（Golden Record）とは</h2><p>ゴールデンレコードは、複数の情報源に存在する同一の業務対象について、組織が信頼して利用できるように統合した基準情報を表す考え方です。顧客、製品、取引先などのマスターデータを管理する際に利用されます。統合した情報をどの業務で利用するか、何を信頼する条件とするかを明確にします。</p>
+<p>例えば販売システムに顧客の氏名と住所があり、問い合わせ管理システムにも同じ顧客についての情報がある場合、両者の記録が同じ顧客に対応するか確認する必要があります。その後、必要な属性について適切な出所を選択し、統合した情報を提供する構成が考えられます。</p>
+<p>ゴールデンという名称は、すべての属性が永久に正しいという保証ではありません。情報が変化したり、確認が不十分な項目があったりすることがあります。何が確認済みか、どの時点の情報か、どの範囲で利用可能かを管理することが重要です。</p>
+<p>また、一つの対象に関する情報が必ず一つの物理的な表に集約される必要はありません。識別子や出所への参照を管理し、必要な情報を組み合わせて提供する設計も考えられます。ゴールデンレコードの目的は、物理的な保存場所の統一ではなく、利用者が信頼できる共通の情報を得られることです。</p>
+<h2>識別の統合と属性の統合</h2><p>人物のマスターデータを作る場合には、まず複数のソース記録が同じ人物を表しているかという識別の問題があります。氏名や生年月日などを比較して候補を抽出することができますが、その結果だけで同一性を確定できるとは限りません。必要な確認証拠と判断条件を定めます。</p>
+<p>同一性が確認された後には、各属性のどの値を採用するかという問題があります。例えば同じ人物の住所について異なる値が存在する場合、それらは単なる誤りではなく、異なる時点の住所である可能性もあります。値の出所、確認状態、時点、業務上の意味を調べる必要があります。</p>
+<p>識別の判断と属性の採用は関連しますが、異なる作業です。同一人物と判断できても、すべての属性について正しい値が分かるとは限りません。逆に同じ生年月日が確認できても、別の人物である可能性があります。判断の根拠と確信できる範囲を区別して管理します。</p>
+<p>統合IDは、組織内で対象を識別するために利用できます。しかし人工的に割り当てた番号は、本人確認の証拠そのものではありません。候補段階では正式な人物IDとの対応を確定せず、候補の識別子や審査状態によって管理する設計が考えられます。</p>
+<h2>出所（Provenance）と信頼できる情報源</h2><p>統合記録の値について、どの情報源から得たのか、どの規則を適用したのか、誰がどの時点で確認したのかを記録することが重要です。統合後の値だけを保存すると、異なる情報源との不一致が見つかった場合に採用理由を説明しにくくなります。</p>
+<p>信頼できる情報源は属性や業務によって異なる場合があります。例えば本人確認を行うシステムが生年月日の根拠を提供し、連絡先については別の業務が最新の確認情報を持つ場合があります。一つのシステムがすべての属性について最も信頼できると決めつけないようにします。</p>
+<p>出所の記録はデータリネージや監査にも関連します。ソースレコードの識別子、採用した値、規則の版、確認証拠、承認状態などを関連付けることで、後から判断を再現しやすくなります。元のデータを変更せず、統合結果とその根拠を別に保持することも有効です。</p>
+<p>統合処理で誤った結合が判明した場合には、関連する記録を分離し直すことが必要になる場合があります。元の対応関係や変更履歴を維持することで、訂正と影響調査を行いやすくします。</p>
+<h2>責任・承認・未確認の扱い</h2><p>ゴールデンレコードを管理するためには、誰が識別や属性の定義を決め、誰が例外を審査し、誰が変更を実装するかを明確にします。業務オーナー、データスチュワード、技術担当者などが、それぞれの役割に応じて協力します。</p>
+<p>自動化された処理で候補を抽出する場合も、判断条件と例外の扱いを定義します。根拠が十分でない場合に保留できる状態を設け、利用者へ確認状態を伝えます。確認できなかった値を推測で埋めたり、統合結果をすべて確定済みと表示したりすることは避けます。</p>
+<p>統合結果を業務で利用する際には、目的に必要な品質、権限、鮮度を確認します。統合した情報が存在することと、すべての業務への配信を承認したことは異なります。利用目的に応じた提供条件を設計する必要があります。</p>
+<h2>実務例：統合IDを付けただけで本人確認が済んだと思う</h2><p>ALEXの候補二件を比較します。原データの基準日時は2026年12月1日12:00 UTCです。この段階では本人確認の証拠はまだ開示されていません。統合候補IDは説明用にC001と仮定し、正式なperson_idではないことを明示します。</p><div style="overflow-x:auto;"><table><caption>統合候補C001</caption><thead><tr><th scope="col">記録ID</th><th scope="col">元システム</th><th scope="col">氏名</th><th scope="col">生年月日</th><th scope="col">世界ID</th></tr></thead><tbody><tr><th scope="row">R001</th><td>SIM-A</td><td>ALEX</td><td>1990-04-12</td><td>MATRIX-01</td></tr><tr><th scope="row">R003</th><td>REAL</td><td>ALEX</td><td>1990-04-12</td><td>REAL-01</td></tr></tbody></table></div>
+<div style="overflow-x:auto;"><table><caption>候補審査票</caption><thead><tr><th scope="col">項目</th><th scope="col">状態</th></tr></thead><tbody><tr><th scope="row">氏名・生年月日</th><td>一致</td></tr><tr><th scope="row">本人の同一性</th><td>未確認</td></tr><tr><th scope="row">正式な人物ID</th><td>未割当</td></tr><tr><th scope="row">世界との関係</th><td>各ソースの値を保持</td></tr><tr><th scope="row">確認証拠</th><td>未取得（物語上）</td></tr><tr><th scope="row">統合・配信承認</th><td>未実施</td></tr></tbody></table></div><p>候補C001は二つの記録を比較するための仮の識別子です。これを正式な人物IDとして使用することはできません。二件の氏名と生年月日が一致することは確認できますが、本人の同一性は未確定です。</p>
+<p>世界IDの違いについても、どちらかを誤りとして訂正する根拠はありません。ソース記録と世界の関係を保ち、人物との対応が確認された後に必要な関係を設計します。今回の審査票は教材用の案であり、実際の統合記録を生成したり承認したりしていません。</p>
+<h2>理解度チェック</h2><p>本シリーズ独自の練習問題です。公式試験問題ではありません。</p><h3>問題1</h3><p>ゴールデンレコードの目的として最も適切なのは？</p><ol type="A"><li>元の記録を必ず消す</li><li>すべての値が永久に正しいと保証する</li><li>業務対象について信頼できる共通情報を提供する</li><li>取引を一件にまとめる</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：C</strong></p><ul><li>A：出所を保持する必要がある。</li><li>B：確認状態や時点を管理する必要がある。</li><li>C：正解。利用目的に適した基準情報を管理する。</li><li>D：取引と対象の粒度は異なる。</li></ul></details>
+<h3>問題2</h3><p>氏名と生年月日が一致する二件について適切なのは？</p><ol type="A"><li>候補として保持し同一性の証拠を確認する</li><li>正式な人物IDを直ちに確定する</li><li>片方を削除する</li><li>世界IDを推測で統一する</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：A</strong></p><ul><li>A：正解。候補と確定を区別する。</li><li>B：証拠が未確認である。</li><li>C：追跡可能性を失う。</li><li>D：根拠のない変更である。</li></ul></details>
+<h3>問題3</h3><p>統合記録の属性に出所を記録する理由は？</p><ol type="A"><li>元の値を必ず公開するため</li><li>すべての属性を同一システムに固定するため</li><li>承認を省略するため</li><li>採用理由や訂正の経緯を説明するため</li></ol><details><summary>解答・解説を表示</summary><p><strong>正解：D</strong></p><ul><li>A：公開には権限確認が必要である。</li><li>B：属性ごとに信頼できる出所は異なり得る。</li><li>C：承認は別に必要である。</li><li>D：正解。来歴と判断の再現性を維持する。</li></ul></details>
+<h2>まとめ・次回予告</h2><div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話"><div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>ゴールデンレコードは統合IDを振るだけで完成するものではないんですね。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>そうだ。本人の同一性と属性の採用を分け、出所と確認状態を管理しよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>それではALEXの二つの記録が本当に同じ人なのか、どうやって確かめるのでしょうか？</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>次回は名寄せとマッチングを学び、確認証拠を使って候補を判定しよう。</p></div></div></div>
+<h2>参考資料</h2><ul><li><a href="https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/">DAMA International：DAMA-DMBOK</a></li><li><a href="https://cdmp.info/about/">CDMP公式サイト：資格概要・出題分野</a></li></ul><p><small>正規書籍本文との逐項照合とBlogger実機表示は公開前の確認事項です。</small></p></article>
