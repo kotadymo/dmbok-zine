@@ -11,7 +11,7 @@
 | python scripts/audit_dialogue_patterns.py（最終CSV出力・基準84c比較） | 0 | PASS | メタ候補0、報告調末尾候補0、基準との差0。 |
 | python scripts/validate_rendering.py --output docs/review/final/rendering-results-final.csv | 0 | PASS | 375px/1280pxで140/140表示、失敗0。 |
 
-最終のgit diff --checkとリモートmainのpush確認は、QAファイルを含むコミットを作成・pushする工程で行い、結果を最終品質報告と作業完了メッセージに記録する。
+ソースとQA資料を含むコミット9b0fa7bfe66c2f9bab85b9a7e2e63c1f26af75b0をpush後、git diff --check 84c6b0388679342a58cb1af37c4f850ccbf9cb26 HEADを実行し終了コード0、指摘0を確認した。git ls-remote origin refs/heads/mainも同じSHAを返し、リモート反映を確認した。
 
 ## 差分・改行検査
 

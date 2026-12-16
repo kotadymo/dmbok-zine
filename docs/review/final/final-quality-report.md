@@ -51,4 +51,4 @@ issue-log.csvには修正済み・残存・未確認を記録し、question-revi
 
 対象リポジトリ: https://github.com/kotadymo/dmbok-zine
 
-最終QA資料と記事修正をmainへ通常pushする。最終コミット識別子とリモート反映確認は、作業完了時の報告に記載する。
+ソース修正と最終QA資料を含むコミット 9b0fa7bfe66c2f9bab85b9a7e2e63c1f26af75b0 をmainへ通常pushし、git ls-remoteで同じSHAがmainにあることを確認した。この最終報告のGitHub反映も後続コミットで行い、最終main SHAは作業完了メッセージに記載する。
