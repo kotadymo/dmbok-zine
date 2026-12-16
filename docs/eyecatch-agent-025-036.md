@@ -39,3 +39,7 @@ All 12 assigned articles were read before image generation. Each illustration wa
 | 034 | `bccbe540217e68026a2487de7c9d386b5f5ca6756ac5710e3a8434e86b572398` |
 | 035 | `516c543adbbf377656126804b75a9d013d5954f85d54a1dfc4a965db2c0b56b7` |
 | 036 | `12bfec3b063526bb0eff38b3d261c9826b03edc6ec8802fc7dd738e6708aa736` |
+
+## 形式変換追記（最終保存版）
+
+担当範囲 025–036 の完成画像は、リポジトリ内の `convert_to_webp.py` を使い品質90でWebPへ変換し、変換後にPNGを削除した。最終保存先は `blog-img/dmbok/images/dmbok-NNN.webp`。この記録中の生成時PNG、サイズ検査、SHA-256値は変換前の制作ログであり、現在の最終ファイル形式はWebP。

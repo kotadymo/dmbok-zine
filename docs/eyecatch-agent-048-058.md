@@ -24,3 +24,7 @@ All 11 assigned article HTML files were reviewed for the Blogger title, lead, st
 - Visual review was performed on every generated image, then on a contact sheet after applying the exact-title overlay. Maki's defining orange hair, side braid, white forelock streak, head sunglasses, hoop earrings, black/green jacket and cube emblem are consistent. AI navigator designs remain subordinate and match the provided silver robot reference.
 - The shared overlay adds exact Japanese series branding, episode number, title, catch, and keyword line. No movie logo or watermark is present.
 - No commit or push was performed by this range agent; parent agent owns the combined GitHub update.
+
+## 形式変換追記（最終保存版）
+
+担当範囲 048–058 の完成画像は、リポジトリ内の `convert_to_webp.py` を使い品質90でWebPへ変換し、変換後にPNGを削除した。最終保存先は `blog-img/dmbok/images/dmbok-NNN.webp`。この記録中の生成時PNG、サイズ検査、SHA-256値は変換前の制作ログであり、現在の最終ファイル形式はWebP。

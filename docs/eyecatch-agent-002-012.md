@@ -25,3 +25,7 @@
 ## File verification
 
 All eleven target files were opened as valid PNG images at 1672×941 pixels. SHA-256 hashes were computed and are distinct. The common overlay tool crop-fits generated bases to the target dimensions without stretching.
+
+## 形式変換追記（最終保存版）
+
+担当範囲 002–012 の完成画像は、リポジトリ内の `convert_to_webp.py` を使い品質90でWebPへ変換し、変換後にPNGを削除した。最終保存先は `blog-img/dmbok/images/dmbok-NNN.webp`。この記録中の生成時PNG、サイズ検査、SHA-256値は変換前の制作ログであり、現在の最終ファイル形式はWebP。

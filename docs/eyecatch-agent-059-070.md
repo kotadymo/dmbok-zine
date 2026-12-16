@@ -45,3 +45,7 @@
 | `dmbok-070.png` | `6a05ddc8050b` |
 
 GitHubへのcommit/pushは親エージェントがまとめて実施。
+
+## 形式変換追記（最終保存版）
+
+担当範囲 059–070 の完成画像は、リポジトリ内の `convert_to_webp.py` を使い品質90でWebPへ変換し、変換後にPNGを削除した。最終保存先は `blog-img/dmbok/images/dmbok-NNN.webp`。この記録中の生成時PNG、サイズ検査、SHA-256値は変換前の制作ログであり、現在の最終ファイル形式はWebP。
