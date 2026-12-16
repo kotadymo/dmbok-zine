@@ -16,6 +16,7 @@ Bloggerタイトル: 【DMBOK】データリネージ・来歴・出所・変換
 <article class="dmbok-series-article"><p>分析結果に疑問が生じたとき、その値がどこから取得され、どのような変換を経たかを説明できるでしょうか。今回はデータリネージと来歴を学び、年齢帯の依存経路を上流へたどります。</p>
 <p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;"><a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/images/dmbok-056.webp" style="display: block; padding: 1em 0; text-align: center;"><img alt="DMBOK 第056話のアイキャッチ" border="0" width="600" data-original-height="941" data-original-width="1672" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/images/dmbok-056.webp" style="max-width: 100%; height: auto;" /></a></div>
 <h2>実行記録がない値の再現を保留する</h2><p>分析室の画面には、前回のレポートに使ったage_bandが並んでいた。担当者は同じ条件で再現し、数字の根拠を報告に添えたいという。まきがカタログを開くと項目の説明は見つかったが、処理の実行記録は見当たらない。lineage.csvには設計上の矢印が引かれている。しかし、その経路だけでは、実際に使った入力値や処理の実行IDまでは分からなかった。まきは表示された線を目で追い、R005の証拠がどこで選ばれたのか探した。</p>
 <p>R005には原本とは異なる値を記した確認証拠E005がある。しかし、その証拠をどの処理で採用したか、計算の基準日を何にしたかは分からない。矢印だけを追えば答えられると思ったまきは、実行単位の記録がないことに気づき、数値を作って返す手を止めた。</p>
 <p>依頼者が「今日の報告に同じ数字を載せたい」と時計を見た。まきも早く答えを返したかったが、矢印だけでは再現したことにならない。依存図で説明できる範囲を先に渡し、実行記録が必要な箇所には空欄ではなく確認待ちの印を付けることにした。</p>

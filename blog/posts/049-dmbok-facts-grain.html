@@ -16,6 +16,7 @@ Bloggerタイトル: 【DMBOK】ファクト・粒度・加法性・結合によ
 <article class="dmbok-series-article"><p>同じ人物が三回サービスを利用した場合、三件のイベントを一件にまとめるべきでしょうか。今回は粒度と測定値の加法性を学び、正しい集計と結合によって生じる重複を区別します。</p>
 <p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;"><a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/images/dmbok-049.webp" style="display: block; padding: 1em 0; text-align: center;"><img alt="DMBOK 第049話のアイキャッチ" border="0" width="600" data-original-height="941" data-original-width="1672" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/images/dmbok-049.webp" style="max-width: 100%; height: auto;" /></a></div>
 <h2>結合後に増えた行数を調べる</h2><p>先ほどのFactEvent案を使ったレビューで、同僚が「P001が三行ある。人物を一人にまとめれば重複を消せる」と提案した。まきは削除を保留し、まずイベントIDを確認した。EV001、EV002、EV003は別々のIDで、発生日や数量にも違いがある。</p>
 <p>共通イベントは5件、数量合計は58単位。12月3日に確認された人物対応を当てるとP001が三件、P002とP004がそれぞれ一件に対応する。P002は暫定単独なので、人物の状態とイベントの記録を同じ欄で数えることにも注意が必要だった。</p>
 <p>住所履歴との結合を試した報告では、出力が8行、数量合計が103になった。担当者はこれを「利用が増えた」と読むべきか、人物IDだけで結合した結果とみるべきか意見が分かれた。</p>

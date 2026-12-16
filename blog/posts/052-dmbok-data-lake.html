@@ -16,6 +16,7 @@ Bloggerタイトル: 【DMBOK】DWH設計方式・データマート・レイク
 <article class="dmbok-series-article"><p>さまざまなデータを柔軟に保存できる基盤は便利ですが、保存しただけで分析に使えるようになるわけではありません。今回はDWHの設計方式、データマート、データレイクとレイクハウスの役割を比較します。</p>
 <p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;"><a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/images/dmbok-052.webp" style="display: block; padding: 1em 0; text-align: center;"><img alt="DMBOK 第052話のアイキャッチ" border="0" width="600" data-original-height="941" data-original-width="1672" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/images/dmbok-052.webp" style="max-width: 100%; height: auto;" /></a></div>
 <h2>一つのレイク案を論理要件から見直す</h2><p>設計レビューの席で、分析担当者は原データも検証値も一つのレイクへ集めれば後から自由に使えると提案した。運用担当者は、rawの値を誰が読み、検証途中の値をどの条件で分析へ出すのかが決まっていないと異議を出す。会議資料にはデータを入れる大きな箱が一つ描かれている。物理配置の推奨を求められたが、誰が何を使うかという条件は空欄のままだった。</p>
 <p>まきはR007のraw値と、後日受け取ったE007の確認情報を会議資料へ並べる。原本に記録された値を残すこと、証拠に基づく候補を別に記録すること、承認条件を満たした情報を分析に使うことは、同じ処理ではない。文書台帳にも本文や画像の実ファイルは含まれていなかった。</p>
 <p>まきは大きな箱の前に三枚の付箋を置いた。「受け取ったまま」「確認中」「分析に使うもの」。分析担当者は、どこからなら安心して取得できるのか尋ねた。まきは製品名をいったん外し、領域を移る条件を考えることにした。今日の提案は論理的な役割、責任、アクセス、品質条件までで、物理基盤の選定や移行は含まない。</p>

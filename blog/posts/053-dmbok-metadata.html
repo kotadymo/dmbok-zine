@@ -16,6 +16,7 @@ Bloggerタイトル: 【DMBOK】業務・技術・運用メタデータ｜この
 <article class="dmbok-series-article"><p>データの値が見えていても、その意味や取得時点、利用条件が分からなければ、正しく使えるとは限りません。今回はデータを説明するメタデータの三つの観点を学びます。</p>
 <p><small>本シリーズは映画『マトリックス』（1999年）の世界観に着想を得た非公式の独立教材です。管理部門・登場人物・演習データは教材用の創作であり、映画本編の出来事ではありません。</small></p>
 <!-- アイキャッチ挿入位置 -->
+<div class="separator" style="clear: both;"><a href="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/images/dmbok-053.webp" style="display: block; padding: 1em 0; text-align: center;"><img alt="DMBOK 第053話のアイキャッチ" border="0" width="600" data-original-height="941" data-original-width="1672" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/images/dmbok-053.webp" style="max-width: 100%; height: auto;" /></a></div>
 <h2>新人の質問からメタデータを補う</h2><p>分析担当者の着任説明で、まきは住民データの状態列について質問を受けた。担当者はstatusのAを「本人確認が済んでいない」の意味だと考え、資料のupdated_atをダッシュボードの更新時刻として記入していた。</p>
 <p>R006の原記録にはAと更新時刻がある。過去の対応表にはSIM-Aの版1があり、受取時刻も別欄に記録されている。しかし新任者向けの一覧には、状態の意味、対応表の版、時刻の起点を並べて説明する欄がなかった。さらに変更イベントには10:05 UTC、sequence=2のINACTIVEが記録されている。09:00のrawスナップショットと、後から届いた状態変更イベントは別の記録だ。</p>
 <p>まきは資料の作成者に、値の意味をどの資料から確認したかを尋ねた。statusと人物対応のdecisionは同じ項目ではなく、updated_atと処理実行時刻も同じ時刻とは限らない。変換処理の実行記録は今の共通データでは見つからなかった。</p>
