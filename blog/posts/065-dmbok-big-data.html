@@ -36,7 +36,7 @@ Bloggerタイトル: 【DMBOK】ビッグデータ・5V・分散処理・デー�
 <h2>データサイエンスと分析の工程</h2><p>データサイエンスはデータ、統計的な考え方、計算技術、業務知識などを利用して、課題を理解したり予測や意思決定を支援したりする活動です。単に大量のデータを保存することとは異なります。</p>
 <p>分析では、まず解決したい業務上の問いを定義します。利用できるデータと必要な権限を確認し、データを探索して品質を調べ、変換や特徴量の準備を行います。その後、目的に応じた分析やモデルを作り、適切な評価を行います。利用後の監視や再評価も重要です。</p>
 <p>例えば将来の利用数量を予測する場合、五件のイベントだけから信頼できる予測が作れるとは限りません。必要な期間、対象範囲、利用者の構成、季節性などを確認します。分析の目的と評価条件を定め、データが不足する場合は結果の限界を明示します。</p>
-<p>モデルを評価する場合には、学習に使用したデータと評価に使用するデータの関係を確認します。将来の情報が学習時に混ざるなどの情報漏洩があると、実際の利用時よりも良い評価結果が得られることがあります。次回はAI向けのデータ管理としてこの問題を詳しく扱います。</p>
+<p>モデルを評価する場合には、学習に使用したデータと評価に使用するデータの関係を確認します。将来の情報が学習時に混ざるなどの情報漏洩があると、実際の利用時よりも良い評価結果が得られることがあります。まきは人物対応表の「暫定」タグを見つめた。技術担当から届いた設計レビューの案内を開き、どの根拠なら学習に使えるのか確かめることにした。</p>
 <h2>負荷試験と品質の評価</h2><p>負荷試験では、想定する処理件数、到着パターン、レコードサイズ、処理の種類、障害時の条件などを定義します。平均到着数だけでなく、短時間の集中、遅れて到着するデータ、再送なども必要に応じて試験します。</p>
 <p>性能の評価には処理件数毎秒、処理遅延、資源使用量、待ち行列の長さなどを用いることがあります。結果の件数や合計値の照合、重複処理の検出といった正しさの検証も行います。速く処理できても結果が誤っていれば目的に適合しません。</p>
 <p>今回は五百万件を一日で処理する仮定を置きます。平均到着数は五百万を86400秒で割った約57.9件毎秒です。ただし平均値はピーク時の処理能力を示しません。最大の到着速度や許容遅延は業務要件として別に確認します。</p>
@@ -59,7 +59,7 @@ Bloggerタイトル: 【DMBOK】ビッグデータ・5V・分散処理・デー�
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
 <div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>処理量の仮定を実績として語らず、試験ごとの目的を分けました。</p></div></div>
 <div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>データが大きくても、根拠やラベルの質は別に確かめる必要がある。</p></div></div>
-<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>次はどの証拠をAI用ラベルにできるか検討します。</p></div></div>
-<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>モデルの結果を予測せず、評価できる範囲を決めよう。</p></div></div>
+<div class="dialogue-line dialogue-line--maki"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>あっ、人物対応表に「暫定」の行があります。AIに渡す前に、証拠の状態を確かめないと。</p></div></div>
+<div class="dialogue-line dialogue-line--ai"><img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" /><div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>その通り。まだ学習も評価も始めていないから、分かる範囲を先に区切ろう。</p></div></div>
 </div>
 </article>
