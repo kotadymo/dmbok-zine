@@ -1,0 +1,101 @@
+question_number,learning_focus,domain,assigned_difficulty,independent_review_difficulty,classification_rationale,question_quality_note,review_status
+001,SCD Type 1の基本動作を識別,Data Warehousing and Business Intelligence,basic,basic,SCD Type 1の基本動作を識別,PASS,Independent review completed
+002,データカストディアンの責任を識別,Data Governance,basic,basic,データカストディアンの責任を識別,PASS,Independent review completed
+003,二次利用前の目的適合性と影響を判断,Data Ethics,scenario,scenario,二次利用前の目的適合性と影響を判断,PASS,Independent review completed
+004,Type 1とType 2の履歴保持を比較,Data Warehousing and Business Intelligence,comparison_application,comparison_application,Type 1とType 2の履歴保持を比較,PASS,Independent review completed
+005,RPOの定義を識別,Data Storage and Operations,basic,basic,RPOの定義を識別,PASS,Independent review completed
+006,参照データの例を識別,Master and Reference Data Management,basic,basic,参照データの例を識別,PASS,Independent review completed
+007,再送時の重複処理対策を選択,Data Integration and Interoperability,scenario,scenario,再送時の重複処理対策を選択,PASS,Independent review completed
+008,データウェアハウスの典型目的を識別,Data Warehousing and Business Intelligence,basic,basic,データウェアハウスの典型目的を識別,PASS,Independent review completed
+009,ゴールデンレコードの定義を識別,Master and Reference Data Management,basic,basic,ゴールデンレコードの定義を識別,PASS,Independent review completed
+010,性能と整合性の条件から非正規化を判断,Data Modelling and Design,scenario,scenario,性能と整合性の条件から非正規化を判断,PASS,Independent review completed
+011,RTOの定義を識別,Data Storage and Operations,basic,basic,RTOの定義を識別,PASS,Independent review completed
+012,現状アーキテクチャの意味を識別,Data Architecture,basic,basic,現状アーキテクチャの意味を識別,PASS,Independent review completed
+013,業務側と技術側の役割からスチュワードの行動を判断,Data Governance,scenario,scenario,業務側と技術側の役割からスチュワードの行動を判断,PASS,Independent review completed
+014,監査ログの目的を識別,Data Security,basic,basic,監査ログの目的を識別,A is the canonical best answer. “Purpose” can also include suspicious-event detection when audit logs feed monitoring; add “primary” to make C less plausible.,Independent review completed
+015,可用性の性質を識別,Data Security,basic,basic,可用性の性質を識別,D is the best answer. “Ensures” overstates availability because authorization is a separate control; “Which property concerns access when needed?” is more precise.,Independent review completed
+016,ファクト行の粒度を識別,Data Warehousing and Business Intelligence,basic,basic,ファクト行の粒度を識別,PASS,Independent review completed
+017,リーガルホールド時の基本対応を識別,Document and Content Management,basic,basic,リーガルホールド時の基本対応を識別,PASS,Independent review completed
+018,現状・将来・移行計画を区別,Data Architecture,scenario,scenario,現状・将来・移行計画を区別,PASS,Independent review completed
+019,列削除計画と不完全なリネージから下流影響の追加調査を判断,Metadata Management,scenario,scenario,列削除計画と不完全なリネージから下流影響の追加調査を判断,PASS,Independent review completed
+020,重複する次元結合による集計リスクを判断,Data Warehousing and Business Intelligence,scenario,scenario,重複する次元結合による集計リスクを判断,PASS,Independent review completed
+021,完全性と正確性のトレードオフを判断,Data Quality,scenario,scenario,完全性と正確性のトレードオフを判断,PASS,Independent review completed
+022,一致属性と矛盾・未確認情報から照合手順を判断,Master and Reference Data Management,scenario,scenario,一致属性と矛盾・未確認情報から照合手順を判断,PASS,Independent review completed
+023,メタデータ保守の責任設定の目的を識別,Metadata Management,basic,basic,メタデータ保守の責任設定の目的を識別,"Answer is clear, but D uses an infinitive (“To establish…”) while A–C are bare verb phrases; make option grammar parallel.",Independent review completed
+024,異なるコード体系の統合に必要な管理策を判断,Data Integration and Interoperability,scenario,scenario,異なるコード体系の統合に必要な管理策を判断,PASS,Independent review completed
+025,最小権限の基本原則を識別,Data Security,basic,basic,最小権限の基本原則を識別,PASS,Independent review completed
+026,認証の意味を識別,Data Security,basic,basic,認証の意味を識別,PASS,Independent review completed
+027,適用条件と分母から品質ルールの記録要件を判断,Data Quality,scenario,scenario,適用条件と分母から品質ルールの記録要件を判断,PASS,Independent review completed
+028,バックアップの存在と復元可能性を区別,Data Storage and Operations,scenario,scenario,バックアップの存在と復元可能性を区別,PASS,Independent review completed
+029,法的許可と公平性リスクを合わせて利用可否を判断,Data Ethics,scenario,scenario,法的許可と公平性リスクを合わせて利用可否を判断,PASS,Independent review completed
+030,記録の保存期間を定める基本情報を識別,Document and Content Management,basic,basic,記録の保存期間を定める基本情報を識別,PASS,Independent review completed
+031,DBMS独立の論理モデルを識別,Data Modelling and Design,basic,basic,DBMS独立の論理モデルを識別,PASS,Independent review completed
+032,主キーの基本用途を識別,Data Modelling and Design,basic,basic,主キーの基本用途を識別,PASS,Independent review completed
+033,データガバナンスの中心を識別,Data Governance,basic,basic,データガバナンスの中心を識別,PASS,Independent review completed
+034,非構造化コンテンツの例を識別,Document and Content Management,basic,basic,非構造化コンテンツの例を識別,PASS,Independent review completed
+035,正確性次元の定義を識別,Data Quality,basic,basic,正確性次元の定義を識別,PASS,Independent review completed
+036,容量・処理条件から分散パーティションの目的を適用,Big Data,comparison_application,comparison_application,容量・処理条件から分散パーティションの目的を適用,PASS,Independent review completed
+037,システム間の日付表現の合意方法を適用,Data Governance,comparison_application,comparison_application,システム間の日付表現の合意方法を適用,PASS,Independent review completed
+038,運用メタデータの例を識別,Metadata Management,basic,basic,運用メタデータの例を識別,"D is uniquely operational metadata; A and C are near-duplicate business-metadata distractors, reducing distractor variety.",Independent review completed
+039,近接する図・記録の用途を比較,Data Architecture,comparison_application,comparison_application,近接する図・記録の用途を比較,PASS,Independent review completed
+040,完全性次元の定義を識別,Data Quality,basic,basic,完全性次元の定義を識別,PASS,Independent review completed
+041,OLTPの基本用途を識別,Data Warehousing and Business Intelligence,basic,basic,OLTPの基本用途を識別,PASS,Independent review completed
+042,目的・分母・責任者に基づきKPIを評価,Data Governance,scenario,scenario,目的・分母・責任者に基づきKPIを評価,PASS,Independent review completed
+043,文書版管理の基本目的を識別,Document and Content Management,basic,basic,文書版管理の基本目的を識別,PASS,Independent review completed
+044,不完全なリネージから影響分析の限界を判断,Metadata Management,comparison_application,comparison_application,不完全なリネージから影響分析の限界を判断,PASS,Independent review completed
+045,変換位置からETLとELTを区別,Data Integration and Interoperability,comparison_application,comparison_application,変換位置からETLとELTを区別,PASS,Independent review completed
+046,読取負荷と書込コストから索引方針を適用,Data Storage and Operations,scenario,scenario,読取負荷と書込コストから索引方針を適用,PASS,Independent review completed
+047,ポリシーと標準・手順・用語集を比較,Data Governance,comparison_application,comparison_application,ポリシーと標準・手順・用語集を比較,PASS,Independent review completed
+048,意味の相互運用性を構文・技術と区別,Data Integration and Interoperability,comparison_application,comparison_application,意味の相互運用性を構文・技術と区別,PASS,Independent review completed
+049,ソースIDと管理IDの対応保持に必要なMDM成果物を判断,Master and Reference Data Management,scenario,scenario,ソースIDと管理IDの対応保持に必要なMDM成果物を判断,PASS,Independent review completed
+050,複合属性の一意性と最小性を評価,Data Modelling and Design,scenario,scenario,複合属性の一意性と最小性を評価,PASS,Independent review completed
+051,PDCAのCheck活動を識別,Data Management Process,comparison_application,comparison_application,PDCAのCheck活動を識別,PASS,Independent review completed
+052,データ速度特性の定義を識別,Big Data,basic,basic,データ速度特性の定義を識別,PASS,Independent review completed
+053,適用対象と合格件数から率を計算,Data Quality,comparison_application,comparison_application,適用対象と合格件数から率を計算,PASS,Independent review completed
+054,文書検索上の障害から改善策を選択,Document and Content Management,comparison_application,comparison_application,文書検索上の障害から改善策を選択,PASS,Independent review completed
+055,業務成果と技術製品選定の優先を判断,Data Management Process,scenario,scenario,業務成果と技術製品選定の優先を判断,PASS,Independent review completed
+056,保存期限・保留・承認条件から廃棄前確認を判断,Document and Content Management,scenario,scenario,保存期限・保留・承認条件から廃棄前確認を判断,PASS,Independent review completed
+057,メタデータの意味を識別,Metadata Management,basic,basic,メタデータの意味を識別,PASS,Independent review completed
+058,OLAPの基本用途を識別,Data Warehousing and Business Intelligence,basic,basic,OLAPの基本用途を識別,PASS,Independent review completed
+059,一対多の条件から関係の多重度を判断,Data Modelling and Design,scenario,scenario,一対多の条件から関係の多重度を判断,PASS,Independent review completed
+060,分析用の次元属性とファクトを区別,Data Warehousing and Business Intelligence,comparison_application,comparison_application,分析用の次元属性とファクトを区別,PASS,Independent review completed
+061,根拠のない統合と下流利用から追跡可能な訂正を選択,Master and Reference Data Management,scenario,scenario,根拠のない統合と下流利用から追跡可能な訂正を選択,PASS,Independent review completed
+062,不正開示を防ぐセキュリティ特性を識別,Data Security,comparison_application,comparison_application,不正開示を防ぐセキュリティ特性を識別,PASS,Independent review completed
+063,共通指標定義とアクセス制御を区別,Data Warehousing and Business Intelligence,scenario,scenario,共通指標定義とアクセス制御を区別,PASS,Independent review completed
+064,第1正規形の基本要件を識別,Data Modelling and Design,basic,basic,第1正規形の基本要件を識別,PASS,Independent review completed
+065,領域横断課題に対する会議体の役割を選択,Data Governance,comparison_application,comparison_application,領域横断課題に対する会議体の役割を選択,PASS,Independent review completed
+066,正規化の主目的と性能保証を区別,Data Modelling and Design,comparison_application,comparison_application,正規化の主目的と性能保証を区別,PASS,Independent review completed
+067,属性差異と未確定IDの状況で照合の目的を適用,Master and Reference Data Management,scenario,scenario,属性差異と未確定IDの状況で照合の目的を適用,PASS,Independent review completed
+068,業務概念を表すモデルを論理・物理設計と比較,Data Modelling and Design,comparison_application,comparison_application,業務概念を表すモデルを論理・物理設計と比較,PASS,Independent review completed
+069,次元モデルの星型をスノーフレーク等と比較,Data Warehousing and Business Intelligence,comparison_application,comparison_application,次元モデルの星型をスノーフレーク等と比較,"A is clear, but “Which model does this distinguish from a snowflake or multi-fact design?” is awkward. Prefer “Which dimensional model is described?”",Independent review completed
+070,ソースを維持するID連携要件からMDM方式を選択,Master and Reference Data Management,scenario,scenario,ソースを維持するID連携要件からMDM方式を選択,PASS,Independent review completed
+071,許容コード外の値を妥当性と正確性で比較,Data Quality,comparison_application,comparison_application,許容コード外の値を妥当性と正確性で比較,PASS,Independent review completed
+072,時点ごとのコード意味を保つ版管理の目的を適用,Master and Reference Data Management,comparison_application,comparison_application,時点ごとのコード意味を保つ版管理の目的を適用,PASS,Independent review completed
+073,不正変更に関わるセキュリティ特性を識別,Data Security,comparison_application,comparison_application,不正変更に関わるセキュリティ特性を識別,PASS,Independent review completed
+074,全社共通ルールと領域裁量を組み合わせる方式を判断,Data Governance,scenario,scenario,全社共通ルールと領域裁量を組み合わせる方式を判断,PASS,Independent review completed
+075,ロード前変換のETL順序をELTと区別,Data Integration and Interoperability,comparison_application,comparison_application,ロード前変換のETL順序をELTと区別,PASS,Independent review completed
+076,分布・欠損の調査と修正活動を区別,Data Quality,comparison_application,comparison_application,分布・欠損の調査と修正活動を区別,PASS,Independent review completed
+077,複製と信頼できる値の所在を区別,Data Architecture,comparison_application,comparison_application,複製と信頼できる値の所在を区別,PASS,Independent review completed
+078,構造属性を記述するメタデータ資源を識別,Metadata Management,comparison_application,comparison_application,構造属性を記述するメタデータ資源を識別,PASS,Independent review completed
+079,統合属性値の採用判断と照合を区別,Master and Reference Data Management,comparison_application,comparison_application,統合属性値の採用判断と照合を区別,PASS,Independent review completed
+080,更新時刻なし・削除捕捉・全表走査回避の条件から変更捕捉方式を選択,Data Integration and Interoperability,scenario,scenario,更新時刻なし・削除捕捉・全表走査回避の条件から変更捕捉方式を選択,PASS,Independent review completed
+081,重複実体を扱う品質次元を識別,Data Quality,comparison_application,comparison_application,重複実体を扱う品質次元を識別,PASS,Independent review completed
+082,現状から目標への段階計画を識別,Data Architecture,comparison_application,comparison_application,現状から目標への段階計画を識別,PASS,Independent review completed
+083,共有顧客情報と個別イベントを区別,Master and Reference Data Management,comparison_application,comparison_application,共有顧客情報と個別イベントを区別,PASS,Independent review completed
+084,繰り返す不正値から上流原因の改善を選択,Data Quality,scenario,scenario,繰り返す不正値から上流原因の改善を選択,PASS,Independent review completed
+085,DBMS実装詳細を表すモデルを識別,Data Modelling and Design,basic,basic,DBMS実装詳細を表すモデルを識別,PASS,Independent review completed
+086,業務用語の合意を記録する資源を識別,Metadata Management,comparison_application,comparison_application,業務用語の合意を記録する資源を識別,PASS,Independent review completed
+087,変換元から報告値までの来歴を識別,Metadata Management,comparison_application,comparison_application,変換元から報告値までの来歴を識別,PASS,Independent review completed
+088,複合キーの一部への関数従属を適用,Data Modelling and Design,comparison_application,comparison_application,複合キーの一部への関数従属を適用,PASS,Independent review completed
+089,割当済みの承認責任と調整・技術役割を区別,Data Governance,scenario,scenario,割当済みの承認責任と調整・技術役割を区別,PASS,Independent review completed
+090,限定例外の範囲・承認・根拠・見直し条件を判断,Data Governance,scenario,scenario,限定例外の範囲・承認・根拠・見直し条件を判断,PASS,Independent review completed
+091,全実行か全取消しかのACID特性を識別,Data Storage and Operations,comparison_application,comparison_application,全実行か全取消しかのACID特性を識別,PASS,Independent review completed
+092,合意済み定義プロセスを領域間の不一致へ適用,Data Governance,scenario,scenario,合意済み定義プロセスを領域間の不一致へ適用,PASS,Independent review completed
+093,コミット後の保持を扱うACID特性を識別,Data Storage and Operations,comparison_application,comparison_application,コミット後の保持を扱うACID特性を識別,PASS,Independent review completed
+094,業務定義と技術構造メタデータを区別,Metadata Management,comparison_application,comparison_application,業務定義と技術構造メタデータを区別,PASS,Independent review completed
+095,企業全体のデータ構造・流れと業務要求の整合を適用,Data Architecture,comparison_application,comparison_application,企業全体のデータ構造・流れと業務要求の整合を適用,PASS,Independent review completed
+096,データ資産の発見・理解を支援する資源を識別,Metadata Management,comparison_application,comparison_application,データ資産の発見・理解を支援する資源を識別,PASS,Independent review completed
+097,期限後に届くデータの品質次元を適用,Data Quality,comparison_application,comparison_application,期限後に届くデータの品質次元を適用,PASS,Independent review completed
+098,目的別の利用適合性を適用,Data Quality,comparison_application,comparison_application,目的別の利用適合性を適用,PASS,Independent review completed
+099,参照先の一意キーと外部キーの関係を適用,Data Modelling and Design,comparison_application,comparison_application,参照先の一意キーと外部キーの関係を適用,PASS,Independent review completed
+100,列の型情報とデータ値を区別,Metadata Management,comparison_application,comparison_application,列の型情報とデータ値を区別,PASS,Independent review completed
