@@ -1,0 +1,39 @@
+﻿episode,filename,block,speaker,categories,context,text
+002,002-dmbok-data-assets.html,ending,maki,report_ending_candidate,dialogue,馬木まき：いいえ。定義、品質、連携の活動を分け、必要な役割を整理します。
+006,006-dmbok-governance.html,opening,maki,report_ending_candidate,dialogue,馬木まき：まだです。更新する人と値を決める人を分けて、組織の役割を確認します。
+015,015-dmbok-data-flow.html,prose,,meta_candidate,opening_story: birth_dateの行き先を一緒にたどる,技術担当のいる連携室に、まきは013で描いた構成図とlineage.csvを持ち込んだ。分析担当が使うage_bandは、生年月日から作る設計になっているらしい。しかし、ファイル名を並べただけでは項目がどの処理を通るのか分からなかった。
+016,016-dmbok-architecture-roadmap.html,opening,maki,report_ending_candidate,dialogue,馬木まき：確認証拠とオーナー承認です。費用や日付、正式な実施承認は未確定なので、今日は段階案として記録します。
+020,020-dmbok-cardinality.html,opening,ai,meta_candidate,dialogue,支援ナビゲーター：018で分けた人物と住所履歴の粒度を、この表に当てはめるとどうなる？
+031,031-dmbok-audit.html,opening,maki,report_ending_candidate,dialogue,馬木まき：元ログは保全し、調査用コピーとの関係を記録します。追加の主体情報、処理結果、承認記録は、それぞれの管理担当へ照会します。
+034,034-dmbok-integration.html,opening,maki,meta_candidate,dialogue,馬木まき：010で確認したSIM-Aの対応表を開きました。まずR006の元システムとコードを照合します。
+034,034-dmbok-integration.html,ending,ai,meta_candidate,dialogue,支援ナビゲーター：035でETL/ELTと例外の扱いを検討しよう。
+034,034-dmbok-integration.html,prose,,meta_candidate,opening_story: 稼働中の住民記録が一件足りない,世界間接続施設の試験卓に、SIM-A、SIM-B、REALから届いた住民記録が並んだ。まきは010で扱ったSIM-Aの対応表を開き、元システム、元コード、対応表の版を照合する欄を作った。
+036,036-dmbok-streaming.html,ending,maki,report_ending_candidate,dialogue,馬木まき：次の契約レビューでは、送受信双方でsequenceの意味を確認します。
+036,036-dmbok-streaming.html,ending,ai,meta_candidate,dialogue,支援ナビゲーター：037で交換仕様と未知値のテストを考えよう。
+037,037-dmbok-interoperability.html,opening,maki,meta_candidate,dialogue,馬木まき：それはしません。010で扱ったSIM-AのAは、そのシステムと版の根拠があるだけです。
+037,037-dmbok-interoperability.html,ending,ai,meta_candidate,dialogue,支援ナビゲーター：038で文書と記録の管理へ進もう。
+038,038-dmbok-documents.html,opening,maki,report_ending_candidate,dialogue,馬木まき：まだ言えません。会議資料には「現行版未確認」と注記し、所有責任者に承認と発効日を確認します。過去の判断を照合するため、版1も残します。
+039,039-dmbok-records.html,opening,maki,report_ending_candidate,dialogue,馬木まき：保留中の記録は廃棄対象にしません。もう一件も期限だけで処分せず、正式な保存要件を確認します。
+040,040-dmbok-content-management.html,ending,ai,meta_candidate,dialogue,支援ナビゲーター：041でmaster、reference、transactionの違いをデータに当てはめよう。
+041,041-dmbok-master-reference.html,opening,maki,meta_candidate,dialogue,馬木まき：019で整理したとおり、record_idはソース記録の番号です。R001とR003が別番号でも、人物が別だとは決まりません。
+042,042-dmbok-golden-record.html,ending,ai,meta_candidate,dialogue,支援ナビゲーター：043で確認証拠を使った名寄せを行おう。
+043,043-dmbok-matching.html,ending,maki,report_ending_candidate,dialogue,馬木まき：候補の一致を自動確定とせず、証拠を読んだ組だけに判断を記録します。
+043,043-dmbok-matching.html,ending,ai,meta_candidate,dialogue,支援ナビゲーター：044で属性別の証拠と時点を審査しよう。
+044,044-dmbok-survivorship.html,ending,ai,meta_candidate,dialogue,支援ナビゲーター：045で参照データの版と責任を考えよう。
+045,045-dmbok-reference-data.html,opening,maki,meta_candidate,dialogue,馬木まき：034で使ったA→ACTIVEの対応表を、037で学んだ版と未知値の条件も付けて見直しました。意味はコード文字列だけで決めません。
+045,045-dmbok-reference-data.html,ending,ai,meta_candidate,dialogue,支援ナビゲーター：046で方式・同期・配信条件を案にしよう。
+045,045-dmbok-reference-data.html,prose,,meta_candidate,opening_story: 同じ意味なのに異なるコードで登録される,世界間接続の参照データ会議で、まきは034–037で使ったコード対応と版管理の記録を参照用の台帳に並べた。担当者は、既知の値だけでなく、変更時にも連携を保てる管理方法を相談したいと言う。
+046,046-dmbok-mdm.html,opening,maki,report_ending_candidate,dialogue,馬木まき：管理者は全IDをすぐ全システムへ配信したいそうです。私は承認者が判断できるよう、まず状態と利用先を確認します。
+046,046-dmbok-mdm.html,opening,maki,report_ending_candidate,dialogue,馬木まき：変更責任、同期、既存業務、属性の承認、受信先の目的です。承認前に本番配信しない条件を案にします。
+046,046-dmbok-mdm.html,ending,ai,meta_candidate,dialogue,支援ナビゲーター：047からDWHとBIを使った分析へ進もう。
+050,050-dmbok-scd.html,opening,maki,report_ending_candidate,dialogue,馬木まき：はい。対象は人物の住所履歴です。P002の対応状態も暫定として保持し、数量58は変わらないことを確認します。
+054,054-dmbok-glossary.html,opening,maki,report_ending_candidate,dialogue,馬木まき：私は用語名・対象・条件・時点・利用場面を定義案にまとめます。オーナーに目的ごとに確認してもらい、承認状態と適用開始日を記録します。
+054,054-dmbok-glossary.html,prose,,meta_candidate,opening_story: 用語集ワークショップで数え方を分ける,まきは第051話の集計台帳を持ち込み、数値ごとに対象と測定時点が異なることを示した。会議では、管理者から各担当の表示名を一つに統一するよう求められた。
+057,057-dmbok-impact-analysis.html,opening,maki,report_ending_candidate,dialogue,馬木まき：記録済みlineageに加えて追加利用先、代替情報源、保持要件、業務オーナーの承認を確認します。依存があるだけで障害とは言いません。
+058,058-dmbok-metadata-management.html,opening,maki,report_ending_candidate,dialogue,馬木まき：カタログに人物ID数9とだけあり、暫定単独の条件が抜けています。6に置き換える提案を確認します。
+058,058-dmbok-metadata-management.html,opening,maki,report_ending_candidate,dialogue,馬木まき：私は業務定義・技術情報・運用記録を分類して責任候補を整理します。業務オーナーの承認と、技術情報の取得範囲を分けます。
+058,058-dmbok-metadata-management.html,prose,,meta_candidate,opening_story: 古いカタログ定義を更新手順へつなぐ,第054話の用語集案と第051話の集計台帳には、原記録10件、人物ID9種類、確認済み6・暫定3、イベント5件・数量58が別の対象・時点とともに記録されている。草案はあるが、業務定義の承認やカタログへの同期が完了したとは確認できない。
+060,060-dmbok-profiling.html,prose,,meta_candidate,opening_story: 十件の原データから品質問題の候補を探す,まきは第043話で確認した証拠を開き、同じ氏名・生年月日の組でも判定が分かれることを確かめた。表には観測された特徴、人物対応の証拠、次の対応を別々に記録する必要がある。
+063,063-dmbok-root-cause.html,opening,maki,report_ending_candidate,dialogue,馬木まき：同じ境界値を画面・ファイル取込・APIへ渡し、受理結果と適用された規則の版を記録します。
+066,066-dmbok-ai-data.html,prose,,meta_candidate,opening_story: 暫定人物IDを確定済みとして扱う学習データの設計,第043話の証拠レビューでは、属性が一致する候補でも結論が異なった。さらに、同じ人物の複数記録を学習用と評価用にまたがって置けば、評価を過大に見せるおそれがある。設計書にはラベル確認の責任者や分割条件がなかった。
+070,070-dmbok-summary.html,opening,maki,report_ending_candidate,dialogue,馬木まき：行数、人物数、イベント数のどれを求めているのか、利用目的と対象範囲を確認します。表示名が同じでも同じ指標とは限りません。
