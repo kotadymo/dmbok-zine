@@ -13,8 +13,8 @@ Blogger用HTML。原則3,000〜6,000字（目標4,000〜5,000字）、069は100�
 先頭コメントに記事番号、【DMBOK】タイトル、ファイル名、拡張子なしパーマリンク、検索説明文、共通・固有ラベル、ステータス、画像案、画像登録状況。最初のh2直前にアイキャッチ（登録確認後のみ）。会話は dialogue、dialogue-line--maki、dialogue-line--ai、dialogue-avatar、dialogue-bubble、dialogue-message を使う。画像alt、話者名、表caption・th、図の説明、スマホ時の表スクロールを確認。固定目次の記事タイトルにGitHubや仮のBloggerリンクを設定しない。
 
 ## キャラクター画像・会話仕様（登録済み）
-- 馬木まき：`https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png`（右向き、左側配置、alt="馬木まきのアイコン"）。
-- データ管理支援AI：`https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png`（左向き、右側配置、alt="データ管理支援AIのアイコン"）。表示名は「支援ナビゲーター」に統一する。
+- 馬木まき：`https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.webp`（右向き、左側配置、alt="馬木まきのアイコン"）。
+- データ管理支援AI：`https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.webp`（左向き、右側配置、alt="データ管理支援AIのアイコン"）。表示名は「支援ナビゲーター」に統一する。
 - PNGのまま直接URLを使用し、画像の複製やbase64埋め込みはしない。既存シリーズの共通吹き出しCSSと同じクラス構造で、全70話の会話・末尾会話に使用する。
 - アイキャッチでもまきの白い前髪・編み込み・頭上の普通の黒いサングラス、AIの金属オールバック・着用サングラス・機械装甲を維持する。両者の基準画像を参照し、別キャラクター化を避ける。
 - HTML例（001試作で既存CSSとの互換性を確認する）：
@@ -22,11 +22,11 @@ Blogger用HTML。原則3,000〜6,000字（目標4,000〜5,000字）、069は100�
 ```html
 <div class="dialogue" role="group" aria-label="馬木まきと支援ナビゲーターの会話">
   <div class="dialogue-line dialogue-line--maki">
-    <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png" alt="馬木まきのアイコン" loading="lazy" decoding="async" />
+    <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.webp" alt="馬木まきのアイコン" loading="lazy" decoding="async" />
     <div class="dialogue-bubble"><p class="dialogue-message"><strong>馬木まき：</strong>データをどう管理すればいいんですか？</p></div>
   </div>
   <div class="dialogue-line dialogue-line--ai">
-    <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" />
+    <img class="dialogue-avatar" src="https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.webp" alt="データ管理支援AIのアイコン" loading="lazy" decoding="async" />
     <div class="dialogue-bubble"><p class="dialogue-message"><strong>支援ナビゲーター：</strong>まず、何のために使うデータなのかを考えよう。</p></div>
   </div>
 </div>

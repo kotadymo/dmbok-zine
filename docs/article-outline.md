@@ -3,8 +3,8 @@
 2026-12-15。番号・テーマ・ファイル名は維持する。以下の共通の会話導線とまとめ案は第2稿前の執筆テンプレートであり、各話の脚本を同じ形にそろえる指示ではない。第3稿では [全話の場面マップ](review/v3/scene-map.md)、[知識状態台帳](review/v3/character-knowledge-state.md)、[編集ブリーフ](review/v3/editorial-brief.md) に記録した個別の場面・対話行為・既習知識を優先する。導入の疑問、AIによる問い返し、まきの提案、末尾の要約・次回予告を毎話同じ順に反復しない。各回の図は独自作成、通常3問は既存の出題観点と正答キーを維持し全選択肢を解説する。069は英語100問の模擬試験を中心に保つ。データの実行結果は検算済みのもの以外を断定しない。
 
 ## 全話共通のキャラクター参照（2026-12-15）
-- 馬木まき：https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png — 赤茶の短髪・編み込み・白い前髪・頭上の黒いサングラス、黒緑衣装。
-- 支援ナビゲーター：https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png — 人型機械、金属製オールバック、着用した黒いサングラス、銀黒緑の装甲。
+- 馬木まき：https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.webp — 赤茶の短髪・編み込み・白い前髪・頭上の黒いサングラス、黒緑衣装。
+- 支援ナビゲーター：https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.webp — 人型機械、金属製オールバック、着用した黒いサングラス、銀黒緑の装甲。
 - 各回のアイキャッチ案・冒頭会話・末尾会話にはこの外観を使用。既存の70話の学習目標・構成・番号を維持。
 
 ## 001 馬木まき、データでできた世界に赴任する！

@@ -22,8 +22,8 @@
 第2稿の評価と制作記録は `docs/review/v3/` に保持する。第4稿の集計と残る確認事項は `docs/review/v4/` に記録する。
 
 ## キャラクターアイコン
-- [馬木まき](https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png)
-- [データ管理支援AI](https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png)
+- [馬木まき](https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.webp)
+- [データ管理支援AI](https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.webp)
 
 - [第001話の試作](blog/posts/001-dmbok-introduction.html)
 - [共通データ検算記録](docs/dataset-validation-report.md)

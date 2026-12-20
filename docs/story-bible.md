@@ -8,7 +8,7 @@
 
 ### 馬木まき
 
-![馬木まき](https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.png)
+![馬木まき](https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-maki.webp)
 
 - 仮想世界のデータ管理担当。好奇心があり、相手の説明をうのみにせず、証拠を見て自分で判断する。
 - 赤茶色の短い髪、編み込み、白い前髪、赤茶色の目。黒いサングラスは頭に載せ、目は隠さない。黒・緑の近未来衣装。
@@ -18,7 +18,7 @@
 
 ### 支援ナビゲーター
 
-![データ管理支援AI](https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.png)
+![データ管理支援AI](https://raw.githubusercontent.com/kotadymo/blog-img/main/dmbok/icon/icon-ai.webp)
 
 - データ管理を支援するAI。根拠、問い、条件、限界を示す。人間の業務判断、承認、所有責任を引き受けない。
 - 人型の機械的な頭部と装甲、金属製のオールバック、目を覆う黒いサングラス、銀・黒・緑の配色。小型球体ロボットや人間の肌にはしない。
